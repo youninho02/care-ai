@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {randomUUID} from 'node:crypto';
+import {rm} from 'node:fs/promises';
+import path from 'node:path';
+import {openDatabase} from '../server/db.mjs';
+import {provision} from '../server/provision.mjs';
+import {CareService} from '../server/service.mjs';
+import {mockProvider} from './fixtures.mjs';
+const root=path.resolve('.'),directory=path.join(root,'.data-test-'+randomUUID());
+test('saved account and conversation survive a complete database restart',async()=>{let db;try{db=await openDatabase({url:'',directory});await provision(db,{count:1});const user=(await db.query("SELECT * FROM care_full.users WHERE role='patient'")).rows[0];let service=new CareService(db,{provider:mockProvider()});await service.init();const id=await service.create(user);await service.message(user,id,'My knee hurts after running.',randomUUID());await service.runJobs();await db.close();db=await openDatabase({url:'',directory});service=new CareService(db,{provider:mockProvider()});const c=await service.get(user,id);assert.equal(c.status,'draft');assert.ok(c.messages.some(m=>m.content==='My knee hurts after running.'));assert.equal(c.jobs[0].status,'complete');}finally{await db?.close();if(path.dirname(directory)!==root||!path.basename(directory).startsWith('.data-test-'))throw new Error('Unsafe test cleanup');await rm(directory,{recursive:true,force:true});}});

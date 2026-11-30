@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="soft" data-motion="respect-preference">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Care-AI | The patient’s words, ready for your review</title>
+  <meta name="description" content="Introducing Care-AI, a pre-visit intake concept for private clinics. Explore a synthetic summary with source-linked answers and visible uncertainty.">
+  <meta name="page-type" content="software"><meta name="site-kind" content="software"><meta name="theme-color" content="#f6f8f5">
+  <meta property="og:title" content="Care-AI | A patient’s story. Ready for your review."><meta property="og:description" content="A pre-visit intake concept for private clinics. Explore an interactive synthetic example."><meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="icon.svg"><link rel="stylesheet" href="style.css"><script src="app.js" defer></script>
+</head>
+<body>
+  <!-- Care-AI software announcement. Audience: provisional clinician-owner persona Dr Elena Martín. Mist, teal and warm white; system sans with a serif source quote. Supporting taste-skill kit unavailable. -->
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="header wrap"><a class="brand" href="#" aria-label="Care-AI home"><img src="icon.svg" alt="" width="34" height="34"><span>care<span class="brand-ai">ai</span></span></a><nav aria-label="Main navigation"><a href="#example">The review experience</a><a href="#workflow">For your clinic</a></nav><span class="launch"><i aria-hidden="true"></i> Introducing Care-AI</span></header>
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title"><div class="wrap hero-grid">
+      <div class="hero-copy enter"><p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span> Pre-visit intake for private clinics</p><h1 id="hero-title">A patient’s story.<br>Ready for<br><span>your review.</span></h1><p class="intro">We’re building Care-AI so patients can share their concerns before a visit, in their own language. You review a structured account with their original words close at hand.</p><a class="button" href="#example">Explore a patient summary <span aria-hidden="true">↗</span></a><p class="micro hero-note">Interactive concept preview · Synthetic information only</p></div>
+      <div class="preview enter" aria-label="Illustrative Care-AI clinician summary">
+        <div class="preview-bar"><div class="mini-brand"><img src="icon.svg" alt="" width="21" height="21">careai <span>/</span> Clinician workspace</div><span class="preview-tag">Concept</span></div>
+        <div class="preview-content"><div class="document-top"><span class="eyebrow">Pre-visit account</span><span class="review-state"><i aria-hidden="true"></i> Needs review</span></div><h2>Patient A</h2><p class="document-note">Synthetic example · Patient-reported information</p>
+          <div class="summary-heading"><span class="document-icon" aria-hidden="true">≡</span> Reason for the visit <span class="source-pill">Source 01</span></div><p class="visit-reason">Headaches on and off for about a week.<br>Wants to discuss their effect on work.</p>
+          <a class="preview-row" href="#example" data-topic-link="medication"><span><span class="row-label">Medication</span><span class="row-value">Painkiller; name not recalled</span></span><span class="open-source">View source <span aria-hidden="true">↗</span></span></a>
+          <a class="preview-row" href="#example" data-topic-link="allergies"><span><span class="row-label">Allergies</span><span class="row-value"><span class="amber-dot" aria-hidden="true"></span> Not answered</span></span><span class="open-source">Review gap <span aria-hidden="true">↗</span></span></a>
+          <div class="patient-priority"><span class="quote-mark" aria-hidden="true">“</span><div><span class="row-label">In the patient’s words</span><p>“I’d like to discuss how the headaches affect my work.”</p></div></div>
+          <div class="preview-bottom"><span class="review-marker" aria-hidden="true">○</span> Patient account for clinician review. No diagnosis generated.</div>
+        </div>
+      </div>
+      <div class="hero-baseline"><span>Designed around the handoff from patient to clinician.</span><span class="baseline-right">Patient voice <span aria-hidden="true">/</span> Visible uncertainty <span aria-hidden="true">/</span> Human review</span></div>
+    </div></section>
+    <section class="evidence-section" id="example" aria-labelledby="example-title"><div class="wrap">
+      <div class="section-intro"><div><p class="eyebrow">Look behind the summary</p><h2 id="example-title">Keep the patient’s<br>meaning in view.</h2></div><p>A forgotten name should stay uncertain. An unanswered question should stay visible. Select an item to see the source behind this fictional account.</p></div>
+      <div class="evidence-grid"><div class="review-list"><div class="list-heading"><span>Summary for review</span><span>Example 01</span></div>
+        <button class="review-item selected" data-topic="medication" aria-pressed="true"><span class="item-number">01</span><span><span class="item-label">Medication</span><span class="item-value">Painkiller; name not recalled</span><span class="item-status">Patient unsure</span></span><span class="item-arrow" aria-hidden="true">↗</span></button>
+        <button class="review-item" data-topic="allergies" aria-pressed="false"><span class="item-number">02</span><span><span class="item-label">Allergies</span><span class="item-value">No answer recorded</span><span class="item-status">Missing information</span></span><span class="item-arrow" aria-hidden="true">↗</span></button>
+        <button class="review-item" data-topic="priority" aria-pressed="false"><span class="item-number">03</span><span><span class="item-label">Patient priority</span><span class="item-value">Effect on work</span><span class="item-status neutral">Patient’s own concern</span></span><span class="item-arrow" aria-hidden="true">↗</span></button>
+        <div class="fixed-note"><span aria-hidden="true">ⓘ</span><p>This preview uses fixed example text. It does not process patient information.</p></div>
+      </div><div class="source-panel" aria-live="polite" aria-atomic="true"><div class="source-top"><span class="eyebrow" id="source-type">Original answer</span><span id="source-number">Source 02</span></div><blockquote id="source-quote">“I take a painkiller sometimes, but I can’t remember its name.”</blockquote><div class="source-divider"></div><div class="source-explanation"><span class="source-marker" aria-hidden="true">↳</span><div><h3 id="source-title">The uncertainty stays in the summary.</h3><p id="source-detail">The example preserves the patient’s uncertainty about the medication name. It adds no name or dose.</p></div></div><div class="source-footer"><span class="source-dot" aria-hidden="true"></span><span>Illustrative link between an answer and its summary</span></div></div></div>
+    </div></section>
+    <section class="clinic-section" id="workflow" aria-labelledby="clinic-title"><div class="wrap">
+      <div class="workflow-heading"><p class="eyebrow">A proposed clinic workflow</p><p>One pre-visit link. A patient account. A clinician review.</p></div>
+      <ol class="workflow"><li><span class="step">01</span><div><h3>Invite the patient</h3><p>A standalone intake link before a scheduled visit.</p></div></li><li><span class="step">02</span><div><h3>Let them check their account</h3><p>The patient reviews what they shared and corrects it.</p></div></li><li><span class="step">03</span><div><h3>Review the summary</h3><p>The clinician checks the account against original answers.</p></div></li></ol>
+      <div class="clinic-grid"><div class="clinic-copy"><p class="eyebrow">For the person reviewing it</p><h2 id="clinic-title">Before another tool<br>joins your clinic,<br><em>see what it preserves.</em></h2><p>We’re starting with a synthetic prototype to examine meaning, missing information and the effort needed to review it.</p><a class="button" href="#example">Explore the review example <span aria-hidden="true">↗</span></a></div><div class="faqs">
+        <details open><summary>Does Care-AI diagnose or recommend treatment?</summary><p>The concept collects and structures the patient’s account. It does not diagnose, triage or recommend treatment. Clinicians review the information and make clinical decisions.</p></details>
+        <details><summary>Can my clinic use it with real patients?</summary><p>This page is an announcement and interactive illustration. The AI Lab prototype is limited to synthetic information. It is not ready for real patient data or clinical use.</p></details>
+        <details><summary>Which languages will it support?</summary><p>Intake in a patient’s own language is part of the concept. The initial language pair and its evaluation are still to be selected. This English example does not demonstrate translation accuracy.</p></details>
+        <details><summary>Does it require integration with clinic software?</summary><p>The first prototype is planned as a standalone link and clinician review flow. Connecting it to existing clinic systems is outside that initial scope.</p></details>
+        <details><summary>Have you shown that it saves consultation time?</summary><p>Time savings have not been demonstrated. The next evaluation needs to include the work of inviting patients, reviewing summaries and correcting errors, compared with existing forms and general AI tools.</p></details>
+      </div></div>
+    </div></section>
+  </main>
+  <footer><div class="wrap footer-inner"><a class="brand" href="#" aria-label="Care-AI home"><img src="icon.svg" alt="" width="30" height="30"><span>care<span class="brand-ai">ai</span></span></a><p>Pre-visit intake, built around clinician review.</p><span>Care-AI · AI Lab concept · 2026</span></div></footer>
+</body></html>

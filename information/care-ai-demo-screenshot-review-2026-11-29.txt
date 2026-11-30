@@ -1,0 +1,25 @@
+Care-AI demo screenshot reference — 29 November 2026
+
+Source: 14 screenshots attached by Younes in the ongoing Care-AI PRD interview. He describes them as an overview and asks for the best approach, not a feature-for-feature replica. App description has been confirmed accurate. Implementation platform remains unconfirmed for Care-AI; do not inherit the earlier rental choice.
+
+Observed sequence:
+1: role-selection landing page, using triage/faster-care positioning.
+2: patient sign-in.
+3: empty chat, new/end/resume controls and previous sessions.
+4–5: conversational intake, including follow-up questions and a repeated question after a numeric response.
+6: clinician sign-in.
+7–8: clinician workspace with patient/session lists and transcript tab.
+9: structured narrative summary with headings for complaint, history, positives/negatives, medication/allergies and social context.
+10–12: differential diagnoses, investigation recommendations, medication recommendations and triage assessment.
+13: clinician notes with prescription-related placeholder copy.
+14: demographics and extracted patient profile.
+
+Proposed reusable workflow, not yet a confirmed feature decision:
+Standalone invitation -> patient describes concern -> limited clarifying intake -> patient checks/corrects account -> clinician reviews structured summary beside original answers -> clinician edits and marks reviewed.
+The patient confirmation/correction and source-linked clinician summary are needed by the confirmed concept but are not established by these screenshots. Separate transcript and summary tabs are shown; per-field evidence links are not demonstrated.
+
+Proposed v1 exclusions: diagnostic rankings, tests, treatment/dose recommendations and triage conflict with the confirmed non-diagnostic boundary. Accounts, saved history, longitudinal profiles and prescription notes are additional scope decisions, not adopted through the images. Recommend simplifying these until core workflow and implementation environment are agreed. Retain Care-AI landing-page DESIGN.md as visual reference; these images primarily inform flows, not an automatic visual replacement.
+
+Important fidelity observation: screenshot 9 explicitly describes some medical-history entries as implied from an AI question. Our PRD should prohibit converting assistant questions into patient facts and require traceable patient-confirmed sources. Screenshot 5 visibly repeats the pain-scale question after a numeric answer; require conversation-state retention and targeted clarification rather than repetition. Partial screenshots cannot establish all earlier context, overall clinical accuracy or runtime behavior.
+
+Evidence limits: images only, not a running application, source-code/backend test or clinical evaluation. Synthetic/anonymised status of all displayed records has not been independently confirmed. No identifiers, medical dosing text or raw screenshots copied into durable notes. No clinical recommendation endorsed. Exact screenshot/video prompts and model unknown. Codex reviewed the supplied images and recorded these bounded PRD observations; no app changes or publication performed.

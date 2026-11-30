@@ -1,0 +1,12 @@
+{
+  "date": "2026-11-30T08:13:23.453Z",
+  "passed": true,
+  "checks": [
+    "Unchanged landing source index.html (Netlify-injected metadata excluded)",
+    "Unchanged landing source style.css",
+    "Unchanged landing source app.js",
+    "Unchanged landing source icon.svg",
+    "Published JS/CSS contain no configured secrets",
+    "Private paths and unauthenticated records denied"
+  ]
+}

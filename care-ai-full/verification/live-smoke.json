@@ -1,0 +1,34 @@
+{
+  "date": "2026-11-30T00:03:08.343Z",
+  "model": "gemini-3.5-flash-lite",
+  "mode": "Live chat and grounded summary/support",
+  "results": [
+    {
+      "case": "full live flow",
+      "passed": true,
+      "latencyMs": 2849,
+      "summaryItems": 6,
+      "suggestionTypes": [
+        "diagnoses"
+      ],
+      "references": 1,
+      "usage": {
+        "serviceTier": "standard",
+        "totalTokenCount": 1675,
+        "promptTokenCount": 965,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 965
+          }
+        ],
+        "candidatesTokenCount": 710
+      },
+      "gaps": [
+        "Physical examination of the right knee",
+        "Detailed characterisation of the pain"
+      ]
+    }
+  ],
+  "limits": "Synthetic software evidence, not clinical validation; source attribution does not prove clinical correctness."
+}

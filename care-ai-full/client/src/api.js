@@ -1,0 +1,9 @@
+import {useEffect,useState} from 'react';
+let csrf='';export const setCsrf=value=>{csrf=value||'';};
+export async function api(route,{body,signal}={}){let response;try{response=await fetch('/api/v2'+route,{method:body===undefined?'GET':'POST',credentials:'same-origin',headers:body===undefined?{}:{'Content-Type':'application/json','X-CSRF-Token':csrf},body:body===undefined?undefined:JSON.stringify(body),signal});}catch(e){if(e.name==='AbortError')throw e;throw new Error('Connection interrupted. Your saved work is kept; try again.');}const data=await response.json();if(!response.ok){const e=new Error(data.error?.message||'Request failed.');e.code=data.error?.code;throw e;}return data;}
+export const fmt=date=>new Date(date).toLocaleString('en-GB',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
+const pendingWork=c=>c?.jobs.some(j=>j.revision===c.revision&&(j.status==='queued'||(j.status==='running'&&new Date(j.lease_until)>new Date())));
+export function useConversation(id,onChanged){const [c,setC]=useState(null),[error,setError]=useState('');
+ useEffect(()=>{setC(null);setError('');if(!id)return;const controller=new AbortController();api('/conversations/'+id,{signal:controller.signal}).then(setC).catch(e=>{if(!controller.signal.aborted)setError(e.message);});return()=>controller.abort();},[id]);
+ const update=value=>{setC(value);onChanged?.();};const reload=async()=>{const value=await api('/conversations/'+id);setC(value);return value;};
+ useEffect(()=>{if(!pendingWork(c)||!id)return;const controller=new AbortController();const timer=setTimeout(async()=>{try{const value=await api('/conversations/'+id,{signal:controller.signal});if(!controller.signal.aborted){setC(value);if(!pendingWork(value))onChanged?.();}}catch(e){if(!controller.signal.aborted)setError(e.message);}},1800);return()=>{controller.abort();clearTimeout(timer);};},[c,id]);return {c,update,reload,error};}

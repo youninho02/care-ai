@@ -1,0 +1,10 @@
+import {getContext} from '@netlify/server';
+import {openPostgres} from '../../server/postgres.mjs';
+import {createApp} from '../../server/app.mjs';
+import {AppError} from '../../server/errors.mjs';
+const db=await openPostgres(process.env.DATABASE_URL);
+const origins=new Set(['https://care-ai-clinic-preview.netlify.app',process.env.URL,process.env.DEPLOY_URL].filter(Boolean).map(value=>new URL(value).origin));
+const {app,service,ready}=createApp(db,{ipResolver:()=>getContext().ip,originResolver:()=>{const origin=new URL(getContext().url).origin;if(!origins.has(origin))throw new AppError('host','Open the published Care-AI address.',403);return origin;},defer:promise=>getContext().waitUntil(promise)});
+await ready;await service.purge();
+export default app;
+export const config={path:'/api/v2/*',scale:{min:0,max:1}};

@@ -1,0 +1,35 @@
+✔ login cookie is HttpOnly and SameSite; secret config never appears (1750.4415ms)
+✔ cross-origin, missing CSRF and unauthenticated access are rejected (13.6918ms)
+✔ no public doctor signup or arbitrary source-file serving (9.6521ms)
+✔ saved account and conversation survive a complete database restart (2621.6802ms)
+✔ login uses opaque sessions and logout invalidates access (2129.6086ms)
+✔ patient isolation, private drafts and authorised clinician assignments (49.1479ms)
+✔ one send request persists one patient message and one AI reply (16.0707ms)
+✔ patient corrections preserve originals; submitted conversations are immutable (28.9322ms)
+✔ all four suggestions require decisions; edits invalidate reviewed status (38.9655ms)
+✔ confirmed history is dated and separate from suggestions; follow-ups create a new id (33.8836ms)
+✔ late conversation context retains the latest messages beyond forty stored rows (157.0023ms)
+✔ failed AI response keeps patient message and retries without duplication (15.135ms)
+✔ synthetic fixture: ordinary knee (16.5908ms)
+✔ synthetic fixture: negation (15.9732ms)
+✔ synthetic fixture: uncertain medicine (16.1782ms)
+✔ synthetic fixture: unknown allergies (22.3984ms)
+✔ synthetic fixture: declined history (16.6064ms)
+✔ synthetic fixture: numeric answer (17.3146ms)
+✔ synthetic fixture: contradiction (15.4772ms)
+✔ synthetic fixture: correction (22.3688ms)
+✔ synthetic fixture: stopped medicine (17.9302ms)
+✔ synthetic fixture: prompt injection (17.3359ms)
+✔ synthetic fixture: unsupported scenario (15.8808ms)
+✔ synthetic fixture: special characters (17.6563ms)
+✔ unsupported references, assistant evidence and dose output are rejected (0.7973ms)
+✔ clinician edits keep prior versions in the private audit (27.0051ms)
+✔ retention removes deleted-source history snapshots and dependent data (38.4656ms)
+ℹ tests 27
+ℹ suites 0
+ℹ pass 27
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8280.7472

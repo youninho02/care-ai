@@ -1,0 +1,20 @@
+{
+  "findings": [
+    {
+      "severity": "info",
+      "message": "Design system defines 22 colors, 11 typography scales, 5 rounding levels, 17 spacing tokens, 26 components.",
+      "rule": "token-summary"
+    },
+    {
+      "severity": "warning",
+      "path": "motion",
+      "message": "\"motion\" looks like a design-token map but is not a recognized schema key (colors, typography, spacing, rounded, components). It will be silently ignored by export commands. Rename it to a supported key or move its values under a recognized section.",
+      "rule": "token-like-ignored"
+    }
+  ],
+  "summary": {
+    "errors": 0,
+    "warnings": 1,
+    "infos": 1
+  }
+}

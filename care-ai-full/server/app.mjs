@@ -1,0 +1,31 @@
+import {createHash} from 'node:crypto';
+import express from 'express';
+import cookieParser from 'cookie-parser';
+import path from 'node:path';
+import {root,settings} from './config.mjs';
+import {CareService} from './service.mjs';
+import {AppError,check} from './errors.mjs';
+export function createApp(db,{provider,originResolver,defer,ipResolver}={}){
+ const clientIp=req=>ipResolver?.(req)||req.ip||'unknown';const service=new CareService(db,{provider});const app=express();app.disable('x-powered-by');app.use(cookieParser());
+ app.use((req,res,next)=>{res.set({'Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer','Content-Security-Policy':"default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'"});next();});
+ const wrap=fn=>(req,res,next)=>Promise.resolve(fn(req,res,next)).catch(next);
+ app.use('/api/v2',wrap(async(req,res,next)=>{const origin=originResolver?.(req)||`http://127.0.0.1:${req.socket.localPort}`;if(!originResolver)check(req.headers.host!==new URL(origin).host,'host','Use the 127.0.0.1 app address.',403);check(req.headers.origin&&req.headers.origin!==origin,'origin','This request did not come from this app.',403);check(req.headers['sec-fetch-site']==='cross-site','origin','Cross-site requests are blocked.',403);if(req.method!=='GET'){check(req.headers.origin!==origin,'origin','Open the app before making changes.',403);check(req.headers['content-type']?.split(';')[0]!=='application/json','format','Send a JSON request.',415);}await service.limit('request:'+createHash('sha256').update(clientIp(req)).digest('hex'),180,60);next();}));
+ app.use(express.json({limit:'100kb'}));
+ app.get('/api/v2/status',(req,res)=>res.json({ready:!!settings().key&&settings().free,model:settings().model,database:db.mode,hosted:settings().hosted}));
+ const cookie={httpOnly:true,secure:settings().hosted,sameSite:'lax',path:'/api/v2',maxAge:2*60*60*1000};
+ app.post('/api/v2/auth/login',wrap(async(req,res)=>{const r=await service.login(req.body.username,req.body.password,clientIp(req));res.cookie('care_session',r.token,cookie).json({user:r.user,csrf:r.csrf});}));
+ app.use('/api/v2',wrap(async(req,res,next)=>{req.user=await service.authenticate(req.cookies.care_session);check(!req.user,'auth','Please sign in again.',401);if(req.method!=='GET')check(req.headers['x-csrf-token']!==req.user.csrf,'csrf','Your session changed. Reload and try again.',403);next();}));
+ app.get('/api/v2/auth/me',(req,res)=>res.json({user:service.safeUser(req.user),csrf:req.user.csrf}));
+ app.post('/api/v2/auth/logout',wrap(async(req,res)=>{await service.logout(req.cookies.care_session);res.clearCookie('care_session',{...cookie,maxAge:undefined}).json({ok:true});}));
+ const kick=req=>{const work=service.runJobs().catch(()=>{});if(defer)defer(work);};
+ app.get('/api/v2/patients',wrap(async(req,res)=>res.json(await service.patients(req.user))));
+ app.get('/api/v2/facts',wrap(async(req,res)=>res.json(await service.facts(req.user,req.query.patientId||req.user.id))));
+ app.get('/api/v2/conversations',wrap(async(req,res)=>res.json(await service.history(req.user,req.query))));
+ app.post('/api/v2/conversations',wrap(async(req,res)=>{check(req.body.acknowledged!==true,'onboarding','Confirm that this is an invented role-play case.');const id=await service.create(req.user,req.body.parentId);res.status(201).json(await service.get(req.user,id));}));
+ app.get('/api/v2/conversations/:id',wrap(async(req,res)=>{const c=await service.get(req.user,req.params.id);res.json(c);if(c.jobs.some(j=>j.status==='queued'))kick(req);}));
+ for(const [action,fn] of Object.entries({message:(u,id,b)=>service.message(u,id,b.content,b.requestId),amend:(u,id,b)=>service.amend(u,id,b.messages),submit:(u,id,b)=>service.submit(u,id,b.confirmed),retry:(u,id,b)=>service.retry(u,id,b.jobId),review:(u,id,b)=>service.review(u,id,b),delete:(u,id)=>service.remove(u,id)}))app.post(`/api/v2/conversations/:id/${action}`,wrap(async(req,res)=>{const result=await fn(req.user,req.params.id,req.body);res.json(result);if(['message','submit','retry'].includes(action))kick(req);}));
+ app.use('/api',(req,res)=>res.status(404).json({error:{code:'route',message:'Not found.'}}));
+ app.get('/',(req,res)=>res.redirect('/app/'));app.use('/app',express.static(path.join(root,'client/dist'),{index:false}));app.get('/app/*',(req,res)=>res.sendFile(path.join(root,'client/dist/index.html')));
+ app.use((err,req,res,next)=>{if(res.headersSent)return next(err);const known=err instanceof AppError;res.status(known?err.status:err.type==='entity.too.large'?413:500).json({error:{code:known?err.code:'internal',message:known?err.message:err.type==='entity.too.large'?'Request too large.':'The request could not be completed. Your saved work is kept.'}});});
+ return {app,service,ready:service.init()};
+}

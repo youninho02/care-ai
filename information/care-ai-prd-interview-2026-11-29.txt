@@ -1,0 +1,24 @@
+Care-AI PRD interview — working decisions, 29 November 2026
+
+Confirmed by Younes in this chat:
+- App description: pre-visit patient account, patient correction, clinician structured summary linked to original answers, explicit uncertainty/missing information; clinics buy; synthetic-only standalone prototype; no diagnosis, triage or treatment recommendations.
+- Build platform: Codex.
+- Input: guided chat, one question at a time with bounded clarification.
+- Visit scope: scheduled general-practice visit for one main concern.
+- Language: English patient chat and English clinician summary for v1. No Spain-only requirement; defer multilingual functionality and its claims.
+- Runtime: local computer, demonstrating patient and clinician views on one device.
+- Session storage: temporary sessions only; no accounts or saved history for v1. User expressed interest in saved synthetic sessions later; this is excluded from current v1, not a roadmap commitment.
+- API access: no confirmed existing account/key. Include guided setup and cheapest suitable provider. Classmate might have a Gemini API account, not verified. No key or paid usage authorized by the interview.
+- Fourteen demo screenshots supplied as an overview/reference, not feature requirements. Review: care-ai-demo-screenshot-review-2026-11-29.txt.
+
+Agent recommendation after checking Google's current official pricing/billing/key documentation: begin with an eligible Gemini Developer API free-tier project for synthetic development, select an available text model only after fidelity tests and quota checks; no paid auto-fallback. Free usage is limited, not an unlimited entitlement; account eligibility/data terms need setup-time verification. A classmate's project may be free or billed and must not be assumed free. Prefer a dedicated project/key controlled by the user or explicitly authorized teammate. Do not paste keys in chat or frontend code.
+
+Sources checked 29 November 2026:
+https://aistudio.google.com/docs/pricing
+https://aistudio.google.com/docs/billing
+https://aistudio.google.com/docs/api-key
+
+Final interview update: clinician access is possible but unconfirmed and must not be assumed; clinician view allows reading, correction and explicit mark-reviewed. Deadline: ASAP. Fixed core questions with limited AI clarification confirmed. API account eligibility/setup still needs verification; numerical test/implementation details are proposed defaults. No current clinical partner or review commitment established by these answers. Provider recommendation is not an empirical finding of suitability; performance testing remains necessary.
+
+Completed output: original rental PRD preserved at sofia-rental/PRD-rental-exercise-2026-11-27.md; Care-AI PRD.md saved at workspace root in ten-section format under 1,500 words, following care-ai-landing/DESIGN.md. No app implementation, account creation, API call or purchase performed during this interview.
+

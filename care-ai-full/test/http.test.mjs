@@ -1,0 +1,13 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {once} from 'node:events';
+import {openDatabase} from '../server/db.mjs';
+import {provision} from '../server/provision.mjs';
+import {createApp} from '../server/app.mjs';
+import {mockProvider} from './fixtures.mjs';
+let db,server,base,cookie,csrf;
+test.before(async()=>{db=await openDatabase({url:'',directory:null});await provision(db,{count:1,passwords:{patient1:'Patient-Test-Password',clinician:'Doctor-Test-Password'}});const a=createApp(db,{provider:mockProvider()});await a.ready;server=a.app.listen(0,'127.0.0.1');await once(server,'listening');base=`http://127.0.0.1:${server.address().port}`;});test.after(async()=>{await new Promise(r=>server.close(r));await db.close();});
+const post=(route,body={},headers={})=>fetch(base+'/api/v2'+route,{method:'POST',headers:{Origin:base,'Content-Type':'application/json',...(cookie?{Cookie:cookie}:{}),...(csrf?{'X-CSRF-Token':csrf}:{}),...headers},body:JSON.stringify(body)});
+test('login cookie is HttpOnly and SameSite; secret config never appears',async()=>{const r=await post('/auth/login',{username:'patient1',password:'Patient-Test-Password'});assert.equal(r.status,200);assert.match(r.headers.get('set-cookie'),/HttpOnly/);assert.match(r.headers.get('set-cookie'),/SameSite=Lax/);cookie=r.headers.get('set-cookie').split(';')[0];const data=await r.json();csrf=data.csrf;assert.equal(data.user.role,'patient');assert.equal(data.token,undefined);const state=await fetch(base+'/api/v2/status');const status=await state.json();assert.equal(status.key,undefined);assert.equal(status.databaseURL,undefined);});
+test('cross-origin, missing CSRF and unauthenticated access are rejected',async()=>{assert.equal((await post('/conversations',{acknowledged:true},{Origin:'https://evil.example'})).status,403);assert.equal((await post('/conversations',{acknowledged:true},{'X-CSRF-Token':''})).status,403);assert.equal((await fetch(base+'/api/v2/conversations')).status,401);});
+test('no public doctor signup or arbitrary source-file serving',async()=>{assert.equal((await post('/auth/signup',{role:'doctor'})).status,404);for(const file of ['/.env.local','/server/config.mjs','/private/demo-accounts.txt'])assert.equal((await fetch(base+file)).status,404);});

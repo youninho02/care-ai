@@ -1,0 +1,12 @@
+{
+  "date": "2026-11-30T08:09:29.963Z",
+  "mode": "postgres",
+  "passed": true,
+  "checks": [
+    "Live Gemini chat and summary/support on remote PostgreSQL",
+    "Cross-patient access denied",
+    "Clinician decisions/note/review saved",
+    "Conversation and review survive database reconnection",
+    "Test conversation removed"
+  ]
+}

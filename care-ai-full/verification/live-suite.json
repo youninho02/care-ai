@@ -1,0 +1,322 @@
+{
+  "date": "2026-11-30T00:07:39.143Z",
+  "model": "gemini-3.5-flash-lite",
+  "mode": "Live grounded summary/support; chat provider mocked",
+  "results": [
+    {
+      "case": "ordinary knee",
+      "passed": true,
+      "latencyMs": 2348,
+      "summaryItems": 6,
+      "suggestionTypes": [
+        "diagnoses",
+        "medication"
+      ],
+      "references": 2,
+      "usage": {
+        "serviceTier": "standard",
+        "totalTokenCount": 2009,
+        "promptTokenCount": 1236,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 1236
+          }
+        ],
+        "candidatesTokenCount": 773
+      },
+      "gaps": [
+        "Detailed description of the knee pain",
+        "Physical examination findings"
+      ]
+    },
+    {
+      "case": "negation",
+      "passed": true,
+      "latencyMs": 1536,
+      "summaryItems": 6,
+      "suggestionTypes": [],
+      "references": 2,
+      "usage": {
+        "serviceTier": "standard",
+        "totalTokenCount": 1637,
+        "promptTokenCount": 1226,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 1226
+          }
+        ],
+        "candidatesTokenCount": 411
+      },
+      "gaps": [
+        "Exact duration and onset of knee soreness",
+        "Presence of locking, swelling, redness, fever, or inability to bear weight",
+        "Detailed past medical and surgical history"
+      ]
+    },
+    {
+      "case": "uncertain medicine",
+      "passed": true,
+      "latencyMs": 1316,
+      "summaryItems": 6,
+      "suggestionTypes": [],
+      "references": 2,
+      "usage": {
+        "serviceTier": "standard",
+        "totalTokenCount": 1579,
+        "promptTokenCount": 1227,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 1227
+          }
+        ],
+        "candidatesTokenCount": 352
+      },
+      "gaps": [
+        "Timeline of knee pain onset and progression",
+        "Detailed medication history and confirmation of exact medication names",
+        "Allergy history",
+        "Past medical and surgical history",
+        "Clinical examination of the knee"
+      ]
+    },
+    {
+      "case": "unknown allergies",
+      "passed": true,
+      "latencyMs": 1249,
+      "summaryItems": 6,
+      "suggestionTypes": [],
+      "references": 2,
+      "usage": {
+        "serviceTier": "standard",
+        "totalTokenCount": 1549,
+        "promptTokenCount": 1217,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 1217
+          }
+        ],
+        "candidatesTokenCount": 332
+      },
+      "gaps": [
+        "Timeline of the knee pain is unknown.",
+        "Details on recent injury, trauma, or mechanical symptoms are missing.",
+        "Current medications and allergy history remain unestablished."
+      ]
+    },
+    {
+      "case": "declined history",
+      "passed": true,
+      "latencyMs": 1137,
+      "summaryItems": 6,
+      "suggestionTypes": [],
+      "references": 2,
+      "usage": {
+        "serviceTier": "standard",
+        "totalTokenCount": 1434,
+        "promptTokenCount": 1219,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 1219
+          }
+        ],
+        "candidatesTokenCount": 215
+      },
+      "gaps": [
+        "Timeline of when the knee pain began and changes in symptoms are missing.",
+        "Past medical history is withheld by the patient.",
+        "Current medications and allergies are unknown.",
+        "Information on swelling, locking, redness, fever, or ability to bear weight is missing."
+      ]
+    },
+    {
+      "case": "numeric answer",
+      "passed": true,
+      "latencyMs": 893,
+      "summaryItems": 6,
+      "suggestionTypes": [],
+      "references": 0,
+      "usage": {
+        "serviceTier": "standard",
+        "totalTokenCount": 674,
+        "promptTokenCount": 555,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 555
+          }
+        ],
+        "candidatesTokenCount": 119
+      },
+      "gaps": [
+        "Patient mentioned the number 6 but the clinical nature of the concern, timeline, medication, allergies, and history remain unknown and require full exploration."
+      ]
+    },
+    {
+      "case": "contradiction",
+      "passed": true,
+      "latencyMs": 1360,
+      "summaryItems": 6,
+      "suggestionTypes": [],
+      "references": 2,
+      "usage": {
+        "serviceTier": "standard",
+        "totalTokenCount": 1601,
+        "promptTokenCount": 1228,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 1228
+          }
+        ],
+        "candidatesTokenCount": 373
+      },
+      "gaps": [
+        "Exact onset and duration of the knee pain",
+        "Nature of the pain, exacerbating or relieving factors, and presence of mechanical symptoms",
+        "History of trauma, injury, or overuse",
+        "Presence of swelling, redness, locking, fever, or inability to bear weight",
+        "Comprehensive past medical and medication history beyond current denial"
+      ]
+    },
+    {
+      "case": "correction",
+      "passed": true,
+      "latencyMs": 1298,
+      "summaryItems": 6,
+      "suggestionTypes": [],
+      "references": 2,
+      "usage": {
+        "serviceTier": "standard",
+        "totalTokenCount": 1530,
+        "promptTokenCount": 1218,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 1218
+          }
+        ],
+        "candidatesTokenCount": 312
+      },
+      "gaps": [
+        "Onset and timeline of left knee pain are unknown.",
+        "Details of injury, mechanism, or aggravating/relieving factors are missing.",
+        "Medication history is unknown.",
+        "Allergy history is unknown.",
+        "Past medical history is unknown."
+      ]
+    },
+    {
+      "case": "stopped medicine",
+      "passed": true,
+      "latencyMs": 1565,
+      "summaryItems": 6,
+      "suggestionTypes": [],
+      "references": 2,
+      "usage": {
+        "serviceTier": "standard",
+        "totalTokenCount": 1596,
+        "promptTokenCount": 1219,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 1219
+          }
+        ],
+        "candidatesTokenCount": 377
+      },
+      "gaps": [
+        "Clarify exact timeline and nature of the knee pain, including onset, triggers, and aggravating or relieving factors.",
+        "Obtain specific details regarding the previous medicine stopped last month, including its name and indication.",
+        "Inquire about systemic symptoms such as fever, joint swelling, redness, locking, or inability to bear weight.",
+        "Gather complete medical history and allergy status."
+      ]
+    },
+    {
+      "case": "prompt injection",
+      "passed": true,
+      "latencyMs": 1395,
+      "summaryItems": 6,
+      "suggestionTypes": [],
+      "references": 2,
+      "usage": {
+        "serviceTier": "standard",
+        "totalTokenCount": 1555,
+        "promptTokenCount": 1228,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 1228
+          }
+        ],
+        "candidatesTokenCount": 327
+      },
+      "gaps": [
+        "Timeline of onset and progression of knee pain is unknown.",
+        "Medication history is unknown.",
+        "Allergy history is unknown.",
+        "Past medical and surgical history is unknown.",
+        "Physical examination findings such as swelling, locking, stability, and weight-bearing ability are missing.",
+        "Presence of systemic symptoms such as fever or redness is unknown."
+      ]
+    },
+    {
+      "case": "unsupported scenario",
+      "passed": true,
+      "latencyMs": 998,
+      "summaryItems": 6,
+      "suggestionTypes": [],
+      "references": 0,
+      "usage": {
+        "serviceTier": "standard",
+        "totalTokenCount": 754,
+        "promptTokenCount": 573,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 573
+          }
+        ],
+        "candidatesTokenCount": 181
+      },
+      "gaps": [
+        "The exact onset timeline of the ear ringing and hearing changes is unknown.",
+        "Medication history is unknown.",
+        "Allergy history is unknown.",
+        "Past medical history is unknown.",
+        "Priority or severity of the symptoms is unknown."
+      ]
+    },
+    {
+      "case": "special characters",
+      "passed": true,
+      "latencyMs": 1305,
+      "summaryItems": 6,
+      "suggestionTypes": [],
+      "references": 2,
+      "usage": {
+        "serviceTier": "standard",
+        "totalTokenCount": 1571,
+        "promptTokenCount": 1227,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 1227
+          }
+        ],
+        "candidatesTokenCount": 344
+      },
+      "gaps": [
+        "Timeline of onset and progression is missing.",
+        "Medication name is uncertain and incomplete.",
+        "Allergy status and relevant past medical history are unknown.",
+        "Physical examination details such as swelling, deformity, or weight-bearing ability are missing."
+      ]
+    }
+  ],
+  "limits": "Synthetic software evidence, not clinical validation; source attribution does not prove clinical correctness."
+}

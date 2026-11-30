@@ -1,0 +1,14 @@
+{
+  "date": "2026-11-30T08:11:48.976Z",
+  "base": "https://care-ai-clinic-preview.netlify.app",
+  "provider": "Actual Gemini; remote Neon PostgreSQL",
+  "passed": true,
+  "checks": [
+    "Hosted HTTPS sign-in and secure cookies",
+    "Live Gemini reply survives reload",
+    "Read-only submission",
+    "Clinician patient/session selection and generated output",
+    "All four sections including supported abstention",
+    "Suggestion decisions and reviewed state survive reload"
+  ]
+}

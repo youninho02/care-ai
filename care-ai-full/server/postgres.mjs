@@ -1,0 +1,3 @@
+import pg from 'pg';
+import migration from './migration.mjs';
+export async function openPostgres(url){if(!url)throw new Error('DATABASE_URL is required for the hosted app.');const endpoint=new URL(url);if(endpoint.hostname.endsWith('.neon.tech'))endpoint.searchParams.set('sslmode','verify-full');const pool=new pg.Pool({connectionString:endpoint.toString(),max:5,idleTimeoutMillis:20000,connectionTimeoutMillis:12000});const db={query:(...args)=>pool.query(...args),transaction:async fn=>{const client=await pool.connect();try{await client.query('BEGIN');const value=await fn(client);await client.query('COMMIT');return value;}catch(e){await client.query('ROLLBACK');throw e;}finally{client.release();}},close:()=>pool.end(),mode:'postgres'};await db.query(migration);return db;}

@@ -1,0 +1,101 @@
+[
+  {
+    "id": "nhs-knee-2026",
+    "publisher": "NHS website",
+    "title": "Knee pain",
+    "url": "https://www.nhs.uk/symptoms/knee-pain/",
+    "section": "Common causes; urgent advice; treatments",
+    "sourceReviewed": "2023-12-21",
+    "captured": "2026-11-30",
+    "reviewStatus": "Source checked for demo; not independently clinically validated",
+    "keywords": "knee knees joint swelling kneeling twisting running gout arthritis",
+    "quote": "Pain after overstretching, overusing or twisting, often during exercise",
+    "context": "Adapted reference notes: the source lists sprains/strains after overuse or twisting, tendonitis with repetitive activity, osteoarthritis with bilateral stiffness, bursitis with kneeling, and gout or septic arthritis with sudden hot/red severe pain. These are possibilities, not diagnoses. Inability to bear weight, marked swelling/deformity, locking, or fever with a hot/red knee call for urgent assessment. Treatment depends on cause; the page mentions physiotherapy, possible scans/specialist referral, and paracetamol or ibuprofen. Medicine suitability and examination remain unestablished by chat. No dosing information is included.",
+    "conditions": [
+      "Sprain or strain",
+      "Tendonitis",
+      "Osteoarthritis",
+      "Bursitis",
+      "Gout",
+      "Septic arthritis"
+    ],
+    "medicines": [
+      "paracetamol",
+      "ibuprofen"
+    ],
+    "attribution": "Contains public sector information licensed under the Open Government Licence v3.0.",
+    "licence": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+  },
+  {
+    "id": "nhs-headache-2026",
+    "publisher": "NHS website",
+    "title": "Headaches",
+    "url": "https://www.nhs.uk/symptoms/headaches/",
+    "section": "Causes; when to get help; symptom diary",
+    "sourceReviewed": "2024-04-17",
+    "captured": "2026-11-30",
+    "reviewStatus": "Source checked for demo; not independently clinically validated",
+    "keywords": "headache headaches head migraine vision nausea light stress dehydration",
+    "quote": "it started suddenly and is extremely painful",
+    "context": "Adapted reference notes: listed headache causes include illness, stress, eyesight problems, dehydration, irregular meals, excess painkillers and hormonal changes; severe headache can involve migraine or cluster headache. A headache diary may help identify triggers. The page mentions paracetamol or ibuprofen but does not establish individual suitability. Urgent assessment is described for visual problems, exertional triggers or vomiting; emergency features include sudden extreme pain, seizure, weakness, confusion, vision loss, recent head injury, or fever/stiff neck. This is limited public information, not a complete diagnostic or investigation guideline. Do not invent imaging or dosing recommendations.",
+    "conditions": [
+      "Migraine",
+      "Cluster headache",
+      "Dehydration-related headache",
+      "Stress-related headache",
+      "Medication-overuse headache"
+    ],
+    "medicines": [
+      "paracetamol",
+      "ibuprofen"
+    ],
+    "attribution": "Contains public sector information licensed under the Open Government Licence v3.0.",
+    "licence": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+  },
+  {
+    "id": "nhs-back-2026",
+    "publisher": "NHS website",
+    "title": "Back pain",
+    "url": "https://www.nhs.uk/conditions/back-pain/",
+    "section": "Causes; urgent symptoms; treatment",
+    "sourceReviewed": "2026-03-05",
+    "captured": "2026-11-30",
+    "reviewStatus": "Source checked for demo; not independently clinically validated",
+    "keywords": "back spine lumbar sciatica leg legs numbness lifting",
+    "quote": "A common cause of back pain is an injury like a pulled muscle",
+    "context": "Adapted reference notes: causes listed include muscular strain, slipped disc, sciatica and ankylosing spondylitis; rare serious causes include fracture, cancer or infection. The page describes emergency assessment for bilateral leg neurological symptoms, genital/anal sensory loss, bladder/bowel changes, chest pain or serious trauma. Severe sudden or rapidly worsening pain or feeling systemically unwell needs urgent assessment. It discusses activity, physiotherapy and anti-inflammatory medicine such as ibuprofen when suitable; paracetamol alone is not recommended for back pain. The page does not establish a need for a particular scan or individual drug suitability. No doses are provided.",
+    "conditions": [
+      "Muscle strain",
+      "Slipped disc",
+      "Sciatica",
+      "Ankylosing spondylitis"
+    ],
+    "medicines": [
+      "ibuprofen"
+    ],
+    "attribution": "Contains public sector information licensed under the Open Government Licence v3.0.",
+    "licence": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+  },
+  {
+    "id": "niams-gout-2026",
+    "publisher": "NIAMS, National Institutes of Health",
+    "title": "Gout: Diagnosis, Treatment, and Steps to Take",
+    "url": "https://www.niams.nih.gov/health-topics/gout/diagnosis-treatment-and-steps-to-take",
+    "section": "Diagnosis of gout; treatment of gout",
+    "sourceReviewed": "December 2023",
+    "captured": "2026-11-30",
+    "reviewStatus": "Source checked for demo; not independently clinically validated",
+    "keywords": "gout urate knee knees joint crystals flare",
+    "quote": "Order a laboratory test to check urate levels in your blood.",
+    "context": "Adapted reference notes: clinicians assess symptoms, risk factors, medications and the affected joints when considering gout; other conditions can resemble it. Investigation options described include blood urate, fluid sampling for urate crystals, and ultrasound or special CT for crystal deposition or alternative explanations. Treatment depends on the person and aims to address flares and underlying hyperuricemia. Flare options include anti-inflammatory medicines, colchicine and corticosteroids. Suitability, contraindications and interactions need clinician assessment; this excerpt supplies no doses and does not support starting a specific drug from chat alone. Primary care providers and rheumatologists manage gout. This reference does not define urgency thresholds; use a separately supported source or abstain.",
+    "conditions": [
+      "Gout"
+    ],
+    "medicines": [
+      "colchicine",
+      "corticosteroids"
+    ],
+    "attribution": "Adapted from NIAMS public-domain text. No endorsement implied.",
+    "licence": "https://www.niams.nih.gov/disclaimer"
+  }
+]
