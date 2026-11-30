@@ -8,3 +8,5 @@ client/dist/
 deploy/
 
 .data*/
+
+verification/netlify-upload.txt

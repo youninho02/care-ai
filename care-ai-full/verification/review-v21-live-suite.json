@@ -1,0 +1,124 @@
+{
+  "date": "2026-11-30T10:28:31.511Z",
+  "model": "gemini-3.5-flash-lite",
+  "mode": "Live grounded summary/support; chat provider mocked",
+  "results": [
+    {
+      "case": "ordinary knee",
+      "passed": true,
+      "latencyMs": 5006,
+      "summaryItems": 6,
+      "suggestionTypes": [
+        "diagnoses",
+        "investigations",
+        "medication",
+        "urgency"
+      ],
+      "references": 4,
+      "sections": [
+        {
+          "type": "diagnoses",
+          "status": "suggestions",
+          "nextSteps": 2,
+          "origin": "ai_review"
+        },
+        {
+          "type": "investigations",
+          "status": "suggestions",
+          "nextSteps": 2,
+          "origin": "ai_review"
+        },
+        {
+          "type": "medication",
+          "status": "suggestions",
+          "nextSteps": 2,
+          "origin": "ai_review"
+        },
+        {
+          "type": "urgency",
+          "status": "suggestions",
+          "nextSteps": 2,
+          "origin": "ai_review"
+        }
+      ],
+      "usage": {
+        "serviceTier": "standard",
+        "totalTokenCount": 4254,
+        "promptTokenCount": 2281,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 2281
+          }
+        ],
+        "candidatesTokenCount": 1973
+      },
+      "gaps": [
+        "Patient age is not established in the current messages.",
+        "Physical examination findings such as joint stability, range of motion, and localized tenderness are missing."
+      ]
+    },
+    {
+      "case": "negation",
+      "passed": true,
+      "latencyMs": 4747,
+      "summaryItems": 6,
+      "suggestionTypes": [
+        "diagnoses",
+        "investigations",
+        "medication",
+        "urgency"
+      ],
+      "references": 4,
+      "sections": [
+        {
+          "type": "diagnoses",
+          "status": "suggestions",
+          "nextSteps": 2,
+          "origin": "ai_review"
+        },
+        {
+          "type": "investigations",
+          "status": "suggestions",
+          "nextSteps": 1,
+          "origin": "ai_review"
+        },
+        {
+          "type": "medication",
+          "status": "suggestions",
+          "nextSteps": 2,
+          "origin": "ai_review"
+        },
+        {
+          "type": "urgency",
+          "status": "suggestions",
+          "nextSteps": 1,
+          "origin": "ai_review"
+        }
+      ],
+      "usage": {
+        "serviceTier": "standard",
+        "totalTokenCount": 4083,
+        "promptTokenCount": 2267,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 2267
+          }
+        ],
+        "candidatesTokenCount": 1816
+      },
+      "gaps": [
+        "Timeline of symptom onset and triggers",
+        "Comprehensive medical and medication history",
+        "Physical examination of the knee"
+      ]
+    },
+    {
+      "passed": false,
+      "error": "Gemini is temporarily unavailable. Your saved request is kept; retry manually.",
+      "providerStatus": 503
+    }
+  ],
+  "limits": "Synthetic software evidence, not clinical validation; source attribution does not prove clinical correctness."
+}

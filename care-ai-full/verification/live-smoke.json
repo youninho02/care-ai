@@ -1,32 +1,35 @@
 {
-  "date": "2026-11-30T00:03:08.343Z",
+  "date": "2026-11-30T10:25:09.282Z",
   "model": "gemini-3.5-flash-lite",
   "mode": "Live chat and grounded summary/support",
   "results": [
     {
       "case": "full live flow",
       "passed": true,
-      "latencyMs": 2849,
+      "latencyMs": 7428,
       "summaryItems": 6,
       "suggestionTypes": [
-        "diagnoses"
+        "diagnoses",
+        "investigations",
+        "medication",
+        "urgency"
       ],
-      "references": 1,
+      "references": 4,
       "usage": {
         "serviceTier": "standard",
-        "totalTokenCount": 1675,
-        "promptTokenCount": 965,
+        "totalTokenCount": 4371,
+        "promptTokenCount": 2321,
         "promptTokensDetails": [
           {
             "modality": "TEXT",
-            "tokenCount": 965
+            "tokenCount": 2321
           }
         ],
-        "candidatesTokenCount": 710
+        "candidatesTokenCount": 2050
       },
       "gaps": [
-        "Physical examination of the right knee",
-        "Detailed characterisation of the pain"
+        "Physical examination of the right knee is missing.",
+        "Detailed adult age and suitability verification for medications is required."
       ]
     }
   ],

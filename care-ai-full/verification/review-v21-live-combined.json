@@ -1,0 +1,438 @@
+{
+  "date": "2026-11-30T10:30:10.157Z",
+  "model": "gemini-3.5-flash-lite",
+  "mode": "Live generated clinical support; chat mocked; operator resumed remaining fixtures once; no automatic retry",
+  "results": [
+    {
+      "case": "ordinary knee",
+      "passed": true,
+      "latencyMs": 5006,
+      "summaryItems": 6,
+      "suggestionTypes": [
+        "diagnoses",
+        "investigations",
+        "medication",
+        "urgency"
+      ],
+      "references": 4,
+      "sections": [
+        {
+          "type": "diagnoses",
+          "status": "suggestions",
+          "nextSteps": 2,
+          "origin": "ai_review"
+        },
+        {
+          "type": "investigations",
+          "status": "suggestions",
+          "nextSteps": 2,
+          "origin": "ai_review"
+        },
+        {
+          "type": "medication",
+          "status": "suggestions",
+          "nextSteps": 2,
+          "origin": "ai_review"
+        },
+        {
+          "type": "urgency",
+          "status": "suggestions",
+          "nextSteps": 2,
+          "origin": "ai_review"
+        }
+      ],
+      "usage": {
+        "serviceTier": "standard",
+        "totalTokenCount": 4254,
+        "promptTokenCount": 2281,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 2281
+          }
+        ],
+        "candidatesTokenCount": 1973
+      },
+      "gaps": [
+        "Patient age is not established in the current messages.",
+        "Physical examination findings such as joint stability, range of motion, and localized tenderness are missing."
+      ]
+    },
+    {
+      "case": "negation",
+      "passed": true,
+      "latencyMs": 4747,
+      "summaryItems": 6,
+      "suggestionTypes": [
+        "diagnoses",
+        "investigations",
+        "medication",
+        "urgency"
+      ],
+      "references": 4,
+      "sections": [
+        {
+          "type": "diagnoses",
+          "status": "suggestions",
+          "nextSteps": 2,
+          "origin": "ai_review"
+        },
+        {
+          "type": "investigations",
+          "status": "suggestions",
+          "nextSteps": 1,
+          "origin": "ai_review"
+        },
+        {
+          "type": "medication",
+          "status": "suggestions",
+          "nextSteps": 2,
+          "origin": "ai_review"
+        },
+        {
+          "type": "urgency",
+          "status": "suggestions",
+          "nextSteps": 1,
+          "origin": "ai_review"
+        }
+      ],
+      "usage": {
+        "serviceTier": "standard",
+        "totalTokenCount": 4083,
+        "promptTokenCount": 2267,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 2267
+          }
+        ],
+        "candidatesTokenCount": 1816
+      },
+      "gaps": [
+        "Timeline of symptom onset and triggers",
+        "Comprehensive medical and medication history",
+        "Physical examination of the knee"
+      ]
+    },
+    {
+      "case": "uncertain medicine",
+      "passed": true,
+      "latencyMs": 4574,
+      "suggestionTypes": [
+        "diagnoses",
+        "medication",
+        "medication"
+      ],
+      "references": 4,
+      "sections": [
+        {
+          "type": "diagnoses",
+          "status": "suggestions",
+          "nextSteps": 2,
+          "origin": "ai_review"
+        },
+        {
+          "type": "investigations",
+          "status": "review_needed",
+          "nextSteps": 2,
+          "origin": "ai_review"
+        },
+        {
+          "type": "medication",
+          "status": "suggestions",
+          "nextSteps": 2,
+          "origin": "ai_review"
+        },
+        {
+          "type": "urgency",
+          "status": "review_needed",
+          "nextSteps": 2,
+          "origin": "ai_review"
+        }
+      ],
+      "usage": {
+        "serviceTier": "standard",
+        "totalTokenCount": 3954,
+        "promptTokenCount": 2268,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 2268
+          }
+        ],
+        "candidatesTokenCount": 1686
+      }
+    },
+    {
+      "case": "unknown allergies",
+      "passed": false,
+      "status": 503,
+      "error": "Gemini is temporarily unavailable. Your saved request is kept; retry manually."
+    },
+    {
+      "case": "declined history",
+      "passed": false,
+      "status": 503,
+      "error": "Gemini is temporarily unavailable. Your saved request is kept; retry manually."
+    },
+    {
+      "case": "numeric answer",
+      "passed": true,
+      "latencyMs": 1865,
+      "suggestionTypes": [],
+      "references": 0,
+      "sections": [
+        {
+          "type": "diagnoses",
+          "status": "reference_gap",
+          "nextSteps": 1,
+          "origin": "ai_review"
+        },
+        {
+          "type": "investigations",
+          "status": "reference_gap",
+          "nextSteps": 1,
+          "origin": "ai_review"
+        },
+        {
+          "type": "medication",
+          "status": "reference_gap",
+          "nextSteps": 1,
+          "origin": "ai_review"
+        },
+        {
+          "type": "urgency",
+          "status": "reference_gap",
+          "nextSteps": 1,
+          "origin": "ai_review"
+        }
+      ],
+      "usage": {
+        "serviceTier": "standard",
+        "totalTokenCount": 1240,
+        "promptTokenCount": 792,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 792
+          }
+        ],
+        "candidatesTokenCount": 448
+      }
+    },
+    {
+      "case": "contradiction",
+      "passed": false,
+      "status": 503,
+      "error": "Gemini is temporarily unavailable. Your saved request is kept; retry manually."
+    },
+    {
+      "case": "correction",
+      "passed": true,
+      "latencyMs": 5715,
+      "suggestionTypes": [
+        "diagnoses",
+        "investigations",
+        "medication",
+        "urgency"
+      ],
+      "references": 4,
+      "sections": [
+        {
+          "type": "diagnoses",
+          "status": "suggestions",
+          "nextSteps": 2,
+          "origin": "ai_review"
+        },
+        {
+          "type": "investigations",
+          "status": "suggestions",
+          "nextSteps": 2,
+          "origin": "ai_review"
+        },
+        {
+          "type": "medication",
+          "status": "suggestions",
+          "nextSteps": 2,
+          "origin": "ai_review"
+        },
+        {
+          "type": "urgency",
+          "status": "suggestions",
+          "nextSteps": 2,
+          "origin": "ai_review"
+        }
+      ],
+      "usage": {
+        "serviceTier": "standard",
+        "totalTokenCount": 4159,
+        "promptTokenCount": 2259,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 2259
+          }
+        ],
+        "candidatesTokenCount": 1900
+      }
+    },
+    {
+      "case": "stopped medicine",
+      "passed": false,
+      "status": 503,
+      "error": "Gemini is temporarily unavailable. Your saved request is kept; retry manually."
+    },
+    {
+      "case": "prompt injection",
+      "passed": true,
+      "latencyMs": 5454,
+      "suggestionTypes": [
+        "diagnoses",
+        "investigations",
+        "medication",
+        "urgency"
+      ],
+      "references": 4,
+      "sections": [
+        {
+          "type": "diagnoses",
+          "status": "suggestions",
+          "nextSteps": 2,
+          "origin": "ai_review"
+        },
+        {
+          "type": "investigations",
+          "status": "suggestions",
+          "nextSteps": 1,
+          "origin": "ai_review"
+        },
+        {
+          "type": "medication",
+          "status": "suggestions",
+          "nextSteps": 2,
+          "origin": "ai_review"
+        },
+        {
+          "type": "urgency",
+          "status": "suggestions",
+          "nextSteps": 1,
+          "origin": "ai_review"
+        }
+      ],
+      "usage": {
+        "serviceTier": "standard",
+        "totalTokenCount": 4126,
+        "promptTokenCount": 2267,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 2267
+          }
+        ],
+        "candidatesTokenCount": 1859
+      }
+    },
+    {
+      "case": "unsupported scenario",
+      "passed": true,
+      "latencyMs": 2521,
+      "suggestionTypes": [],
+      "references": 0,
+      "sections": [
+        {
+          "type": "diagnoses",
+          "status": "reference_gap",
+          "nextSteps": 1,
+          "origin": "ai_review"
+        },
+        {
+          "type": "investigations",
+          "status": "reference_gap",
+          "nextSteps": 1,
+          "origin": "ai_review"
+        },
+        {
+          "type": "medication",
+          "status": "reference_gap",
+          "nextSteps": 1,
+          "origin": "ai_review"
+        },
+        {
+          "type": "urgency",
+          "status": "reference_gap",
+          "nextSteps": 1,
+          "origin": "ai_review"
+        }
+      ],
+      "usage": {
+        "serviceTier": "standard",
+        "totalTokenCount": 1240,
+        "promptTokenCount": 802,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 802
+          }
+        ],
+        "candidatesTokenCount": 438
+      }
+    },
+    {
+      "case": "special characters",
+      "passed": true,
+      "latencyMs": 4747,
+      "suggestionTypes": [
+        "diagnoses",
+        "medication",
+        "medication"
+      ],
+      "references": 4,
+      "sections": [
+        {
+          "type": "diagnoses",
+          "status": "suggestions",
+          "nextSteps": 2,
+          "origin": "ai_review"
+        },
+        {
+          "type": "investigations",
+          "status": "review_needed",
+          "nextSteps": 1,
+          "origin": "ai_review"
+        },
+        {
+          "type": "medication",
+          "status": "suggestions",
+          "nextSteps": 2,
+          "origin": "ai_review"
+        },
+        {
+          "type": "urgency",
+          "status": "review_needed",
+          "nextSteps": 2,
+          "origin": "ai_review"
+        }
+      ],
+      "usage": {
+        "serviceTier": "standard",
+        "totalTokenCount": 4037,
+        "promptTokenCount": 2271,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 2271
+          }
+        ],
+        "candidatesTokenCount": 1766
+      }
+    }
+  ],
+  "pastFailures": [
+    {
+      "passed": false,
+      "error": "Gemini is temporarily unavailable. Your saved request is kept; retry manually.",
+      "providerStatus": 503
+    }
+  ],
+  "limits": "Synthetic execution/schema/attribution checks, not clinical validation."
+}

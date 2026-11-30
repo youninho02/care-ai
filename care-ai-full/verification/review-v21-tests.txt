@@ -1,0 +1,40 @@
+✔ login cookie is HttpOnly and SameSite; secret config never appears (5013.6016ms)
+✔ cross-origin, missing CSRF and unauthenticated access are rejected (64.2535ms)
+✔ no public doctor signup or arbitrary source-file serving (53.3756ms)
+✔ saved account and conversation survive a complete database restart (12457.8833ms)
+✔ login uses opaque sessions and logout invalidates access (3800.6436ms)
+✔ patient isolation, private drafts and authorised clinician assignments (89.9641ms)
+✔ one send request persists one patient message and one AI reply (59.4595ms)
+✔ patient corrections preserve originals; submitted conversations are immutable (103.0234ms)
+✔ all four suggestions require decisions; edits invalidate reviewed status (86.2107ms)
+✔ confirmed history is dated and separate from suggestions; follow-ups create a new id (58.6319ms)
+✔ late conversation context retains the latest messages beyond forty stored rows (317.2945ms)
+✔ failed AI response keeps patient message and retries without duplication (21.8808ms)
+✔ synthetic fixture: ordinary knee (43.3022ms)
+✔ synthetic fixture: negation (50.4231ms)
+✔ synthetic fixture: uncertain medicine (37.4131ms)
+✔ synthetic fixture: unknown allergies (30.4482ms)
+✔ synthetic fixture: declined history (50.7ms)
+✔ synthetic fixture: numeric answer (46.5912ms)
+✔ synthetic fixture: contradiction (53.5509ms)
+✔ synthetic fixture: correction (64.5125ms)
+✔ synthetic fixture: stopped medicine (32.8767ms)
+✔ synthetic fixture: prompt injection (34.2469ms)
+✔ synthetic fixture: unsupported scenario (36.827ms)
+✔ synthetic fixture: special characters (60.8595ms)
+✔ unsupported references, assistant evidence and dose output are rejected (2.0195ms)
+✔ clinician edits keep prior versions in the private audit (94.7545ms)
+✔ retention removes deleted-source history snapshots and dependent data (58.509ms)
+✔ sparse and unsupported accounts always receive four actionable reviews without invented suggestions (118.6145ms)
+✔ related reference retrieval covers knee and ankle without unrelated gout assumptions (7.4192ms)
+✔ legacy reviews adapt without rewriting stored output, decisions or transcript (72.2921ms)
+✔ refresh requires clinician assignment, preserves an earlier review and blocks concurrent review edits (90.4334ms)
+✔ review guidance rejects false sources and numeric medicine doses (1.8592ms)
+ℹ tests 32
+ℹ suites 0
+ℹ pass 32
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 25522.9463

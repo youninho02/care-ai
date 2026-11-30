@@ -2,3 +2,7 @@ packages: []
 overrides:
   rollup: npm:@rollup/wasm-node@4.68.9
   esbuild: npm:esbuild-wasm@0.25.12
+
+# This optional dependency script is not needed by the packaged SDK.
+allowBuilds:
+  protobufjs: false

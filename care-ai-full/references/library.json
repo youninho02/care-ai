@@ -24,7 +24,25 @@
       "ibuprofen"
     ],
     "attribution": "Contains public sector information licensed under the Open Government Licence v3.0.",
-    "licence": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    "licence": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+    "triggers": [
+      "knee",
+      "knees",
+      "kneecap",
+      "patella"
+    ],
+    "supports": [
+      "diagnoses",
+      "investigations",
+      "medication",
+      "urgency"
+    ],
+    "relatedIds": [
+      "nhs-sprain-2026",
+      "nhs-paracetamol-2026",
+      "nhs-ibuprofen-2026"
+    ],
+    "version": "2026-11-30.2"
   },
   {
     "id": "nhs-headache-2026",
@@ -50,7 +68,23 @@
       "ibuprofen"
     ],
     "attribution": "Contains public sector information licensed under the Open Government Licence v3.0.",
-    "licence": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    "licence": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+    "triggers": [
+      "headache",
+      "headaches",
+      "head ache",
+      "migraine"
+    ],
+    "supports": [
+      "diagnoses",
+      "medication",
+      "urgency"
+    ],
+    "relatedIds": [
+      "nhs-paracetamol-2026",
+      "nhs-ibuprofen-2026"
+    ],
+    "version": "2026-11-30.2"
   },
   {
     "id": "nhs-back-2026",
@@ -74,7 +108,26 @@
       "ibuprofen"
     ],
     "attribution": "Contains public sector information licensed under the Open Government Licence v3.0.",
-    "licence": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    "licence": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+    "triggers": [
+      "back pain",
+      "back hurts",
+      "back is sore",
+      "lower back",
+      "sciatica",
+      "lumbar",
+      "spine",
+      "slipped disc"
+    ],
+    "supports": [
+      "diagnoses",
+      "medication",
+      "urgency"
+    ],
+    "relatedIds": [
+      "nhs-ibuprofen-2026"
+    ],
+    "version": "2026-11-30.2"
   },
   {
     "id": "niams-gout-2026",
@@ -96,6 +149,115 @@
       "corticosteroids"
     ],
     "attribution": "Adapted from NIAMS public-domain text. No endorsement implied.",
-    "licence": "https://www.niams.nih.gov/disclaimer"
+    "licence": "https://www.niams.nih.gov/disclaimer",
+    "triggers": [
+      "gout",
+      "urate",
+      "uric acid",
+      "podagra"
+    ],
+    "supports": [
+      "diagnoses",
+      "investigations",
+      "medication"
+    ],
+    "relatedIds": [],
+    "version": "2026-11-30.2"
+  },
+  {
+    "publisher": "NHS website",
+    "captured": "2026-11-30",
+    "reviewStatus": "Source checked for demo; not independently clinically validated",
+    "version": "2026-11-30.2",
+    "attribution": "Contains public sector information licensed under the Open Government Licence v3.0.",
+    "licence": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+    "id": "nhs-sprain-2026",
+    "title": "Sprains and strains",
+    "url": "https://www.nhs.uk/conditions/sprains-and-strains/",
+    "section": "Symptoms; treatment; urgent and emergency advice",
+    "sourceReviewed": "2024-04-23",
+    "keywords": "sprain strain ankle wrist foot knee injury twisting overuse pulled muscle",
+    "triggers": [
+      "sprain",
+      "strain",
+      "sprained",
+      "strained",
+      "twisted",
+      "twisting",
+      "rolled ankle",
+      "ankle",
+      "wrist",
+      "pulled muscle",
+      "overstretched"
+    ],
+    "relatedIds": [
+      "nhs-paracetamol-2026",
+      "nhs-ibuprofen-2026"
+    ],
+    "supports": [
+      "diagnoses",
+      "investigations",
+      "medication",
+      "urgency"
+    ],
+    "quote": "You may need an X-ray",
+    "context": "Adapted reference notes: a sprain involves a ligament and a strain a muscle; symptoms can include local pain, tenderness, swelling, bruising or reduced function after overstretching or twisting. Treatment depends on assessment. The source discusses protection, rest, ice, compression, elevation, later comfortable movement and physiotherapy for delayed recovery. It lists paracetamol and topical or oral ibuprofen options; individual suitability needs checking. Some injuries need an X-ray or hospital assessment; this does not justify routine imaging for every sore joint. Severe or worsening pain/swelling, inability to bear weight, stiffness or fever/shivering require urgent assessment. A crack, deformity, numbness/tingling or cold/discoloured skin calls for emergency assessment for possible fracture. Do not infer absence of these features from silence.",
+    "conditions": [
+      "Sprain or strain"
+    ],
+    "medicines": [
+      "paracetamol",
+      "ibuprofen"
+    ]
+  },
+  {
+    "publisher": "NHS website",
+    "captured": "2026-11-30",
+    "reviewStatus": "Source checked for demo; not independently clinically validated",
+    "version": "2026-11-30.2",
+    "attribution": "Contains public sector information licensed under the Open Government Licence v3.0.",
+    "licence": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+    "id": "nhs-paracetamol-2026",
+    "title": "Paracetamol for adults",
+    "url": "https://www.nhs.uk/medicines/paracetamol-for-adults/",
+    "section": "Suitability; interactions",
+    "sourceReviewed": "2026-03-24",
+    "keywords": "paracetamol adult suitability allergy liver kidney alcohol interactions",
+    "triggers": [],
+    "relatedIds": [],
+    "supports": [
+      "medication"
+    ],
+    "quote": "Most adults can take paracetamol.",
+    "context": "Adapted reference notes: this source is for adults. Paracetamol is a pain-relief option for some conditions, but age, indication and individual suitability must be established. Previous allergy, kidney/liver conditions and alcohol dependence or binge drinking need checking. The source highlights interactions with other products containing paracetamol and with some anticoagulant, anti-sickness and antibiotic medicines. Review the full medication list and avoid duplicate ingredients; consult a pharmacist or clinician where suitability is unclear. This excerpt contains no dosing information and does not establish that a particular patient should take it.",
+    "conditions": [],
+    "medicines": [
+      "paracetamol"
+    ]
+  },
+  {
+    "publisher": "NHS website",
+    "captured": "2026-11-30",
+    "reviewStatus": "Source checked for demo; not independently clinically validated",
+    "version": "2026-11-30.2",
+    "attribution": "Contains public sector information licensed under the Open Government Licence v3.0.",
+    "licence": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+    "id": "nhs-ibuprofen-2026",
+    "title": "Ibuprofen for adults",
+    "url": "https://www.nhs.uk/medicines/ibuprofen-for-adults/",
+    "section": "Suitability; interactions",
+    "sourceReviewed": "2025-08-27",
+    "keywords": "ibuprofen adult NSAID suitability ulcer asthma pregnancy anticoagulants kidney liver heart",
+    "triggers": [],
+    "relatedIds": [],
+    "supports": [
+      "medication"
+    ],
+    "quote": "But ibuprofen is not suitable for everyone.",
+    "context": "Adapted reference notes: adult ibuprofen can help pain and inflammation, subject to individual assessment. Check previous reactions to ibuprofen, aspirin or other NSAIDs, ulcers, asthma/allergies, heart/liver/kidney conditions, clotting problems, stroke and pregnancy or attempts to conceive. The page describes interactions with anticoagulants, steroids, some antidepressants and blood-pressure medicines. Concurrent NSAIDs raise adverse-effect risk. Age and relevant history are not established merely by a pain complaint. Use this as a clinician suitability checklist, without supplying a dose, prescription or assumption that an unreported contraindication is absent.",
+    "conditions": [],
+    "medicines": [
+      "ibuprofen"
+    ]
   }
 ]

@@ -26,3 +26,15 @@ No qualified clinician evaluation, customer/buyer validation, group usability tr
 ## Source and AI record
 
 Based on the reviewed Assisted-Consultation repository commit aa2f0a1b7010ba824ecccfff9bac8b356fa950ff; original MIT notice retained. Codex substantially refactored the workflows and implemented tests. Gemini produced live outputs using server/ai.mjs prompt version care-ai-conversation-2.0. Medical sources and reuse metadata are versioned in references/library.json; references were checked against official NHS and NIAMS pages. No clinical tester participation is invented.
+
+## Clinical review refinement — 30 November 2026
+
+Prompt care-ai-conversation-2.1; seven references at library version 2026-11-30.2. Removed generic empty-section cards and added complete review guidance, related-source retrieval and clinician-only archived refresh. Older outputs adapt at read time without stored-output/review changes. Refresh preserves transcript/notes, archives the earlier review, invalidates the new review and avoids duplicate history facts.
+
+32 regression tests and the production build passed (review-v21-tests.txt). The extended mocked browser flow passed, including four actionable reference-gap cards, source/note navigation, archived refresh and phone layout. New source and dose-attribution checks passed.
+
+Live checks: the complete fictional knee case produced suggestions in all four sections. In the twelve-fixture evaluation, eight completed and all eight had four actionable sections; four calls were interrupted by Gemini HTTP 503 (provider unavailable), not accepted as passing. Their saved requests remain manually retryable. See review-v21-live-combined.json, including prior failed attempts. No paid fallback or automatic provider retry was added. Structural/source checks do not establish medical correctness.
+
+First deployment 6b0d512ccaef3cdab6ebf6fd stopped at dependency installation because pnpm 11 required an explicit decision on the optional protobufjs build script. Kept that script disabled with allowBuilds: false; installation then passed. Corrected production deployment 6b0d524655c8bc9e9f21ecb1 is ready per Netlify MCP. Existing production secrets and saved group cases were preserved; the latest group-approved landing assets were retained. Hosted verification is recorded separately in review-v21-hosted.json.
+
+Hosted refinement check passed using isolated temporary accounts: an older one-suggestion visit immediately showed three actionable review cards without stored-output/review mutation; an explicit refresh completed with live Gemini and populated all four sections while retaining transcript, notes and the previous reviewed output. The test-only account cleanup initially hit a foreign-key ordering error; its exact temporary clinic was subsequently removed with corrected deletion order and zero remaining accounts verified. No group accounts/cases were used. Published asset/private-path checks also passed against the corrected deployment. See review-v21-hosted.json.

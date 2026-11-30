@@ -6,3 +6,5 @@
 
 .modal::backdrop{background:rgba(19,43,41,.38);backdrop-filter:blur(3px)}
 dialog.modal{border:1px solid var(--border,#d9e4df);margin:auto;max-width:min(560px,calc(100vw - 32px));max-height:calc(100dvh - 40px);overflow:auto}
+
+.support-controls{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.clinical-review h5{font-size:14px;margin:20px 0 8px}.clinical-review ol,.clinical-review ul{padding-left:22px}.clinical-review li{margin:8px 0;line-height:1.6}.review-gaps{border-left:2px solid #d7bd8c;padding-left:16px;margin:20px 0}.clinical-review .actions{margin-top:20px}.clinical-review>.meta{max-width:75ch}@media(max-width:760px){.support-controls{width:100%;align-items:flex-start;flex-direction:column}.support-controls button{width:100%}}

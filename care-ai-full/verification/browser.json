@@ -1,5 +1,5 @@
 {
-  "date": "2026-11-30T08:49:02.071Z",
+  "date": "2026-11-30T10:32:55.798Z",
   "provider": "mocked, no Gemini calls",
   "passed": true,
   "checks": [
@@ -10,6 +10,7 @@
     "Accept suggestions, mark reviewed, note edit invalidation",
     "Follow-up with confirmed history",
     "320–1440px overflow and target-height checks",
+    "Four actionable sparse/reference-gap sections and audited refresh",
     "No browser storage or JS exceptions"
   ],
   "errors": []

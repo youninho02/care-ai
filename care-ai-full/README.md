@@ -44,3 +44,7 @@ See verification/RESULTS.md for measured checks and limits. Test accounts and cl
 Foundation: https://github.com/Moad-S/Assisted-Consultation at aa2f0a1b7010ba824ecccfff9bac8b356fa950ff. Retained React/Vite, Express/PostgreSQL structure and Markdown component approach; screens and backend workflows were substantially refactored for the agreed PRD. Original MIT notice retained in LICENSE.upstream.txt; upstream package metadata also used ISC, so attribution is preserved rather than a new rights claim. Unused legacy files are not imported or included in the deployment allowlist.
 
 AI use: Codex assisted design implementation, backend refactoring, prompts, tests and documentation; Gemini performs actual chat and clinician-output generation. Prompts are versioned in server/ai.mjs; synthetic fixtures and live metadata are in test/ and verification/. Retain this record for coursework disclosure.
+
+## Clinical review update
+
+All four sections now provide supported suggestions or actionable review guidance. The old generic empty-state message is removed. Clinicians can refresh older visits using current references while preserving their transcript and earlier review in history. Prompt 2.1 and seven versioned references are documented in ../docs/CLINICAL_REVIEW.md; see verification/review-v21-* for current checks and any provider failures.

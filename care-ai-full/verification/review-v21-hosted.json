@@ -1,0 +1,22 @@
+{
+  "date": "2026-11-30T10:42:21.020Z",
+  "base": "https://care-ai-clinic-preview.netlify.app",
+  "mode": "Hosted legacy-session adaptation and explicit refresh; live Gemini; isolated temporary accounts",
+  "passed": true,
+  "checks": [
+    "Legacy single-suggestion visit shows three actionable review cards immediately",
+    "Read adaptation preserves stored output/review",
+    "Explicit refresh completes through Netlify waitUntil with live Gemini",
+    "Four populated clinical review sections",
+    "Transcript/notes/history preserved; refreshed review invalidated",
+    "Temporary verification accounts/case removed; group accounts untouched"
+  ],
+  "suggestionTypes": [
+    "diagnoses",
+    "medication",
+    "medication",
+    "investigations",
+    "urgency"
+  ],
+  "cleanupNote": "Feature assertions passed on initial run; test-only cleanup initially hit FK 23503. Corrected deletion order, removed the exact verification clinic, and verified no temporary accounts remain."
+}

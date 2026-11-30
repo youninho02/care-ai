@@ -10,7 +10,7 @@ const pkg=JSON.parse(await readFile(path.join(root,'package.json'),'utf8'));pkg.
 for(const name of ['index.html','style.css','app.js','icon.svg'])await copyFile(path.join(root,'../care-ai-landing/public',name),path.join(stage,'public',name));
 async function copyTree(from,to){await mkdir(to,{recursive:true});for(const item of await readdir(from,{withFileTypes:true})){if(item.isDirectory())await copyTree(path.join(from,item.name),path.join(to,item.name));else await copyFile(path.join(from,item.name),path.join(to,item.name));}}
 await copyTree(path.join(root,'client/dist'),path.join(stage,'public/app'));
-for(const name of ['config.mjs','postgres.mjs','migration.mjs','app.mjs','service.mjs','ai.mjs','errors.mjs'])await copyFile(path.join(root,'server',name),path.join(stage,'server',name));
+for(const name of ['clinical-review.mjs','config.mjs','postgres.mjs','migration.mjs','app.mjs','service.mjs','ai.mjs','errors.mjs'])await copyFile(path.join(root,'server',name),path.join(stage,'server',name));
 for(const name of ['netlify/server/index.mjs','references/library.json'])await copyFile(path.join(root,name),path.join(stage,name));
 await writeFile(path.join(stage,'.gitignore'),'node_modules/\n.netlify/\n.env*\n');
 await writeFile(path.join(stage,'public/_redirects'),'/app/* /app/index.html 200\n');
