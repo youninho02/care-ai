@@ -1,0 +1,44 @@
+{
+  "date": "2026-12-01T11:57:33.399Z",
+  "mode": "live production Supabase and Gemini, synthetic records only",
+  "checks": [
+    {
+      "name": "Public HTTPS page and enabled account creation",
+      "status": "passed"
+    },
+    {
+      "name": "New account signs in immediately with patient-only role",
+      "status": "passed"
+    },
+    {
+      "name": "Saved draft is private from other patients and clinician",
+      "status": "passed"
+    },
+    {
+      "name": "Real Gemini reply completes after HTTP response and survives reload",
+      "status": "passed"
+    },
+    {
+      "name": "Patient review and correction preserve original answers",
+      "status": "passed"
+    },
+    {
+      "name": "Submission generates persistent clinician support and locks patient edits",
+      "status": "passed"
+    },
+    {
+      "name": "Clinician notes, decisions and reviewed status persist",
+      "status": "passed"
+    },
+    {
+      "name": "New follow-up links to immutable submitted consultation",
+      "status": "passed"
+    },
+    {
+      "name": "Anonymous API and forged cross-origin writes are denied",
+      "status": "passed"
+    }
+  ],
+  "generationValidation": "grounded",
+  "caseId": "d6329b41-2be6-4e14-8c4a-085534dc8591"
+}

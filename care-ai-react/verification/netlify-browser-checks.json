@@ -1,0 +1,47 @@
+{
+  "date": "2026-12-01T12:03:43.994Z",
+  "mode": "production, isolated browser profile, real Supabase",
+  "checks": [
+    {
+      "name": "Original React login renders with keyboard skip link",
+      "status": "passed"
+    },
+    {
+      "name": "Create-account UI, onboarding and new conversation work",
+      "status": "passed"
+    },
+    {
+      "name": "Submitted patient history and follow-up are available",
+      "status": "passed"
+    },
+    {
+      "name": "All four clinician sections and registered sources render",
+      "status": "passed"
+    },
+    {
+      "name": "Saved clinician note persists after full browser reload",
+      "status": "passed"
+    },
+    {
+      "name": "Hosted layout fits 1440px",
+      "status": "passed"
+    },
+    {
+      "name": "Hosted layout fits 1024px",
+      "status": "passed"
+    },
+    {
+      "name": "Hosted layout fits 768px",
+      "status": "passed"
+    },
+    {
+      "name": "Hosted layout fits 390px",
+      "status": "passed"
+    },
+    {
+      "name": "Hosted layout fits 320px",
+      "status": "passed"
+    }
+  ],
+  "errors": []
+}

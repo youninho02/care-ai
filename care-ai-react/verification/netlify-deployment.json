@@ -1,0 +1,185 @@
+{
+  "verifiedAt": "2026-12-01",
+  "siteId": "a007deb4-3060-4225-b111-7868a6a85ae6",
+  "deployId": "6b0eb593fbdb0f5485b5e668",
+  "state": "ready",
+  "url": "https://care-ai-react.netlify.app",
+  "publishedAt": "2026-12-01T11:55:24.273Z",
+  "serverRegion": "fra",
+  "secretScan": {
+    "scannedFilesCount": 36,
+    "secretsScanMatches": [],
+    "enhancedSecretsScanMatches": []
+  },
+  "environment": [
+    {
+      "key": "GEMINI_API_KEY",
+      "secret": true,
+      "scopes": [
+        "builds",
+        "functions",
+        "runtime"
+      ],
+      "contexts": [
+        "production"
+      ]
+    },
+    {
+      "key": "SESSION_SECRET",
+      "secret": true,
+      "scopes": [
+        "builds",
+        "functions",
+        "runtime"
+      ],
+      "contexts": [
+        "production"
+      ]
+    },
+    {
+      "key": "TRUST_PROXY",
+      "secret": false,
+      "scopes": [
+        "builds",
+        "functions",
+        "post_processing",
+        "runtime"
+      ],
+      "contexts": [
+        "production"
+      ]
+    },
+    {
+      "key": "ENABLE_PATIENT_SIGNUP",
+      "secret": false,
+      "scopes": [
+        "builds",
+        "functions",
+        "post_processing",
+        "runtime"
+      ],
+      "contexts": [
+        "production"
+      ]
+    },
+    {
+      "key": "GEMINI_MODEL",
+      "secret": false,
+      "scopes": [
+        "builds",
+        "functions",
+        "post_processing",
+        "runtime"
+      ],
+      "contexts": [
+        "production"
+      ]
+    },
+    {
+      "key": "NODE_ENV",
+      "secret": false,
+      "scopes": [
+        "builds",
+        "functions",
+        "post_processing",
+        "runtime"
+      ],
+      "contexts": [
+        "production"
+      ]
+    },
+    {
+      "key": "SUPABASE_ANON_KEY",
+      "secret": false,
+      "scopes": [
+        "builds",
+        "functions",
+        "post_processing",
+        "runtime"
+      ],
+      "contexts": [
+        "production"
+      ]
+    },
+    {
+      "key": "SUPABASE_SERVICE_ROLE_KEY",
+      "secret": true,
+      "scopes": [
+        "builds",
+        "functions",
+        "runtime"
+      ],
+      "contexts": [
+        "production"
+      ]
+    },
+    {
+      "key": "SUPABASE_URL",
+      "secret": false,
+      "scopes": [
+        "builds",
+        "functions",
+        "post_processing",
+        "runtime"
+      ],
+      "contexts": [
+        "dev",
+        "branch-deploy",
+        "deploy-preview",
+        "production"
+      ]
+    },
+    {
+      "key": "ALLOW_LOCAL_STORE",
+      "secret": false,
+      "scopes": [
+        "builds",
+        "functions",
+        "post_processing",
+        "runtime"
+      ],
+      "contexts": [
+        "production"
+      ]
+    },
+    {
+      "key": "APP_URL",
+      "secret": false,
+      "scopes": [
+        "builds",
+        "functions",
+        "post_processing",
+        "runtime"
+      ],
+      "contexts": [
+        "production"
+      ]
+    },
+    {
+      "key": "CARE_AI_HOSTED",
+      "secret": false,
+      "scopes": [
+        "builds",
+        "functions",
+        "post_processing",
+        "runtime"
+      ],
+      "contexts": [
+        "all"
+      ]
+    },
+    {
+      "key": "EMBEDDED_APP",
+      "secret": false,
+      "scopes": [
+        "builds",
+        "functions",
+        "post_processing",
+        "runtime"
+      ],
+      "contexts": [
+        "production"
+      ]
+    }
+  ]
+}

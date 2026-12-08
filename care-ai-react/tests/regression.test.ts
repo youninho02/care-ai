@@ -1,0 +1,504 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import fs from 'node:fs';
+import path from 'node:path';
+process.env.NODE_ENV = 'test';
+process.env.CARE_AI_SKIP_ENV = 'true';
+fs.mkdirSync('verification', { recursive: true });
+process.env.CARE_AI_DATA_DIR = fs.mkdtempSync(
+  path.resolve('verification/test-state-'),
+);
+delete process.env.SUPABASE_URL;
+delete process.env.SUPABASE_ANON_KEY;
+process.env.SESSION_SECRET = 'test-session-secret-with-at-least-32-characters';
+const { repository: repo } = await import('../server/repository.ts');
+const { store } = await import('../server/store.ts');
+const { sealSessionCookiePayload, unsealSessionCookiePayload } =
+  await import('../server/supabase.ts');
+const {
+  generateClinicalSupportPackage,
+  extractPatientReviewItems,
+  generatePatientIntakeReply,
+  setTestGeminiClient,
+} = await import('../server/gemini.ts');
+const patient = store.read().users.find((u) => u.id === 'user-patient-marcus')!;
+const clinician = store
+  .read()
+  .users.find((u) => u.id === patient.assignedClinicianId)!;
+async function newDraft() {
+  return repo.createPatientConversation(patient);
+}
+function fakeReply(output: unknown) {
+  setTestGeminiClient({
+    models: {
+      generateContent: async () => ({
+        text: typeof output === 'string' ? output : JSON.stringify(output),
+      }),
+    },
+  } as any);
+}
+await test('patient ownership and clinician draft privacy', async () => {
+  const c = await newDraft();
+  await assert.rejects(repo.getPatientConversation(c.id, 'other'));
+  await assert.rejects(repo.getClinicianSession(c.id, clinician.id));
+});
+await test('concurrent duplicate requests store one patient message', async () => {
+  const c = await newDraft();
+  const input = { content: 'My knee hurts', clientRequestId: 'same-request' };
+  const both = await Promise.all([
+    repo.appendPatientMessage(c.id, patient.id, input),
+    repo.appendPatientMessage(c.id, patient.id, input),
+  ]);
+  assert.equal(both.filter((x) => x.deduplicated).length, 1);
+  const saved = await repo.getConversationByIdRaw(c.id);
+  assert.equal(saved!.messages.filter((m) => m.sender === 'patient').length, 1);
+});
+await test('pending job blocks a second message and duplicate claim', async () => {
+  const c = await newDraft();
+  const a = await repo.appendPatientMessage(c.id, patient.id, {
+    content: 'Synthetic concern',
+    clientRequestId: 'first',
+  });
+  await assert.rejects(
+    repo.appendPatientMessage(c.id, patient.id, {
+      content: 'second',
+      clientRequestId: 'second',
+    }),
+  );
+  const claims = await Promise.allSettled([
+    repo.claimJob(c.id, a.conversation.activeJob!.id),
+    repo.claimJob(c.id, a.conversation.activeJob!.id),
+  ]);
+  assert.equal(claims.filter((x) => x.status === 'fulfilled').length, 1);
+});
+await test('late reply cannot complete a superseded lease', async () => {
+  const c = await newDraft();
+  const a = await repo.appendPatientMessage(c.id, patient.id, {
+    content: 'Synthetic concern',
+    clientRequestId: 'late',
+  });
+  const claimed = await repo.claimJob(c.id, a.conversation.activeJob!.id);
+  await assert.rejects(
+    repo.completeChatReplySuccess(
+      c.id,
+      a.patientMsgId,
+      'stale',
+      undefined,
+      claimed.activeJob!.id,
+      'wrong-lease',
+    ),
+  );
+  await repo.completeChatReplySuccess(
+    c.id,
+    a.patientMsgId,
+    'What changed?',
+    undefined,
+    claimed.activeJob!.id,
+    claimed.activeJob!.leaseId,
+  );
+  await assert.rejects(
+    repo.completeChatReplySuccess(
+      c.id,
+      a.patientMsgId,
+      'duplicate',
+      undefined,
+      claimed.activeJob!.id,
+      claimed.activeJob!.leaseId,
+    ),
+  );
+});
+await test('all corrections reach generation input, original wording and amendments survive', async () => {
+  const c = await newDraft();
+  const a = await repo.appendPatientMessage(c.id, patient.id, {
+    content: 'Left knee. No medicine.',
+    clientRequestId: 'correct',
+  });
+  await repo.completeChatReplySuccess(c.id, a.patientMsgId, 'Anything else?');
+  const base = {
+    sectionKey: 'symptoms',
+    eyebrow: 'Reported',
+    questionAsked: 'Concern?',
+    sourceMessageId: a.patientMsgId,
+    sourceTurnNumber: 2,
+  };
+  await repo.savePreparedReviewItems(c.id, 'Concern', [
+    { ...base, id: 'a', title: 'Side', answerText: 'Left' },
+    { ...base, id: 'b', title: 'Medicine', answerText: 'None' },
+  ]);
+  await repo.updateReviewItem(c.id, patient.id, 'a', 'Right knee');
+  const updated = await repo.updateReviewItem(
+    c.id,
+    patient.id,
+    'b',
+    'Medicine X',
+  );
+  const msg = updated.messages.find((m) => m.id === a.patientMsgId)!;
+  assert.match(msg.content, /Right knee/);
+  assert.match(msg.content, /Medicine X/);
+  assert.equal(msg.originalContent, 'Left knee. No medicine.');
+  assert.equal(updated.reviewAmendments!.length, 2);
+  await repo.submitConversation(c.id, patient.id);
+  await assert.rejects(repo.savePreparedReviewItems(c.id, 'Replacement', []));
+  await assert.rejects(repo.updateReviewItem(c.id, patient.id, 'a', 'extra'));
+  await assert.rejects(
+    repo.appendPatientMessage(c.id, patient.id, {
+      content: 'extra',
+      clientRequestId: 'extra',
+    }),
+  );
+});
+await test('review extraction refuses a nonexistent source turn', async () => {
+  fakeReply({
+    title: 'Synthetic concern',
+    items: [
+      {
+        sectionKey: 'symptoms',
+        eyebrow: 'Reported',
+        title: 'Detail',
+        questionAsked: 'Question',
+        answerText: 'Invented detail',
+        sourceTurnNumber: 999,
+      },
+    ],
+  });
+  await assert.rejects(
+    extractPatientReviewItems([
+      {
+        id: 'm',
+        conversationId: 'c',
+        turnNumber: 2,
+        sender: 'patient',
+        content: 'Knee pain',
+        createdAt: '2026-12-01',
+      },
+    ]),
+  );
+});
+await test('unsupported suggestions are rejected instead of losing their citations', async () => {
+  fakeReply({
+    summaryNarrative: 'Unsupported',
+    summaryGroups: [
+      {
+        group: 'Concern & Timeline',
+        statement: 'Knee pain',
+        sourceTurnNumbers: [2],
+      },
+    ],
+    suggestions: [
+      {
+        section: 'differential',
+        title: 'Invented',
+        rationale: 'Invented',
+        patientTurnNumbers: [999],
+        referenceIds: ['fake'],
+      },
+    ],
+    abstentions: [],
+    urgency: {
+      assessment: 'Urgent',
+      rationale: 'Invented',
+      safetyNetting: 'Invented',
+      patientTurnNumbers: [999],
+      referenceIds: ['fake'],
+    },
+  });
+  const output = await generateClinicalSupportPackage({
+    ageSexLabel: 'Adult',
+    messages: [
+      {
+        id: 'm',
+        conversationId: 'c',
+        turnNumber: 2,
+        sender: 'patient',
+        content: 'Knee pain',
+        createdAt: '2026-12-01',
+      },
+    ],
+    confirmedFacts: [],
+  });
+  assert.equal(output.clinicalSupport.validationState, 'source-fallback');
+  assert.equal(output.clinicalSupport.suggestions.length, 0);
+  assert.equal(output.groups[0].statement, 'Knee pain');
+  assert.equal(output.clinicalSupport.abstentions.length, 4);
+});
+await test('intake retains early context beyond 40 messages and excludes stopped medicine', async () => {
+  let prompt = '';
+  setTestGeminiClient({
+    models: {
+      generateContent: async (request: any) => {
+        prompt = request.contents;
+        return { text: 'What would you like the GP to focus on?' };
+      },
+    },
+  } as any);
+  await generatePatientIntakeReply({
+    patientFirstName: 'Demo',
+    isFollowUp: true,
+    confirmedFacts: [
+      {
+        id: 'f',
+        patientId: patient.id,
+        category: 'Medication',
+        status: 'Stopped',
+        value: 'STOPPED_DRUG',
+        sourceConversationId: 'c',
+        sourceSessionLabel: 'old',
+        sourceDate: '2026-11-01',
+        confirmedBy: 'Clinician Confirmed',
+        confirmerName: 'Demo',
+        confirmedAt: '2026-11-01',
+      },
+    ],
+    messages: Array.from({ length: 50 }, (_, i) => ({
+      id: `m${i}`,
+      conversationId: 'c',
+      turnNumber: i + 1,
+      sender: i % 2 ? 'patient' : 'assistant',
+      content: i === 1 ? 'EARLY_ALLERGY' : 'Synthetic turn',
+      createdAt: '2026-12-01',
+    })),
+  });
+  assert.match(prompt, /EARLY_ALLERGY/);
+  assert.ok(!prompt.includes('STOPPED_DRUG'));
+});
+await test('facts require real source messages and explicit supersession preserves history', async () => {
+  const c = await newDraft();
+  const a = await repo.appendPatientMessage(c.id, patient.id, {
+    content: 'Medicine X has stopped',
+    clientRequestId: 'facts',
+  });
+  await repo.completeChatReplySuccess(c.id, a.patientMsgId, 'Anything else?');
+  await repo.submitConversation(c.id, patient.id);
+  const base = {
+    category: 'Medication' as const,
+    status: 'Active' as const,
+    value: 'Medicine X',
+    sourceConversationId: c.id,
+    sourceMessageId: a.patientMsgId,
+  };
+  await assert.rejects(
+    repo.addConfirmedFact(patient.id, clinician, {
+      ...base,
+      sourceMessageId: 'not-in-session',
+    }),
+  );
+  const first = await repo.addConfirmedFact(patient.id, clinician, base);
+  const next = await repo.addConfirmedFact(patient.id, clinician, {
+    ...base,
+    status: 'Stopped',
+    supersedesFactId: first.fact.id,
+  });
+  assert.ok(!next.confirmedFacts.some((f) => f.id === first.fact.id));
+  assert.ok(store.read().confirmedFacts.some((f) => f.id === first.fact.id));
+  assert.equal(next.fact.status, 'Stopped');
+});
+await test('follow-up creates linked draft and rejects draft parent', async () => {
+  const c = await newDraft();
+  await assert.rejects(repo.createPatientConversation(patient, c.id));
+  const submitted = store
+    .read()
+    .conversations.find(
+      (c) => c.patientId === patient.id && c.status === 'submitted',
+    )!;
+  const follow = await repo.createPatientConversation(patient, submitted.id);
+  assert.equal(follow.parentConversationId, submitted.id);
+  assert.equal(follow.status, 'draft');
+});
+await test('cookie ciphertext survives module reload and detects tampering', async () => {
+  const tokens = {
+    accessToken: 'synthetic-access',
+    refreshToken: 'synthetic-refresh',
+  };
+  const encoded = sealSessionCookiePayload(tokens);
+  assert.deepEqual(unsealSessionCookiePayload(encoded), tokens);
+  const freshPath = '../server/supabase.ts?fresh';
+  const fresh = await import(freshPath);
+  assert.deepEqual(fresh.unsealSessionCookiePayload(encoded), tokens);
+  const buf = Buffer.from(encoded, 'base64url');
+  buf[15] ^= 1;
+  assert.equal(unsealSessionCookiePayload(buf.toString('base64url')), null);
+});
+await test('failed store mutation rolls back memory and disk', async () => {
+  const before = store.read().users.length;
+  assert.throws(() =>
+    store.mutate((s) => {
+      s.users.pop();
+      throw Error('abort');
+    }),
+  );
+  assert.equal(store.read().users.length, before);
+});
+
+await test('expired worker lease can be reclaimed and old completion is refused', async () => {
+  const c = await newDraft();
+  const sent = await repo.appendPatientMessage(c.id, patient.id, {
+    content: 'Synthetic concern',
+    clientRequestId: 'recovery',
+  });
+  const first = await repo.claimJob(c.id, sent.conversation.activeJob!.id);
+  store.mutate((s) => {
+    s.conversations.find((x) => x.id === c.id)!.activeJob!.leaseUntil =
+      '2000-01-01T00:00:00Z';
+  });
+  const second = await repo.claimJob(c.id, first.activeJob!.id);
+  assert.notEqual(first.activeJob!.leaseId, second.activeJob!.leaseId);
+  await assert.rejects(
+    repo.completeChatReplySuccess(
+      c.id,
+      sent.patientMsgId,
+      'old reply',
+      undefined,
+      first.activeJob!.id,
+      first.activeJob!.leaseId,
+    ),
+  );
+  await repo.completeChatReplySuccess(
+    c.id,
+    sent.patientMsgId,
+    'recovered reply',
+    undefined,
+    second.activeJob!.id,
+    second.activeJob!.leaseId,
+  );
+});
+await test('request budget stops pending work with a visible saved failure', async () => {
+  const c = await newDraft();
+  const sent = await repo.appendPatientMessage(c.id, patient.id, {
+    content: 'Synthetic concern',
+    clientRequestId: 'budget',
+  });
+  store.mutate((s) => {
+    s.conversations.find((x) => x.id === c.id)!.generationAttempts = 40;
+  });
+  const claimed = await repo.claimJob(c.id, sent.conversation.activeJob!.id);
+  assert.equal(claimed.activeJob!.status, 'failed');
+  await assert.rejects(repo.retryPatientReply(c.id, patient.id));
+});
+await test('unsupported medication dose becomes labelled source fallback', async () => {
+  fakeReply({
+    summaryNarrative: 'Knee pain',
+    summaryGroups: [
+      {
+        group: 'Concern & Timeline',
+        statement: 'Knee pain',
+        sourceTurnNumbers: [2],
+      },
+    ],
+    suggestions: [
+      {
+        section: 'medications',
+        title: 'Start ibuprofen 640 mg',
+        rationale: 'Unverified dose',
+        patientTurnNumbers: [2],
+        referenceIds: ['ref-nhs-knee'],
+      },
+    ],
+    abstentions: [],
+    urgency: {
+      assessment: 'Needs review',
+      rationale: 'Needs review',
+      safetyNetting: 'Discuss with clinician',
+      patientTurnNumbers: [],
+      referenceIds: [],
+    },
+  });
+  const output = await generateClinicalSupportPackage({
+    ageSexLabel: 'Adult',
+    messages: [
+      {
+        id: 'm',
+        conversationId: 'c',
+        turnNumber: 2,
+        sender: 'patient',
+        content: 'Knee pain',
+        createdAt: '2026-12-01',
+      },
+    ],
+    confirmedFacts: [],
+  });
+  assert.equal(output.clinicalSupport.validationState, 'source-fallback');
+  assert.deepEqual(output.clinicalSupport.suggestions, []);
+  assert.ok(!JSON.stringify(output).includes('640'));
+});
+await test('refresh archives reviewed support and preserves notes and submitted transcript', async () => {
+  const c = await newDraft();
+  const sent = await repo.appendPatientMessage(c.id, patient.id, {
+    content: 'Knee pain',
+    clientRequestId: 'archive',
+  });
+  await repo.completeChatReplySuccess(
+    c.id,
+    sent.patientMsgId,
+    'Anything else?',
+  );
+  const submitted = await repo.submitConversation(c.id, patient.id);
+  const support: any = {
+    id: 'synthetic-support',
+    revision: submitted.conversation.revision,
+    generatedAt: new Date().toISOString(),
+    modelVersion: 'mock',
+    protocolVersion: 'test',
+    validationState: 'grounded',
+    urgencyProse: null,
+    suggestions: [
+      'differential',
+      'investigations',
+      'medications',
+      'urgency',
+    ].map((section) => ({
+      id: `item-${section}`,
+      section,
+      title: section,
+      rationale: 'Synthetic check',
+      patientMessageIds: [sent.patientMsgId],
+      referenceIds: ['ref-nhs-knee'],
+      decision: 'pending',
+    })),
+    abstentions: [],
+  };
+  const pkg = { narrative: 'Knee pain', groups: [], clinicalSupport: support };
+  await repo.completeClinicalPackageSuccess(
+    c.id,
+    submitted.conversation.revision,
+    pkg,
+  );
+  await assert.rejects(repo.markSessionReviewed(c.id, clinician));
+  for (const s of support.suggestions)
+    await repo.decideSuggestion(c.id, clinician, s.id, 'accepted');
+  await repo.addClinicianNote(c.id, clinician, 'Synthetic saved note');
+  await repo.markSessionReviewed(c.id, clinician);
+  const before = await repo.getConversationByIdRaw(c.id);
+  const pending = await repo.retryClinicalPackage(c.id, clinician.id);
+  await repo.completeClinicalPackageSuccess(c.id, pending.revision, {
+    ...pkg,
+    clinicalSupport: {
+      ...support,
+      id: 'fresh-support',
+      suggestions: support.suggestions.map((s: any) => ({
+        ...s,
+        decision: 'pending',
+      })),
+    },
+  });
+  const after = await repo.getConversationByIdRaw(c.id);
+  assert.deepEqual(after!.messages, before!.messages);
+  assert.equal(after!.noteRevisions[0].content, 'Synthetic saved note');
+  assert.ok(
+    after!.clinicalSupportHistory![0].suggestions.every(
+      (s) => s.decision === 'accepted',
+    ),
+  );
+  assert.equal(after!.reviewState, 'needs_review');
+});
+await test('current publishable and legacy anon keys are supported; partial config fails closed', async () => {
+  const { getSupabaseConfig } = await import('../server/supabase.ts');
+  process.env.SUPABASE_URL = 'https://test-project.supabase.co';
+  process.env.SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_synthetic';
+  assert.equal(getSupabaseConfig()!.anonKey, 'sb_publishable_synthetic');
+  delete process.env.SUPABASE_PUBLISHABLE_KEY;
+  process.env.SUPABASE_ANON_KEY = 'synthetic-legacy-key';
+  assert.equal(getSupabaseConfig()!.anonKey, 'synthetic-legacy-key');
+  delete process.env.SUPABASE_ANON_KEY;
+  assert.throws(() => getSupabaseConfig());
+  delete process.env.SUPABASE_URL;
+});

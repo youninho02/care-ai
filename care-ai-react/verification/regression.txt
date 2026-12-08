@@ -1,0 +1,36 @@
+✔ schema and hardening execute and can be reapplied without data loss (109.093ms)
+✔ forged signup metadata cannot provision a clinician or choose assignment (7.7052ms)
+✔ anonymous/authenticated direct table writes and RPC execution are denied (4.3389ms)
+✔ server RPC atomically persists a complete snapshot and rejects stale versions (15.8579ms)
+✔ failed child write rolls the entire transaction back (3.7272ms)
+✔ submitted transcript and patient review cannot be rewritten through server RPC (4.586ms)
+✔ patient ownership cannot be reassigned in a snapshot (1.2501ms)
+✔ compatibility and hardening work on a replica of the actual existing schema (28.4204ms)
+✔ UUID identifiers, full names, assignment and clinical columns persist compatibly (18.6908ms)
+✔ saved facts retain message foreign keys across later snapshots and reviews (11.2238ms)
+✔ patient ownership and clinician draft privacy (10.2548ms)
+✔ concurrent duplicate requests store one patient message (11.2809ms)
+✔ pending job blocks a second message and duplicate claim (9.8976ms)
+✔ late reply cannot complete a superseded lease (13.5802ms)
+✔ all corrections reach generation input, original wording and amendments survive (21.9009ms)
+✔ review extraction refuses a nonexistent source turn (4.6464ms)
+✔ unsupported suggestions are rejected instead of losing their citations (8.0165ms)
+✔ intake retains early context beyond 40 messages and excludes stopped medicine (0.8399ms)
+✔ facts require real source messages and explicit supersession preserves history (26.1452ms)
+✔ follow-up creates linked draft and rejects draft parent (18.0521ms)
+✔ cookie ciphertext survives module reload and detects tampering (6.1598ms)
+✔ failed store mutation rolls back memory and disk (0.8175ms)
+✔ expired worker lease can be reclaimed and old completion is refused (17.9862ms)
+✔ request budget stops pending work with a visible saved failure (38.9926ms)
+✔ unsupported medication dose becomes labelled source fallback (1.0502ms)
+✔ refresh archives reviewed support and preserves notes and submitted transcript (42.9172ms)
+✔ current publishable and legacy anon keys are supported; partial config fails closed (0.8587ms)
+ℹ tests 27
+ℹ suites 0
+ℹ pass 27
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2501.3542
+Exit code: 0

@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-01T12:01:58.771Z",
+  "checks": [
+    {
+      "file": "index.html",
+      "status": "passed",
+      "hostingAdditions": "Netlify hosting comment and public HUD script"
+    },
+    {
+      "file": "/assets/index-CrT9uHea.js",
+      "sha256": "faace1f1a559c4b6705fb0a33b5db8aa39b94bcacc97704fad596cac06328157",
+      "status": "passed"
+    },
+    {
+      "file": "/assets/index-dvmMIbzn.css",
+      "sha256": "688e63ae9960f242699630d7bc89b5e64de7b3bf567914089fbeb871cdf463af",
+      "status": "passed"
+    },
+    {
+      "path": "/.env.local",
+      "status": "passed",
+      "httpStatus": 404
+    },
+    {
+      "path": "/server.ts",
+      "status": "passed",
+      "httpStatus": 404
+    },
+    {
+      "path": "/private/netlify-demo-logins.txt",
+      "status": "passed",
+      "httpStatus": 404
+    },
+    {
+      "path": "/reference-assets/PRD_b0588059.md",
+      "status": "passed",
+      "httpStatus": 404
+    },
+    {
+      "anonymousTable": "profiles",
+      "status": "passed",
+      "httpStatus": 401
+    },
+    {
+      "anonymousTable": "conversations",
+      "status": "passed",
+      "httpStatus": 401
+    },
+    {
+      "anonymousTable": "messages",
+      "status": "passed",
+      "httpStatus": 401
+    }
+  ]
+}

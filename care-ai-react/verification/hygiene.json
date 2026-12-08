@@ -1,0 +1,29 @@
+{
+  "sourceAndVerificationFilesScanned": 58,
+  "buildFilesScanned": 3,
+  "secretLeaks": [],
+  "preservedVisualFiles": [
+    {
+      "file": "src/index.css",
+      "unchanged": true
+    },
+    {
+      "file": "src/components/Header.tsx",
+      "unchanged": true
+    },
+    {
+      "file": "src/components/LoginScreen.tsx",
+      "unchanged": true
+    },
+    {
+      "file": "src/App.tsx",
+      "unchanged": true
+    },
+    {
+      "file": "index.html",
+      "unchanged": true
+    }
+  ],
+  "sourceExportsOutsidePublic": true,
+  "envIgnored": true
+}

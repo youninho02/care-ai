@@ -1,0 +1,146 @@
+[
+  {
+    "file": "server.ts",
+    "sha256": "91582cb6a1359b242815fdb6a551235cbbdf18fd85ec0bf26e33c1243467f9eb"
+  },
+  {
+    "file": "package.json",
+    "sha256": "2206a95d4f56cda6f612926b3a64b550b0dc5f9289ed6aa27ce648e495345676"
+  },
+  {
+    "file": "bun.lock",
+    "sha256": "d84cb41f9245279bb83ecd5e942979db1f61d011f748ab459fd4b9a48d0a97b6"
+  },
+  {
+    "file": "tsconfig.json",
+    "sha256": "cbc914147cc208c35cb5f6d405f0f0bc3c1c76ae76bf45bbc4f588b924492d2a"
+  },
+  {
+    "file": "vite.config.ts",
+    "sha256": "9a323d71298783eabfe8ea88db819dd7da4dfcf1ef981972507783699558b75a"
+  },
+  {
+    "file": "index.html",
+    "sha256": "1f83e3183f249590cda706b173140902b769f3e1b7c8560edb72a9a5808b4cf3"
+  },
+  {
+    "file": "metadata.json",
+    "sha256": "8f30f7fa24f8e998d5d0d0893556b11078336ae07bba8e155f1c758f9cee2528"
+  },
+  {
+    "file": "netlify.toml",
+    "sha256": "30aae252c93aedd521598f89941cd4825ec1c63fb3583e7a20c210168917b811"
+  },
+  {
+    "file": ".gitignore",
+    "sha256": "2e8bbc0da2cb574c071a79bc47d118b47b3051c4f1b540ac1dc72674c8ddbceb"
+  },
+  {
+    "file": ".env.example",
+    "sha256": "45e55a58b15875767dc683cefeded13c4c42ae7137497a3bedb63909631bc6ee"
+  },
+  {
+    "file": "server/config.ts",
+    "sha256": "4737b6da1eb512730b63570de9516b85ba70916d90ec626b80343c6c7823e288"
+  },
+  {
+    "file": "server/gemini.ts",
+    "sha256": "d1b92ffcbdeb684750930f86388b5bfa33d44d729decc35de66fea6b8f9c5e47"
+  },
+  {
+    "file": "server/mutations.ts",
+    "sha256": "eb053c828b41e2160588ab4b0d5ef159fef22fa32e44f06f8bb53b5e4b0b2313"
+  },
+  {
+    "file": "server/references.ts",
+    "sha256": "f445ac26ce4cef83e81e7d2fd1f6cb8aa71d775888468f80fec0976cc6f5673f"
+  },
+  {
+    "file": "server/repository.ts",
+    "sha256": "9334e5180144cfa07394bd1fd7cf0ffeef3085611bd4513f3121a30251642d8a"
+  },
+  {
+    "file": "server/store.ts",
+    "sha256": "b6a6350b50b3b69c905a019e71238c39ebe892f11b0df6d9a57de6c1809ba1d9"
+  },
+  {
+    "file": "server/supabase.ts",
+    "sha256": "2f72c36fa0424719b7f7f956f04d0972fded0317f2c627f2c97e67dfa4c19e70"
+  },
+  {
+    "file": "server/support.ts",
+    "sha256": "c389dac7ea9db6bda24543c5b1521591cdfe61eba08177d1dcbeaf9e6d7483a9"
+  },
+  {
+    "file": "server/types.ts",
+    "sha256": "b9c21818909ed5f73e7ba95f60f3c2fabc4d3c961bb526a7fac0cf9088750935"
+  },
+  {
+    "file": "src/api.ts",
+    "sha256": "820308fd8581cdb32a14aa61834d2a39cb877476ee343e35a794ad647629ea66"
+  },
+  {
+    "file": "src/App.tsx",
+    "sha256": "7c1900fb2324516ba4d5114055763caba1bb2c97005278191a3dd8053a64d767"
+  },
+  {
+    "file": "src/components/ClinicianWorkspace.tsx",
+    "sha256": "357f4ad3a2f64e8d86a7201da3854aa26bcdfb3f94b2fa3de03e3de187c7cdf0"
+  },
+  {
+    "file": "src/components/EvidenceDrawer.tsx",
+    "sha256": "24360a81093cb9bfc9cd69a087d8eb2e17f15b2171ed1ad95ab6795d68fc7e1c"
+  },
+  {
+    "file": "src/components/Header.tsx",
+    "sha256": "c13f3dd37a80c1513a5bbcae766163dcfe2aa11bc4ea6a32a028517857934adc"
+  },
+  {
+    "file": "src/components/LoginScreen.tsx",
+    "sha256": "05e902e3b80cc518610577badbfb286e2b513c4ad3c5e2c4489429435418236a"
+  },
+  {
+    "file": "src/components/OnboardingDialog.tsx",
+    "sha256": "9ac04fe0c7e0f52f1074fc512032a282789199f92f9624a2f0b36afe71b8b422"
+  },
+  {
+    "file": "src/components/PatientReviewView.tsx",
+    "sha256": "61290532a9892df5a9a2251c1ba2c0d077723381d6848e1df71c16d96322ca7f"
+  },
+  {
+    "file": "src/components/PatientWorkspace.tsx",
+    "sha256": "12f439d7558099f11fb8585f1c42f084c4b20a0c2f30de83ef4682687ccb28b2"
+  },
+  {
+    "file": "src/index.css",
+    "sha256": "b06c93e81124d5292e4fabb35d4a93c6d58e4898836d7e582bc3078e1a5f8959"
+  },
+  {
+    "file": "src/main.tsx",
+    "sha256": "30d02ee59cb6576973dea4368093b2dcae692a40668f288fdbc66a114873fcd3"
+  },
+  {
+    "file": "src/types.ts",
+    "sha256": "d40ed37e4d8865443d39c66751d4e590e0a051394ad70f7ef84f3f0d40e42ea3"
+  },
+  {
+    "file": "scripts/check-ai.ts",
+    "sha256": "1d2e8c5c81664fad401a94e7458c0fb19fc6559dbf3162686d0d316b193dd81d"
+  },
+  {
+    "file": "scripts/check-connections.ts",
+    "sha256": "2d5e6863b6270dde1d2049104eaa44194362f0933493ab9151e75b50b5ba4dcb"
+  },
+  {
+    "file": "scripts/clean.mjs",
+    "sha256": "3aebb0476dbd06c3eb14afbe9ff62f336ba134b8197239f8843cbab8a5a10131"
+  },
+  {
+    "file": "scripts/start.mjs",
+    "sha256": "558871dd08d54e6a4262dea7201d1963253eec677b52bad5d85d3ac31ef7b64b"
+  },
+  {
+    "file": "netlify/server/index.ts",
+    "sha256": "0553194c562bf5a043176c4ef27044cc5d49b1c3baae9240c4644fb0c675ce72"
+  }
+]

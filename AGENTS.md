@@ -1,6 +1,6 @@
 # Care-AI repository instructions
 
-Current app: care-ai-full/. Read PRD.md and care-ai-app/DESIGN.md. Preserve the landing identity in care-ai-landing/DESIGN.md. Treat archived planning documents as dated evidence; later implementation records supersede planning-only status.
+Current published candidate: care-ai-react/, matching https://care-ai-react.netlify.app . The older React/Neon implementation remains in care-ai-full/ and is hosted at https://care-ai-clinic-preview.netlify.app/app/ . Both use React; do not confuse their source, providers or test evidence. Read docs/REACT_REVIEW_GUIDE.md and the selected app's README. Root PRD.md and care-ai-app/DESIGN.md retain the group document baseline, including historical implementation paths. Preserve older source and the landing identity. Treat archived planning documents as dated evidence.
 
 Use only invented patient cases. Keep Gemini/database keys backend-only, environment/account/database files ignored, and credentials out of logs and commits. Preserve patient ownership, clinician assignment, immutable submissions, review invalidation and sourced history. Never promote a suggestion into a confirmed fact automatically.
 

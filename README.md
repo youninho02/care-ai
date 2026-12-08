@@ -1,5 +1,29 @@
 # Care-AI
 
+**Current React/Supabase app: [care-ai-react.netlify.app](https://care-ai-react.netlify.app)**
+
+**Review its code: [care-ai-react/](care-ai-react/)** · [Source/deployment mapping](docs/REACT_REVIEW_GUIDE.md) · [Current setup](care-ai-react/README.md)
+
+| Implementation | Live app | Source |
+| --- | --- | --- |
+| Current published React/Supabase candidate | https://care-ai-react.netlify.app | [care-ai-react/](care-ai-react/) |
+| Earlier React/Neon implementation, preserved for comparison | https://care-ai-clinic-preview.netlify.app/app/ | [care-ai-full/](care-ai-full/) |
+
+Both apps use React. For an independent review of the newer live app, start in care-ai-react/, not care-ai-full/. All 36 files in the newer deployment-source manifest match the published-source snapshot copied here on 8 December 2026. Additional tests, migrations and documentation are included for review; credentials and patient data are excluded. This repository update does not redeploy either hosted app.
+
+The product is an invented-case intake and clinician-review demonstration. A working demo and automated attribution checks do not establish clinical reliability. In particular, audit the boundary between intake summaries and clinician-support suggestions rather than assuming it is resolved.
+
+## Run the current candidate
+
+Use Node 24+ and Bun. In care-ai-react/, run `bun install --frozen-lockfile`, configure your own ignored `.env.local` from `.env.example`, then `bun run dev`. Run `bun run lint`, `bun run test` and `bun run build` for source checks. See the app README for existing-Supabase migration and local-demo setup. Never apply the bootstrap to a populated project.
+
+The public repository contains no real keys or demo passwords. Share demo access privately. Root PRD/design documents retain the group baseline and historical implementation paths; compare them with the current source rather than treating all descriptions as implemented behavior.
+
+## Historical earlier implementation documentation
+
+The material below documents the earlier care-ai-full implementation and its original publication. It is retained for provenance; its use of “current” or “working app” does not override the version table above.
+
+
 A conversational intake and clinician-review app for a group demonstration. Patients have separate accounts and saved conversations; the clinician switches patients/sessions, reviews source-linked summaries and suggestions, and records decisions and notes.
 
 **[Open the working app](https://care-ai-clinic-preview.netlify.app/app/)** · [Landing page](https://care-ai-clinic-preview.netlify.app/) · [PRD](PRD.md) · [Application design](care-ai-app/DESIGN.md) · [Verification](care-ai-full/verification/RESULTS.md)

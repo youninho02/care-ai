@@ -1,0 +1,7 @@
+{
+  "date": "2026-12-01T12:05:10.490Z",
+  "status": "passed",
+  "caseId": "9192ca55-4809-488e-b216-1450f5a822b7",
+  "check": "Persisted job created and claimed in a separate process, expired lease reclaimed by Netlify on next authenticated request; one real Gemini reply saved",
+  "platformRestartForced": false
+}

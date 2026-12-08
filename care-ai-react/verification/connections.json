@@ -1,0 +1,28 @@
+{
+  "date": "2026-12-01T11:55:00.991Z",
+  "results": {
+    "sessions": {
+      "status": "passed",
+      "persistent": true
+    },
+    "gemini": {
+      "status": "passed",
+      "model": "models/gemini-3.5-flash-lite",
+      "check": "model metadata request"
+    },
+    "supabaseAuth": {
+      "status": "passed",
+      "check": "Existing project Auth endpoint accepts the configured public key"
+    },
+    "supabase": {
+      "status": "passed",
+      "auth": true,
+      "database": true,
+      "check": "read-only backend access; no account or record changed"
+    },
+    "databaseMigration": {
+      "status": "passed",
+      "check": "Compatibility and hardening migrations must be applied before this repaired version starts"
+    }
+  }
+}

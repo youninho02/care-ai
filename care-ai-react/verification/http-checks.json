@@ -1,0 +1,33 @@
+{
+  "mode": "isolated synthetic local server",
+  "results": [
+    {
+      "name": "Anonymous clinician access denied",
+      "status": "passed"
+    },
+    {
+      "name": "Missing CSRF header denied",
+      "status": "passed"
+    },
+    {
+      "name": "Cross-patient read and write denied",
+      "status": "passed"
+    },
+    {
+      "name": "Clinician cannot read patient draft or use patient endpoints",
+      "status": "passed"
+    },
+    {
+      "name": "Forged forwarded host does not authorize an external origin",
+      "status": "passed"
+    },
+    {
+      "name": "Patient signup cannot select clinician role and is absent from public demo roster",
+      "status": "passed"
+    },
+    {
+      "name": "Logout revokes the old local session token",
+      "status": "passed"
+    }
+  ]
+}

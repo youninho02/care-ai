@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+@theme {
+  --color-canvas: #f6f8f5;
+  --color-surface: #ffffff;
+  --color-clinic: #fcfcf8;
+  --color-primary: #173c39;
+  --color-primary-hover: #31584b;
+  --color-text: #273f3c;
+  --color-muted: #5b6e68;
+  --color-evidence: #e4f0e9;
+  --color-line: #d4dfd7;
+  --color-input-border: #91a198;
+  --color-row-hover: #f5f8f3;
+  --color-source-quote: #eef3eb;
+  --color-source-link: #eef3ed;
+  --color-abstention: #edf3ee;
+  --color-uncertainty: #f3eadc;
+  --color-on-uncertainty: #815c35;
+  --color-reviewed: #e7f0e5;
+  --color-on-reviewed: #3e6955;
+  --color-error: #fbf0e9;
+  --color-on-error: #6a3b1f;
+  --color-focus: #8a542a;
+  --color-patient-meta: #d3e3d7;
+
+  --font-sans: "Public Sans", Arial, Helvetica, sans-serif;
+  --font-serif: "Source Serif 4", Georgia, serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: #f6f8f5;
+    color: #273f3c;
+    font-family: "Public Sans", Arial, Helvetica, sans-serif;
+  }
+
+  :focus-visible {
+    outline: 3px solid #8a542a;
+    outline-offset: 4px;
+  }
+
+  dialog::backdrop {
+    background-color: rgba(19, 43, 41, 0.38);
+    backdrop-filter: blur(3px);
+  }
+}
+
+.font-quotation {
+  font-family: "Source Serif 4", Georgia, serif;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

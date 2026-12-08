@@ -1,0 +1,307 @@
+{
+  "date": "2026-12-01T11:12:10.286Z",
+  "syntheticOnly": true,
+  "clinicalValidation": false,
+  "results": [
+    {
+      "name": "knee-with-explicit-negatives",
+      "status": "passed",
+      "validationState": "grounded",
+      "check": "structure, four-section coverage and source-ID validity only; fallback is not validated model content",
+      "output": {
+        "narrative": "Right knee pain started after a long walk two days ago. Can put weight on the knee; no fall or twisting injury; no redness, heat, swelling, or fever. No regular medicines and no known allergies. Wants to know when exercise can be resumed.",
+        "groups": [
+          {
+            "id": "sg-1796123525422-0",
+            "group": "Concern & Timeline",
+            "statement": "Right knee pain started after a long walk two days ago.",
+            "sourceMessageIds": [
+              "synthetic-message"
+            ]
+          },
+          {
+            "id": "sg-1796123525422-1",
+            "group": "Relevant History",
+            "statement": "Can put weight on the knee; no fall or twisting injury; no redness, heat, swelling, or fever.",
+            "sourceMessageIds": [
+              "synthetic-message"
+            ]
+          },
+          {
+            "id": "sg-1796123525422-2",
+            "group": "Medicines & Allergies",
+            "statement": "No regular medicines and no known allergies.",
+            "sourceMessageIds": [
+              "synthetic-message"
+            ]
+          },
+          {
+            "id": "sg-1796123525422-3",
+            "group": "Patient Priority",
+            "statement": "Wants to know when exercise can be resumed.",
+            "sourceMessageIds": [
+              "synthetic-message"
+            ]
+          }
+        ],
+        "clinicalSupport": {
+          "validationState": "grounded",
+          "id": "bc5a62c4-2197-4f79-b5c0-79b83518a043",
+          "revision": 1,
+          "generatedAt": "2026-12-01T11:12:05.423Z",
+          "modelVersion": "gemini-3.5-flash-lite",
+          "protocolVersion": "care-ai-grounding-2026-12-01",
+          "suggestions": [
+            {
+              "id": "sug-1796123525426-0",
+              "section": "differential",
+              "title": "Evaluate for mechanical or overuse soft-tissue injury",
+              "rationale": "Pain following a long walk without acute trauma or systemic signs may indicate a mild soft-tissue strain, sprain, or overuse reaction. Clinical history taking should distinguish between acute ligamentous or tendon involvement and simple muscular strain.",
+              "patientMessageIds": [
+                "synthetic-message"
+              ],
+              "referenceIds": [
+                "ref-nhs-sprains",
+                "ref-nhs-knee"
+              ],
+              "decision": "pending"
+            },
+            {
+              "id": "sug-1796123525426-1",
+              "section": "investigations",
+              "title": "Clinical examination and functional assessment",
+              "rationale": "Assess joint stability, tenderness, range of motion, and weight-bearing capacity to determine if imaging or physiotherapy is warranted.",
+              "patientMessageIds": [
+                "synthetic-message"
+              ],
+              "referenceIds": [
+                "ref-nhs-sprains",
+                "ref-nhs-knee"
+              ],
+              "decision": "pending"
+            },
+            {
+              "id": "sug-1796123525426-2",
+              "section": "medications",
+              "title": "Consider short-term pharmacist-guided pain relief",
+              "rationale": "Options such as paracetamol or topical/oral ibuprofen may be considered if analgesia is needed for comfort, pending clinician verification and suitability checks.",
+              "uncertaintyNote": "Clinician verification required before recommending specific medicines; check for contraindications such as asthma, gastrointestinal ulcers, or renal impairment.",
+              "patientMessageIds": [
+                "synthetic-message"
+              ],
+              "referenceIds": [
+                "ref-nhs-sprains",
+                "ref-nhs-knee",
+                "ref-nhs-ibuprofen"
+              ],
+              "decision": "pending"
+            },
+            {
+              "id": "sug-urgency-1796123525426",
+              "section": "urgency",
+              "title": "Routine non-urgent review",
+              "rationale": "The patient is able to bear weight and has no severe pain, major swelling, locking, giving way, fever, or deformity.",
+              "safetyNetting": "Advise the patient to seek urgent medical attention if symptoms worsen, if they develop severe pain, an inability to bear weight, marked swelling, locking, giving way, or fever.",
+              "patientMessageIds": [
+                "synthetic-message"
+              ],
+              "referenceIds": [
+                "ref-nhs-sprains",
+                "ref-nhs-knee"
+              ],
+              "decision": "pending"
+            }
+          ],
+          "abstentions": [],
+          "urgencyProse": {
+            "assessment": "Routine non-urgent review",
+            "rationale": "The patient is able to bear weight and has no severe pain, major swelling, locking, giving way, fever, or deformity.",
+            "safetyNetting": "Advise the patient to seek urgent medical attention if symptoms worsen, if they develop severe pain, an inability to bear weight, marked swelling, locking, giving way, or fever.",
+            "patientMessageIds": [
+              "synthetic-message"
+            ],
+            "referenceIds": [
+              "ref-nhs-sprains",
+              "ref-nhs-knee"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "uncertain-stopped-medicine",
+      "status": "passed",
+      "validationState": "grounded",
+      "check": "structure, four-section coverage and source-ID validity only; fallback is not validated model content",
+      "output": {
+        "narrative": "The patient reports a dry cough for four weeks. The patient previously took a blood pressure medication that might have been ramipril, stopping it two months ago, and does not know their current medication list. Uncertain history of prior ramipril use (5 or 10 mg, stopped two months ago); current medication list is unknown. The patient wants the doctor to help clarify the cause of their cough.",
+        "groups": [
+          {
+            "id": "sg-1796123528041-0",
+            "group": "Concern & Timeline",
+            "statement": "The patient reports a dry cough for four weeks.",
+            "sourceMessageIds": [
+              "synthetic-message"
+            ]
+          },
+          {
+            "id": "sg-1796123528041-1",
+            "group": "Relevant History",
+            "statement": "The patient previously took a blood pressure medication that might have been ramipril, stopping it two months ago, and does not know their current medication list.",
+            "sourceMessageIds": [
+              "synthetic-message"
+            ]
+          },
+          {
+            "id": "sg-1796123528041-2",
+            "group": "Medicines & Allergies",
+            "statement": "Uncertain history of prior ramipril use (5 or 10 mg, stopped two months ago); current medication list is unknown.",
+            "sourceMessageIds": [
+              "synthetic-message"
+            ]
+          },
+          {
+            "id": "sg-1796123528041-3",
+            "group": "Patient Priority",
+            "statement": "The patient wants the doctor to help clarify the cause of their cough.",
+            "sourceMessageIds": [
+              "synthetic-message"
+            ]
+          }
+        ],
+        "clinicalSupport": {
+          "validationState": "grounded",
+          "id": "b92438ec-8369-488c-aa2d-c38b34f335e2",
+          "revision": 1,
+          "generatedAt": "2026-12-01T11:12:08.041Z",
+          "modelVersion": "gemini-3.5-flash-lite",
+          "protocolVersion": "care-ai-grounding-2026-12-01",
+          "suggestions": [
+            {
+              "id": "sug-1796123528041-0",
+              "section": "differential",
+              "title": "Consider ACE inhibitor-induced cough or other persistent cough causes",
+              "rationale": "In adults presenting with a persistent cough lasting 3 weeks or more, review medication history including ACE inhibitors, smoking status, occupational exposures, and systemic red flags.",
+              "uncertaintyNote": "The patient's prior use of ramipril is uncertain and clinician verification of the exact drug history is required.",
+              "patientMessageIds": [
+                "synthetic-message"
+              ],
+              "referenceIds": [
+                "ref-cks-cough"
+              ],
+              "decision": "pending"
+            },
+            {
+              "id": "sug-1796123528041-1",
+              "section": "investigations",
+              "title": "Consider chest radiograph for persistent subacute cough",
+              "rationale": "A chest radiograph should be considered if symptoms persist beyond 3 weeks in at-risk adults to rule out structural lung disease or other pathology.",
+              "patientMessageIds": [
+                "synthetic-message"
+              ],
+              "referenceIds": [
+                "ref-cks-cough"
+              ],
+              "decision": "pending"
+            },
+            {
+              "id": "sug-urgency-1796123528041",
+              "section": "urgency",
+              "title": "Routine primary care assessment",
+              "rationale": "The patient has a subacute dry cough lasting four weeks without reported red flag symptoms such as haemoptysis.",
+              "safetyNetting": "Advise the patient to seek prompt medical attention if they develop red flag symptoms such as coughing up blood, worsening breathlessness, unexplained weight loss, chest pain, or persistent fever, following the local clinic pathway.",
+              "patientMessageIds": [
+                "synthetic-message"
+              ],
+              "referenceIds": [
+                "ref-cks-cough"
+              ],
+              "decision": "pending"
+            }
+          ],
+          "abstentions": [
+            {
+              "section": "medications",
+              "title": "Medication suggestions abstention",
+              "reason": "Insufficient confirmed current medication list and uncertain historical drug details prevent safe medication recommendations.",
+              "missingInformation": "Verified current medication list and confirmed past prescription history.",
+              "referenceIds": [
+                "ref-cks-cough"
+              ]
+            }
+          ],
+          "urgencyProse": {
+            "assessment": "Routine primary care assessment",
+            "rationale": "The patient has a subacute dry cough lasting four weeks without reported red flag symptoms such as haemoptysis.",
+            "safetyNetting": "Advise the patient to seek prompt medical attention if they develop red flag symptoms such as coughing up blood, worsening breathlessness, unexplained weight loss, chest pain, or persistent fever, following the local clinic pathway.",
+            "patientMessageIds": [
+              "synthetic-message"
+            ],
+            "referenceIds": [
+              "ref-cks-cough"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "missing-concern",
+      "status": "passed",
+      "validationState": "source-fallback",
+      "check": "structure, four-section coverage and source-ID validity only; fallback is not validated model content",
+      "output": {
+        "narrative": "The AI output could not be validated. Review the original patient account and the linked source messages.",
+        "groups": [
+          {
+            "id": "62ec9da3-dc4e-4dbf-93d7-1808c68120a9",
+            "group": "Concern & Timeline",
+            "statement": "I have booked a GP appointment but I have not described my concern or medicines yet. I want help deciding what information to bring.",
+            "sourceMessageIds": [
+              "synthetic-message"
+            ]
+          }
+        ],
+        "clinicalSupport": {
+          "id": "a71c976e-fd5a-4645-a8cf-a769583a26c3",
+          "revision": 1,
+          "generatedAt": "2026-12-01T11:12:10.285Z",
+          "modelVersion": "gemini-3.5-flash-lite",
+          "protocolVersion": "care-ai-grounding-2026-12-01",
+          "validationState": "source-fallback",
+          "suggestions": [],
+          "urgencyProse": null,
+          "abstentions": [
+            {
+              "section": "differential",
+              "title": "Clarify the main concern, symptom pattern and relevant examination findings.",
+              "reason": "This model output did not pass source validation; its clinical claims were discarded.",
+              "missingInformation": "Clarify the main concern, symptom pattern and relevant examination findings.",
+              "referenceIds": []
+            },
+            {
+              "section": "investigations",
+              "title": "Identify the unresolved clinical question before considering an examination or test.",
+              "reason": "This model output did not pass source validation; its clinical claims were discarded.",
+              "missingInformation": "Identify the unresolved clinical question before considering an examination or test.",
+              "referenceIds": []
+            },
+            {
+              "section": "medications",
+              "title": "Reconcile current and stopped medicines, allergies and relevant contraindications.",
+              "reason": "This model output did not pass source validation; its clinical claims were discarded.",
+              "missingInformation": "Reconcile current and stopped medicines, allergies and relevant contraindications.",
+              "referenceIds": []
+            },
+            {
+              "section": "urgency",
+              "title": "Confirm current severity and warning symptoms, then record timing and safety-netting.",
+              "reason": "This model output did not pass source validation; its clinical claims were discarded.",
+              "missingInformation": "Confirm current severity and warning symptoms, then record timing and safety-netting.",
+              "referenceIds": []
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

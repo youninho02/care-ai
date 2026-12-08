@@ -1,0 +1,6 @@
+{
+  "name": "Care-AI",
+  "description": "Care-AI clinical consultation intake and clinician review workspace for structured role-play demonstrations.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

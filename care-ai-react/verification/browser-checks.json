@@ -1,0 +1,62 @@
+{
+  "mode": "isolated local app; synthetic records and mocked provider",
+  "checks": [
+    {
+      "name": "Login roles and keyboard entry",
+      "status": "passed"
+    },
+    {
+      "name": "Natural reply and reload/resume",
+      "status": "passed"
+    },
+    {
+      "name": "Two corrections survive reopening",
+      "status": "passed"
+    },
+    {
+      "name": "Patient confirmed intake excludes clinical content",
+      "status": "passed"
+    },
+    {
+      "name": "Four clinician sections and source review",
+      "status": "passed"
+    },
+    {
+      "name": "Urgency decision required before reviewed",
+      "status": "passed"
+    },
+    {
+      "name": "Explicit refresh archives decisions",
+      "status": "passed"
+    },
+    {
+      "name": "Clinician note survives reload",
+      "status": "passed"
+    },
+    {
+      "name": "Delayed refresh cannot restore a previously selected patient",
+      "status": "passed"
+    },
+    {
+      "name": "No horizontal overflow at 1440px",
+      "status": "passed"
+    },
+    {
+      "name": "No horizontal overflow at 1024px",
+      "status": "passed"
+    },
+    {
+      "name": "No horizontal overflow at 768px",
+      "status": "passed"
+    },
+    {
+      "name": "No horizontal overflow at 390px",
+      "status": "passed"
+    },
+    {
+      "name": "No horizontal overflow at 320px",
+      "status": "passed"
+    }
+  ],
+  "errors": []
+}

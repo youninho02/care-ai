@@ -1,3 +1,6 @@
 * text=auto eol=lf
 *.cmd text eol=crlf
 *.png binary
+
+# Preserve the recorded React deployment-source bytes across platforms.
+care-ai-react/** -text

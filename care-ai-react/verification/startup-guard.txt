@@ -1,0 +1,9 @@
+C:\Users\youne\OneDrive - IE University\Documentos\ChatGPT\AI Lab\AI Studio React app\care-ai\server.ts:1335
+      throw new Error(
+            ^
+
+Error: Apply the reviewed Care-AI compatibility and hardening migrations before starting this repaired version. No local-storage fallback was used.
+    at startServer (C:\Users\youne\OneDrive - IE University\Documentos\ChatGPT\AI Lab\AI Studio React app\care-ai\server.ts:1335:13)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+
+Node.js v24.22.3
