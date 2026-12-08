@@ -185,6 +185,7 @@ export const PatientReviewView: React.FC<PatientReviewViewProps> = ({
         </div>
       )}
 
+      <p className="text-[13px] text-[#5b6e68]">Earlier statements and later corrections remain visible. Your latest corrections replace conflicting earlier details. Use the source links to check each excerpt before submitting.</p>
       <div className="flex flex-col gap-4">
         {displayItems.map((item, idx) => {
           const isEditing = editingId === item.id;
@@ -211,16 +212,16 @@ export const PatientReviewView: React.FC<PatientReviewViewProps> = ({
 
               <div className="flex flex-col gap-1">
                 <span className="text-[12px] font-semibold text-[#5b6e68]">
-                  Question asked
+                  Conversation context
                 </span>
                 <p className="p-3 rounded-[6px] bg-[#f6f8f5] border border-[#d4dfd7] text-[15px] text-[#273f3c]">
-                  “{item.questionAsked}”
+                  {conversation.messages.filter((m) => m.sender === 'assistant' && m.turnNumber < item.sourceTurnNumber).at(-1)?.content ?? 'Information you shared with the clinic.'}
                 </p>
               </div>
 
               <div className="flex flex-col gap-1.5">
                 <span className="text-[12px] font-semibold text-[#5b6e68]">
-                  Your reported statement
+                  Your reported statement · check against the source
                 </span>
                 {isEditing ? (
                   <div className="flex flex-col gap-3">

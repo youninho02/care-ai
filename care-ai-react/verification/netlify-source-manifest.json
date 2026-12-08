@@ -45,7 +45,7 @@
   },
   {
     "file": "server/gemini.ts",
-    "sha256": "d1b92ffcbdeb684750930f86388b5bfa33d44d729decc35de66fea6b8f9c5e47"
+    "sha256": "5839461b56a50032c1f298a803e6ee58202a6fa6b6fad1d98a78765ae7a60310"
   },
   {
     "file": "server/mutations.ts",
@@ -73,7 +73,7 @@
   },
   {
     "file": "server/types.ts",
-    "sha256": "b9c21818909ed5f73e7ba95f60f3c2fabc4d3c961bb526a7fac0cf9088750935"
+    "sha256": "1dd18ad486b0cbbe9ffda8d8ff31c9094271f85355d7a01c8dedf134bccf967e"
   },
   {
     "file": "src/api.ts",
@@ -85,7 +85,7 @@
   },
   {
     "file": "src/components/ClinicianWorkspace.tsx",
-    "sha256": "357f4ad3a2f64e8d86a7201da3854aa26bcdfb3f94b2fa3de03e3de187c7cdf0"
+    "sha256": "5e1edcbbc9fec9a1b669d99e85aa5c30f151e8c343340ed95a64faea04bdccd0"
   },
   {
     "file": "src/components/EvidenceDrawer.tsx",
@@ -105,7 +105,7 @@
   },
   {
     "file": "src/components/PatientReviewView.tsx",
-    "sha256": "61290532a9892df5a9a2251c1ba2c0d077723381d6848e1df71c16d96322ca7f"
+    "sha256": "4e065d0425b149c9a499a4982327f7c8c9fae2a154b2c9564132c986346071a0"
   },
   {
     "file": "src/components/PatientWorkspace.tsx",
@@ -121,7 +121,7 @@
   },
   {
     "file": "src/types.ts",
-    "sha256": "d40ed37e4d8865443d39c66751d4e590e0a051394ad70f7ef84f3f0d40e42ea3"
+    "sha256": "65d11da54c25538a8dae6817b5400ed9ccbf145f9e4d70d2b6c9fecaf9cca6e8"
   },
   {
     "file": "scripts/check-ai.ts",
@@ -142,5 +142,17 @@
   {
     "file": "netlify/server/index.ts",
     "sha256": "0553194c562bf5a043176c4ef27044cc5d49b1c3baae9240c4644fb0c675ce72"
+  },
+  {
+    "file": "server/safety.ts",
+    "sha256": "eeb9524a134850342a5b4103cab2978b75667a9047dea96ad5631fecf7c2ceb1"
+  },
+  {
+    "file": "src/summaryHistory.ts",
+    "sha256": "4e29e346c696a9aa81ff74114c15c473f57ae0127dbd7030d4aaf8a161a2de91"
+  },
+  {
+    "file": "src/components/ReviewHistory.tsx",
+    "sha256": "fb66e1621b855de35ba32c37cefd656ed52508ed8aef81f16637438f44e8ec66"
   }
 ]

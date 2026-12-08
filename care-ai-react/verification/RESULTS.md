@@ -1,3 +1,5 @@
+Current verification: [9 December repairs and production checks](REPAIRS-2026-12-09.md). Production deploy `6b1892da0696812dabcdb230`; older results below are historical.
+
 # React repair verification — 1 December 2026
 
 ## Final Netlify publication — current status

@@ -61,7 +61,8 @@ export interface SummaryFactStatement {
     | 'Concern & Timeline'
     | 'Relevant History'
     | 'Medicines & Allergies'
-    | 'Patient Priority';
+    | 'Patient Priority'
+    | 'Concern' | 'Timeline' | 'Medication' | 'Allergies' | 'History';
   statement: string;
   sourceMessageIds: string[];
 }
@@ -225,6 +226,7 @@ export interface ClinicianSessionListItem {
 }
 
 export interface ClinicianSessionDetail {
+  reviewAudit?: { action: string; actorName?: string; at: string; reviewedAt?: string }[];
   clinicalSupportHistory?: ClinicalSupportOutput[];
   id: string;
   caseCode: string;

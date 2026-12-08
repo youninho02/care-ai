@@ -5,10 +5,10 @@
 - Live: https://care-ai-react.netlify.app
 - Source: [care-ai-react/](../care-ai-react/)
 - Netlify site: `a007deb4-3060-4225-b111-7868a6a85ae6`
-- Production deploy inspected: `6b0eb593fbdb0f5485b5e668`
+- Production deploy inspected: `6b1892da0696812dabcdb230`
 - Recorded deployment source hashes: [manifest](../care-ai-react/verification/netlify-source-manifest.json)
 
-On 8 December 2026 all 36 manifest-listed deployment-source files matched the copied source byte-for-byte. The additional tests, SQL migrations, README and administrator provisioning script are review/setup material, not claims that those extra files were in the deployed runtime. No hosted code changed as part of this GitHub update.
+On 9 December 2026 the current app was repaired, checked and published with 39 allowlisted source files recorded in the manifest. See [the changes, actual checks and limitations](../care-ai-react/verification/REPAIRS-2026-12-09.md). The initial 36-file source record is preserved separately. Tests, SQL migrations, README and administrator provisioning script are review/setup material, not claims that those extra files were in the deployed runtime. The older hosted app was not changed.
 
 Architecture: React/TypeScript/Vite, Express on Netlify Server, Supabase Auth/PostgreSQL and server-side Gemini. The hosted entry schedules persisted AI jobs through Netlify request-lifetime handling. The app README describes setup and limitations. Live credentials, user data, account passwords and local databases are intentionally absent.
 

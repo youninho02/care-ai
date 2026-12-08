@@ -9,7 +9,7 @@
 | Current published React/Supabase candidate | https://care-ai-react.netlify.app | [care-ai-react/](care-ai-react/) |
 | Earlier React/Neon implementation, preserved for comparison | https://care-ai-clinic-preview.netlify.app/app/ | [care-ai-full/](care-ai-full/) |
 
-Both apps use React. For an independent review of the newer live app, start in care-ai-react/, not care-ai-full/. All 36 files in the newer deployment-source manifest match the published-source snapshot copied here on 8 December 2026. Additional tests, migrations and documentation are included for review; credentials and patient data are excluded. This repository update does not redeploy either hosted app.
+Both apps use React. For an independent review of the newer live app, start in care-ai-react/, not care-ai-full/. The current app was repaired and published on 9 December 2026, preserving its design and adding stronger summary/history review. Its manifest records the 39 uploaded source files for production deploy `6b1892da0696812dabcdb230`. See [changes and checks](care-ai-react/verification/REPAIRS-2026-12-09.md). Tests, migrations and documentation are additional review material; credentials and patient data are excluded. The older hosted app is preserved.
 
 The product is an invented-case intake and clinician-review demonstration. A working demo and automated attribution checks do not establish clinical reliability. In particular, audit the boundary between intake summaries and clinician-support suggestions rather than assuming it is resolved.
 

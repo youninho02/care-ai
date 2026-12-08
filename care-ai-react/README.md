@@ -1,5 +1,9 @@
 # Care-AI React application
 
+## Current publication — 9 December 2026
+
+The updated app is live at https://care-ai-react.netlify.app ; production deploy `6b1892da0696812dabcdb230`. Exact-source patient review, localized emergency handling, six-category summaries, information gaps and sourced history/review timelines now use the existing interface. Supabase/Gemini and shareable signup are retained. See [repair and verification record](verification/REPAIRS-2026-12-09.md). The 1 December publication below is historical; older saved summaries retain their structure until explicitly refreshed.
+
 The AI Studio React/TypeScript application is the version Younes prefers for its functionality, natural conversation and visual design. Repairs preserve that interface and its Public Sans/Source Serif typography. Supabase remains the authentication/database provider and Gemini remains the AI provider. This is an invented-case GP role-play demonstration, not validated medical software.
 
 Original AI Studio app: https://ai.studio/apps/5749ad73-75ea-436e-9fa9-4e87a6203093 . The local repairs do not automatically update that hosted app or the separate Netlify application.

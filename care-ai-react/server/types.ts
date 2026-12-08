@@ -68,7 +68,9 @@ export interface SummaryFactStatement {
     | 'Concern & Timeline'
     | 'Relevant History'
     | 'Medicines & Allergies'
-    | 'Patient Priority';
+    | 'Patient Priority'
+    | 'Concern' | 'Timeline' | 'Medication' | 'Allergies' | 'History';
+    // Legacy combined groups above remain readable after the six-category update.
   statement: string;
   sourceMessageIds: string[];
 }

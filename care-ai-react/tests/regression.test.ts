@@ -155,8 +155,7 @@ await test('review extraction refuses a nonexistent source turn', async () => {
         sectionKey: 'symptoms',
         eyebrow: 'Reported',
         title: 'Detail',
-        questionAsked: 'Question',
-        answerText: 'Invented detail',
+        sourceQuote: 'Invented detail',
         sourceTurnNumber: 999,
       },
     ],
@@ -501,4 +500,35 @@ await test('current publishable and legacy anon keys are supported; partial conf
   delete process.env.SUPABASE_ANON_KEY;
   assert.throws(() => getSupabaseConfig());
   delete process.env.SUPABASE_URL;
+});
+
+await test('review cards use exact excerpts and actual preceding context, never model questions', async () => {
+  const messages = [
+    {id:'a',conversationId:'c',turnNumber:1,sender:'assistant',content:'What brings you in?',createdAt:'2026-12-09'},
+    {id:'p',conversationId:'c',turnNumber:2,sender:'patient',content:'Right knee pain. Penicillin caused a rash.',createdAt:'2026-12-09'},
+    {id:'later',conversationId:'c',turnNumber:3,sender:'assistant',content:'Which medicines?',createdAt:'2026-12-09'},
+  ] as any;
+  fakeReply({title:'Knee pain review',items:[{sectionKey:'allergies',eyebrow:'Allergies',title:'Allergies',sourceQuote:'Penicillin caused a rash.',sourceTurnNumber:2,questionAsked:'Invented question'}]});
+  const review = await extractPatientReviewItems(messages);
+  assert.equal(review.items[0].answerText,'Penicillin caused a rash.');
+  assert.equal(review.items[0].questionAsked,'What brings you in?');
+  assert.equal(review.items[0].sourceMessageId,'p');
+  fakeReply({title:'Knee pain review',items:[{sectionKey:'allergies',eyebrow:'Allergies',title:'Allergies',sourceQuote:'Confirmed pneumonia',sourceTurnNumber:2}]});
+  await assert.rejects(extractPatientReviewItems(messages));
+});
+await test('review cannot borrow a fact from a different valid patient turn', async () => {
+  fakeReply({title:'Knee pain review',items:[{sectionKey:'allergies',eyebrow:'Allergies',title:'Allergies',sourceQuote:'Penicillin rash.',sourceTurnNumber:4}]});
+  await assert.rejects(extractPatientReviewItems([
+    {id:'one',conversationId:'c',turnNumber:2,sender:'patient',content:'Penicillin rash.',createdAt:'2026-12-09'},
+    {id:'two',conversationId:'c',turnNumber:4,sender:'patient',content:'Right knee, two days.',createdAt:'2026-12-09'}
+  ]));
+});
+await test('generation errors describe the failed task without credentials or lost-work claims', async () => {
+  const {formatGeminiError}=await import('../server/gemini.ts');
+  for(const error of [Error('429'),Error('timed out'),Error('API_KEY_INVALID'),Error('provider detail SECRET')]) {
+    const result=formatGeminiError(error,'clinical');
+    assert.match(result.message,/submitted intake/);
+    assert.doesNotMatch(result.message,/Your message|AI reply|SECRET/);
+  }
+  assert.match(formatGeminiError(Error('timed out'),'review').message,/Patient review/);
 });

@@ -14,6 +14,8 @@ import {
   Search,
 } from 'lucide-react';
 import { apiRequest } from '../api';
+import { summaryGaps } from '../summaryHistory';
+import { ReviewHistory } from './ReviewHistory';
 import {
   ClinicalSuggestion,
   ClinicianPatientListItem,
@@ -1370,6 +1372,25 @@ export const ClinicianWorkspace: React.FC<ClinicianWorkspaceProps> = ({
                           </div>
                         ))}
                       </div>
+                      <section aria-label="Information gaps" className="p-4 rounded-[9px] bg-[#f6f8f5] border border-[#d4dfd7]">
+                        <h3 className="text-[16px] font-bold text-[#173c39]">Keep these gaps in view</h3>
+                        <p className="mt-1 text-[13px] text-[#5b6e68]">Missing from a generated summary does not mean absent in the patient. Check the original account before confirming a negative.</p>
+                        <ul className="mt-2 list-disc pl-5 text-[14px] text-[#273f3c] space-y-2">
+                          {summaryGaps(latestSummary.groups).map((category)=><li key={category}>{category}: not separately recorded in this summary. Check the conversation and clarify if needed.</li>)}
+                          {Array.from(new Set((sessionDetail.clinicalSupport?.abstentions ?? []).map((a)=>a.missingInformation).filter(Boolean))).map((gap)=><li key={gap}>{gap}</li>)}
+                          {!summaryGaps(latestSummary.groups).length && !(sessionDetail.clinicalSupport?.abstentions.length) && <li>All six categories are represented. Verify uncertainty, examination findings and any unanswered questions with the patient.</li>}
+                        </ul>
+                      </section>
+                      <section aria-label="Earlier confirmed history" className="p-4 rounded-[9px] bg-[#f6f8f5] border border-[#d4dfd7]">
+                        <h3 className="text-[16px] font-bold text-[#173c39]">Earlier confirmed history</h3>
+                        <p className="mt-1 text-[13px] text-[#5b6e68]">Separate from this visit's patient account. Check what has changed; stopped or resolved items are not current medicines or conditions.</p>
+                        {confirmedFacts.length ? confirmedFacts.map((fact)=><div key={fact.id} className="mt-3 border-t border-[#d4dfd7] pt-3">
+                          <p className="text-[14px] text-[#273f3c]">{fact.category}: {fact.value} · {fact.status}</p>
+                          <p className="text-[12px] text-[#5b6e68]">{fact.sourceSessionLabel} · {formatLocalDate(fact.sourceDate)} · {fact.confirmedBy} ({fact.confirmerName})</p>
+                          <button type="button" onClick={()=>setActiveTab('profile')} className="min-h-[44px] text-[13px] font-semibold text-[#173c39] cursor-pointer">View confirmed history and sources</button>
+                        </div>) : <p className="mt-2 text-[14px] text-[#5b6e68]">No earlier confirmed history is recorded. This does not establish that the patient has no medical history.</p>}
+                      </section>
+                      <ReviewHistory session={sessionDetail} />
                     </>
                   ) : null}
                 </div>
@@ -1600,6 +1621,7 @@ export const ClinicianWorkspace: React.FC<ClinicianWorkspaceProps> = ({
                       </div>
                     </details>
                   )}
+                  <ReviewHistory session={sessionDetail} />
                 </div>
               )}
 
