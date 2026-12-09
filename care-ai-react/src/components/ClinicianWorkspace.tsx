@@ -1,3 +1,4 @@
+import { notAskedPhrases } from '../negatives';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import Markdown from 'react-markdown';
 import {
@@ -643,6 +644,7 @@ export const ClinicianWorkspace: React.FC<ClinicianWorkspaceProps> = ({
 
               <p className="text-[14px] leading-[1.6] text-[#273f3c]">
                 {s.rationale}
+                {notAskedPhrases(s.rationale,patientMessages.map(m=>m.content).join(' ')).map(p=><span key={p} className="block text-[12px] text-[#815c35]">{p} <span className="px-2 rounded-[4px] bg-[#f3eadc]">not asked</span></span>)}
               </p>
 
               {s.safetyNetting && (
@@ -1345,7 +1347,7 @@ export const ClinicianWorkspace: React.FC<ClinicianWorkspaceProps> = ({
                                 {g.group}
                               </div>
                               <p className="mt-1.5 text-[14px] leading-[1.6] text-[#273f3c]">
-                                {g.statement}
+                                {g.statement}{notAskedPhrases(g.statement,patientMessages.map(m=>m.content).join(' ')).map(p=><span key={p} className="block text-[12px] text-[#815c35]">{p} <span className="px-2 rounded-[4px] bg-[#f3eadc]">not asked</span></span>)}
                               </p>
                             </div>
                             <div className="flex flex-wrap gap-2">

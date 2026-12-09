@@ -1,3 +1,4 @@
+import { reportedNegatives } from '../src/negatives.ts';
 import { originalQuote, reviewAmendments } from '../src/intakeEvidence.ts';
 import crypto from 'node:crypto';
 import { GEMINI_MODEL } from './config.ts';
@@ -588,6 +589,8 @@ STRICT EVIDENCE & GROUNDING RULES:
       }),
     );
 
+    const negatives = patientMessages.flatMap(m=>reportedNegatives(originalQuote(m)).map(text=>({text,id:m.id})));
+    if(negatives.length) groups.push({id:crypto.randomUUID(),group:'History',statement:'Reported negatives: '+negatives.map(n=>n.text).join('; '),sourceMessageIds:[...new Set(negatives.map(n=>n.id))]});
     const clinicalSupport: ClinicalSupportOutput = {
       validationState: 'grounded',
       id: crypto.randomUUID(),
