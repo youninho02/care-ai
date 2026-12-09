@@ -1,0 +1,18 @@
+{
+  "deployId": "6b191dd74397480181bb6890",
+  "sourceCommit": "a290046de3ee23d05f72166107aded69009794b4",
+  "rollbackTarget": "6b1907a01c2ce57137c8a1d8",
+  "healthStatus": 200,
+  "health": {
+    "model": "gemini-3.5-flash-lite",
+    "databaseReachable": true,
+    "geminiKeyConfigured": true
+  },
+  "homeStatus": 200,
+  "bundle": "/assets/index-CgsJgfhf.js",
+  "bundleStatus": 200,
+  "partialValidationMarker": true,
+  "amendmentMarker": true,
+  "liveConversationsRun": false,
+  "environmentChanges": false
+}
