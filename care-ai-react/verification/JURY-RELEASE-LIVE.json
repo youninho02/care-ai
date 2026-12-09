@@ -1,0 +1,26 @@
+{
+  "deployId": "6b1907a01c2ce57137c8a1d8",
+  "rollbackTarget": "6b1892da0696812dabcdb230",
+  "healthStatus": 200,
+  "health": {
+    "model": "gemini-3.5-flash-lite",
+    "databaseReachable": true,
+    "geminiKeyConfigured": true
+  },
+  "homeStatus": 200,
+  "bundle": "/assets/index-BfRwYrga.js",
+  "bundleStatus": 200,
+  "markers": [
+    {
+      "marker": "Original patient messages (not summarised)",
+      "present": true
+    },
+    {
+      "marker": "Language / Idioma",
+      "present": true
+    }
+  ],
+  "liveConversationsRun": false,
+  "languageToggleImplementationPresent": false,
+  "languageToggleNote": "EN/ES labels are generated from en/es by toUpperCase; uppercase ES is not a literal in the minified bundle."
+}
