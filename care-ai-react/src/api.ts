@@ -1,3 +1,4 @@
+import { getLanguage } from './i18n';
 export class ApiError extends Error {
   status: number;
   payload: unknown;
@@ -14,6 +15,7 @@ export async function apiRequest<T>(
   options: RequestInit = {}
 ): Promise<T> {
   const headers = new Headers(options.headers);
+  if (url.startsWith('/api/patient/')) headers.set('X-Care-AI-Language',getLanguage());
   if (options.method && options.method !== 'GET' && options.method !== 'HEAD') {
     headers.set('X-Requested-With', 'Care-AI');
     if (!headers.has('Content-Type') && options.body) {

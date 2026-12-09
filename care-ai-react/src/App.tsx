@@ -1,3 +1,4 @@
+import { useLanguage } from './i18n';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { apiRequest } from './api';
 import { ClinicianWorkspace } from './components/ClinicianWorkspace';
@@ -8,6 +9,7 @@ import { PatientWorkspace } from './components/PatientWorkspace';
 import { DemoAccountOption, UserProfile } from './types';
 
 export default function App() {
+  const {t}=useLanguage();
   const [user, setUser] = useState<UserProfile | null>(null);
   const [demoAccounts, setDemoAccounts] = useState<DemoAccountOption[]>([]);
   const [passwordRequired, setPasswordRequired] = useState(false);
@@ -86,7 +88,7 @@ export default function App() {
 
       {loadingAuth ? (
         <main id="main-workspace" className="max-w-[1664px] mx-auto px-8 py-16 text-[15px] text-[#5b6e68]">
-          Loading Care-AI workspace…
+          {user?.role === 'clinician' ? 'Loading Care-AI workspace…' : t("Loading Care-AI workspace…")}
         </main>
       ) : !user ? (
         <LoginScreen

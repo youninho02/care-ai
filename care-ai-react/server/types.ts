@@ -151,6 +151,7 @@ export interface ConfirmedFact {
 }
 
 export interface GenerationJob {
+  language?: 'en' | 'es';
   leaseId?: string;
   leaseUntil?: string;
   id: string;

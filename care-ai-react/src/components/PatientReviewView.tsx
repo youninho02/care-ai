@@ -1,3 +1,4 @@
+import { useLanguage } from '../i18n';
 import React, { useEffect, useRef, useState } from 'react';
 import {
   ArrowLeft,
@@ -29,6 +30,8 @@ export const PatientReviewView: React.FC<PatientReviewViewProps> = ({
   onBackToChat,
   onSubmittedDone,
 }) => {
+  const {language,t:translate}=useLanguage();
+  const t=(text:string)=>translate(text);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [editDraft, setEditDraft] = useState('');
   const [savingItem, setSavingItem] = useState(false);
@@ -67,7 +70,7 @@ export const PatientReviewView: React.FC<PatientReviewViewProps> = ({
 
   const saveEdit = async (itemId: string) => {
     if (!editDraft.trim()) {
-      setError('Please enter an updated answer before saving.');
+      setError(t("Please enter an updated answer before saving."));
       return;
     }
     setSavingItem(true);
@@ -83,7 +86,7 @@ export const PatientReviewView: React.FC<PatientReviewViewProps> = ({
       onConversationUpdated(res.conversation);
       setEditingId(null);
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Changes not saved.');
+      setError(err instanceof Error ? err.message : t("Changes not saved."));
     } finally {
       setSavingItem(false);
     }
@@ -117,7 +120,7 @@ export const PatientReviewView: React.FC<PatientReviewViewProps> = ({
       setShowSuccessModal(true);
     } catch (err) {
       setError(
-        err instanceof Error ? err.message : 'Unable to submit conversation.',
+        err instanceof Error ? err.message : t("Unable to submit conversation."),
       );
     } finally {
       setSubmitting(false);
@@ -133,15 +136,15 @@ export const PatientReviewView: React.FC<PatientReviewViewProps> = ({
       : patientMessages.map((m, idx) => ({
           id: `fallback-${m.id}`,
           sectionKey: `turn-${m.turnNumber}`,
-          eyebrow: `Response ${idx + 1}`,
-          title: `Your message at turn #${m.turnNumber}`,
+          eyebrow: `${t("Response")} ${idx + 1}`,
+          title: `${t("Your message at turn #")} ${m.turnNumber}`,
           questionAsked:
             conversation.messages[
               Math.max(
                 0,
                 conversation.messages.findIndex((x) => x.id === m.id) - 1,
               )
-            ]?.content ?? 'Consultation question',
+            ]?.content ?? t("Consultation question"),
           answerText: m.content,
           originalAnswerText: m.originalContent,
           amendedAt: m.amendedAt,
@@ -153,14 +156,10 @@ export const PatientReviewView: React.FC<PatientReviewViewProps> = ({
     <div className="max-w-[960px] mx-auto w-full flex flex-col gap-6">
       <div className="bg-[#ffffff] border border-[#d4dfd7] rounded-[12px] p-5 md:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <p className="text-[11px] font-semibold uppercase tracking-[1.5px] text-[#5b6e68]">
-            Pre-submission confirmation · {conversation.caseCode}
+          <p className="text-[11px] font-semibold uppercase tracking-[1.5px] text-[#5b6e68]"> {t("Pre-submission confirmation ·")} {conversation.caseCode}
           </p>
-          <h1 className="mt-1 text-[24px] font-medium tracking-[-0.4px] text-[#173c39]">
-            Review your answers before submitting
-          </h1>
-          <p className="mt-1 text-[14px] text-[#5b6e68]">
-            Assigned clinician:{' '}
+          <h1 className="mt-1 text-[24px] font-medium tracking-[-0.4px] text-[#173c39]"> {t("Review your answers before submitting")} </h1>
+          <p className="mt-1 text-[14px] text-[#5b6e68]"> {t("Assigned clinician:")} {' '}
             <span className="font-semibold text-[#273f3c]">
               {assignedClinicianName}
             </span>
@@ -172,7 +171,7 @@ export const PatientReviewView: React.FC<PatientReviewViewProps> = ({
           className="min-h-[44px] px-4 rounded-[6px] border border-[#d4dfd7] bg-[#ffffff] hover:bg-[#f5f8f3] text-[#173c39] text-[14px] font-semibold inline-flex items-center gap-2 self-start sm:self-auto shrink-0 cursor-pointer"
         >
           <ArrowLeft className="w-4 h-4" />
-          <span>Return to chat</span>
+          <span> {t("Return to chat")} </span>
         </button>
       </div>
 
@@ -185,7 +184,7 @@ export const PatientReviewView: React.FC<PatientReviewViewProps> = ({
         </div>
       )}
 
-      <p className="text-[13px] text-[#5b6e68]">Earlier statements and later corrections remain visible. Your latest corrections replace conflicting earlier details. Use the source links to check each excerpt before submitting.</p>
+      <p className="text-[13px] text-[#5b6e68]"> {t("Earlier statements and later corrections remain visible. Your latest corrections replace conflicting earlier details. Use the source links to check each excerpt before submitting.")} </p>
       <div className="flex flex-col gap-4">
         {displayItems.map((item, idx) => {
           const isEditing = editingId === item.id;
@@ -199,35 +198,31 @@ export const PatientReviewView: React.FC<PatientReviewViewProps> = ({
               <div className="flex items-start justify-between gap-3 border-b border-[#d4dfd7] pb-3">
                 <div>
                   <p className="text-[11px] font-semibold uppercase tracking-[1.5px] text-[#5b6e68]">
-                    0{idx + 1}. {item.eyebrow}
+                    0{idx + 1}. {t(item.eyebrow)}
                   </p>
                   <h2 className="text-[19px] font-bold text-[#173c39]">
-                    {item.title}
+                    {t(item.title)}
                   </h2>
-                  {displayItems.some(later=>later.sectionKey===item.sectionKey&&later.sourceTurnNumber>item.sourceTurnNumber)&&<p className="text-[12px] text-[#5b6e68]">A later answer updated this.</p>}
+                  {displayItems.some(later=>later.sectionKey===item.sectionKey&&later.sourceTurnNumber>item.sourceTurnNumber)&&<p className="text-[12px] text-[#5b6e68]"> {t("A later answer updated this.")} </p>}
                 </div>
                 <span className="px-2 py-0.5 rounded-[4px] bg-[#e7f0e5] text-[#3e6955] text-[11px] font-medium">
-                  {item.amendedAt ? 'Patient-corrected' : 'Captured'}
+                  {item.amendedAt ? t("Patient-corrected") : t("Captured")}
                 </span>
               </div>
 
               <div className="flex flex-col gap-1">
-                <span className="text-[12px] font-semibold text-[#5b6e68]">
-                  Conversation context
-                </span>
+                <span className="text-[12px] font-semibold text-[#5b6e68]"> {t("Conversation context")} </span>
                 <p className="p-3 rounded-[6px] bg-[#f6f8f5] border border-[#d4dfd7] text-[15px] text-[#273f3c]">
-                  {conversation.messages.filter((m) => m.sender === 'assistant' && m.turnNumber < item.sourceTurnNumber).at(-1)?.content ?? 'Information you shared with the clinic.'}
+                  {conversation.messages.filter((m) => m.sender === 'assistant' && m.turnNumber < item.sourceTurnNumber).at(-1)?.content ?? t("Information you shared with the clinic.")}
                 </p>
               </div>
 
               <div className="flex flex-col gap-1.5">
-                <span className="text-[12px] font-semibold text-[#5b6e68]">
-                  Your reported statement · check against the source
-                </span>
+                <span className="text-[12px] font-semibold text-[#5b6e68]"> {t("Your reported statement · check against the source")} </span>
                 {isEditing ? (
                   <div className="flex flex-col gap-3">
                     <textarea
-                      aria-label={`Edit answer for ${item.title}`}
+                      aria-label={`${t("Edit answer for")} ${t(item.title)}`}
                       value={editDraft}
                       onChange={(e) => setEditDraft(e.target.value)}
                       rows={3}
@@ -238,16 +233,14 @@ export const PatientReviewView: React.FC<PatientReviewViewProps> = ({
                         type="button"
                         onClick={() => setEditingId(null)}
                         className="min-h-[44px] px-4 rounded-[6px] border border-[#d4dfd7] bg-[#ffffff] hover:bg-[#f5f8f3] text-[#273f3c] text-[14px] font-semibold cursor-pointer"
-                      >
-                        Cancel
-                      </button>
+                      > {t("Cancel")} </button>
                       <button
                         type="button"
                         disabled={savingItem}
                         onClick={() => saveEdit(item.id)}
                         className="min-h-[44px] px-4 rounded-[6px] bg-[#173c39] hover:bg-[#31584b] text-[#ffffff] text-[14px] font-semibold cursor-pointer disabled:opacity-60"
                       >
-                        {savingItem ? 'Saving…' : 'Save update'}
+                        {savingItem ? t("Saving…") : t("Save update")}
                       </button>
                     </div>
                   </div>
@@ -258,15 +251,12 @@ export const PatientReviewView: React.FC<PatientReviewViewProps> = ({
                     </p>
                     {item.originalAnswerText && (
                       <details className="text-[13px] text-[#5b6e68] pt-1 border-t border-[#d4dfd7]">
-                        <summary className="cursor-pointer font-semibold text-[#173c39] py-1">
-                          Original wording preserved
-                        </summary>
+                        <summary className="cursor-pointer font-semibold text-[#173c39] py-1"> {t("Original wording preserved")} </summary>
                         <p className="mt-1 text-[#273f3c]">
                           “{item.originalAnswerText}”
                         </p>
                         {item.amendedAt && (
-                          <p className="mt-1 text-[12px] tabular-nums">
-                            Amended: {formatLocalDateTime(item.amendedAt)}
+                          <p className="mt-1 text-[12px] tabular-nums"> {t("Amended:")} {formatLocalDateTime(item.amendedAt)}
                           </p>
                         )}
                       </details>
@@ -282,8 +272,7 @@ export const PatientReviewView: React.FC<PatientReviewViewProps> = ({
                   className="min-h-[44px] px-3 rounded-[6px] bg-[#eef3ed] hover:bg-[#e4f0e9] text-[#173c39] text-[14px] font-semibold inline-flex items-center gap-1.5 cursor-pointer"
                 >
                   <MessageSquare className="w-4 h-4" />
-                  <span className="tabular-nums">
-                    View in chat: Msg #{item.sourceTurnNumber}
+                  <span className="tabular-nums"> {t("View in chat: Msg #")} {item.sourceTurnNumber}
                   </span>
                 </button>
                 {canEdit && !isEditing && (
@@ -293,7 +282,7 @@ export const PatientReviewView: React.FC<PatientReviewViewProps> = ({
                     className="min-h-[44px] px-4 rounded-[6px] border border-[#d4dfd7] bg-[#ffffff] hover:bg-[#f5f8f3] text-[#173c39] text-[14px] font-semibold inline-flex items-center gap-1.5 cursor-pointer"
                   >
                     <Edit3 className="w-4 h-4" />
-                    <span>Edit answer</span>
+                    <span> {t("Edit answer")} </span>
                   </button>
                 )}
               </div>
@@ -311,14 +300,8 @@ export const PatientReviewView: React.FC<PatientReviewViewProps> = ({
             className="mt-1 w-5 h-5 accent-[#173c39] cursor-pointer shrink-0"
           />
           <span className="text-[14px] leading-[1.6] text-[#273f3c]">
-            <strong className="font-semibold text-[#173c39]">
-              I confirm that the answers above accurately represent my current
-              symptoms and health history.
-            </strong>{' '}
-            Once submitted, this conversation becomes read-only and is shared
-            with <strong>{assignedClinicianName}</strong>. Any later updates can
-            be added in a new follow-up conversation.
-          </span>
+            <strong className="font-semibold text-[#173c39]"> {t("I confirm that the answers above accurately represent my current symptoms and health history.")} </strong>{' '}
+            {t("Once submitted, this conversation becomes read-only and is shared with")} <strong>{assignedClinicianName}</strong> {t(". Any later updates can be added in a new follow-up conversation.")} </span>
         </label>
 
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-2 border-t border-[#d4dfd7]">
@@ -326,9 +309,7 @@ export const PatientReviewView: React.FC<PatientReviewViewProps> = ({
             type="button"
             onClick={onBackToChat}
             className="min-h-[48px] px-5 rounded-[6px] border border-[#d4dfd7] bg-[#ffffff] hover:bg-[#f5f8f3] text-[#173c39] text-[14px] font-semibold cursor-pointer"
-          >
-            Return to chat to add more
-          </button>
+          > {t("Return to chat to add more")} </button>
           <button
             type="button"
             disabled={!confirmedAck || submitting}
@@ -336,7 +317,7 @@ export const PatientReviewView: React.FC<PatientReviewViewProps> = ({
             className="min-h-[48px] px-6 rounded-[6px] bg-[#173c39] hover:bg-[#31584b] text-[#ffffff] text-[14px] font-semibold inline-flex items-center justify-center gap-2 transition-colors duration-150 ease cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed"
           >
             <Send className="w-4 h-4" />
-            <span>{submitting ? 'Submitting…' : 'Submit to clinician'}</span>
+            <span>{submitting ? t("Submitting…") : t("Submit to clinician")}</span>
           </button>
         </div>
       </section>
@@ -358,23 +339,18 @@ export const PatientReviewView: React.FC<PatientReviewViewProps> = ({
             <h3
               id="excerpt-dialog-title"
               className="text-[19px] font-bold text-[#173c39]"
-            >
-              Transcript excerpt · Turn #{excerptMsg?.item.sourceTurnNumber}
+            > {t("Transcript excerpt · Turn #")} {excerptMsg?.item.sourceTurnNumber}
             </h3>
             <button
               type="button"
               onClick={() => setExcerptMsg(null)}
               className="min-h-[44px] px-3 rounded-[6px] border border-[#d4dfd7] bg-[#ffffff] text-[13px] font-semibold text-[#173c39] cursor-pointer"
-            >
-              Close
-            </button>
+            > {t("Close")} </button>
           </div>
           <div className="p-6 flex flex-col gap-3">
             {excerptMsg?.assistantMsg && (
               <div className="p-3.5 rounded-[9px] bg-[#f6f8f5] border border-[#d4dfd7]">
-                <div className="text-[12px] font-semibold text-[#5b6e68]">
-                  Care-AI Assistant
-                </div>
+                <div className="text-[12px] font-semibold text-[#5b6e68]"> {t("Care-AI Assistant")} </div>
                 <p className="mt-1 text-[15px] text-[#273f3c]">
                   {excerptMsg.assistantMsg.content}
                 </p>
@@ -382,8 +358,7 @@ export const PatientReviewView: React.FC<PatientReviewViewProps> = ({
             )}
             {excerptMsg?.patientMsg && (
               <div className="p-3.5 rounded-[9px] bg-[#e4f0e9] border border-[#d4dfd7]">
-                <div className="text-[12px] font-semibold text-[#173c39]">
-                  Your original message ·{' '}
+                <div className="text-[12px] font-semibold text-[#173c39]"> {t("Your original message ·")} {' '}
                   {formatLocalDateTime(excerptMsg.patientMsg.createdAt)}
                 </div>
                 <p className="mt-1 text-[15px] text-[#273f3c]">
@@ -413,14 +388,9 @@ export const PatientReviewView: React.FC<PatientReviewViewProps> = ({
           <h3
             id="submit-success-title"
             className="text-[24px] font-medium text-[#173c39]"
-          >
-            Submitted to {assignedClinicianName}
+          > {t("Submitted to")} {assignedClinicianName}
           </h3>
-          <p className="text-[15px] leading-[1.6] text-[#5b6e68]">
-            Your consultation transcript is now locked and saved in your
-            history. Care-AI is preparing the clinician summary and reference
-            review package.
-          </p>
+          <p className="text-[15px] leading-[1.6] text-[#5b6e68]"> {t("Your consultation transcript is now locked and saved in your history. Care-AI is preparing the clinician summary and reference review package.")} </p>
           <button
             type="button"
             onClick={() => {
@@ -428,9 +398,7 @@ export const PatientReviewView: React.FC<PatientReviewViewProps> = ({
               onSubmittedDone();
             }}
             className="min-h-[48px] w-full rounded-[6px] bg-[#173c39] hover:bg-[#31584b] text-[#ffffff] text-[14px] font-semibold cursor-pointer"
-          >
-            Return to conversation history
-          </button>
+          > {t("Return to conversation history")} </button>
         </div>
       </dialog>
     </div>

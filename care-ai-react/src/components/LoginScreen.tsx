@@ -1,3 +1,5 @@
+import { LanguageToggle } from './LanguageToggle';
+import { useLanguage } from '../i18n';
 import React, { useState } from 'react';
 import { apiRequest } from '../api';
 import { DemoAccountOption, UserProfile } from '../types';
@@ -13,6 +15,8 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
   passwordRequired,
   onAuthenticated,
 }) => {
+  const {language,t:translate}=useLanguage();
+  const t=(text:string)=>translate(text);
   const [mode, setMode] = useState<'signin' | 'signup'>('signin');
   const [name, setName] = useState('');
   const [ageSexLabel, setAgeSexLabel] = useState('');
@@ -48,7 +52,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
           setPendingConfirmEmail(email.trim());
           setNotice(
             res.message ??
-              'Account created. Check your email inbox to confirm your address before signing in.'
+              t("Account created. Check your email inbox to confirm your address before signing in.")
           );
           setMode('signin');
           setPassword('');
@@ -69,8 +73,8 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
         err instanceof Error
           ? err.message
           : mode === 'signup'
-          ? 'Sign-up failed.'
-          : 'Sign-in failed.';
+          ? t("Sign-up failed.")
+          : t("Sign-in failed.");
       setError(msg);
       if (msg.toLowerCase().includes('confirm your email')) {
         setPendingConfirmEmail(email.trim());
@@ -94,11 +98,11 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
         }
       );
       setNotice(
-        res.message ?? 'Confirmation email requested. Check your inbox and spam folder.'
+        res.message ?? t("Confirmation email requested. Check your inbox and spam folder.")
       );
     } catch (err) {
       setError(
-        err instanceof Error ? err.message : 'Unable to resend confirmation email.'
+        err instanceof Error ? err.message : t("Unable to resend confirmation email.")
       );
     } finally {
       setResending(false);
@@ -121,7 +125,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
       });
       onAuthenticated(res.user);
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Unable to sign in to demo account.');
+      setError(err instanceof Error ? err.message : t("Unable to sign in to demo account."));
     } finally {
       setLoading(false);
     }
@@ -137,35 +141,23 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
     >
       <section className="lg:col-span-6 flex flex-col gap-6 pt-2">
         <div className="flex flex-col gap-3">
-          <p className="text-[11px] font-semibold uppercase tracking-[1.5px] text-[#5b6e68]">
-            Pre-consultation clinic role-play
-          </p>
-          <h1 className="text-[36px] md:text-[42px] font-medium leading-[1.18] tracking-[-1px] text-[#173c39] [text-wrap:balance]">
-            A quiet clinic workspace for patient intake and clinician review
-          </h1>
-          <p className="text-[16px] leading-[1.6] text-[#273f3c] max-w-[540px]">
-            Patients share symptoms in plain English, review their confirmed answers, and return for
-            linked follow-ups. The clinician reviews evidence-linked summaries, curated guidelines,
-            and clinical support suggestions with every source kept within reach.
-          </p>
+          <p className="text-[11px] font-semibold uppercase tracking-[1.5px] text-[#5b6e68]"> {t("Pre-consultation clinic role-play")} </p>
+          <h1 className="text-[36px] md:text-[42px] font-medium leading-[1.18] tracking-[-1px] text-[#173c39] [text-wrap:balance]"> {t("A quiet clinic workspace for patient intake and clinician review")} </h1>
+          <p className="text-[16px] leading-[1.6] text-[#273f3c] max-w-[540px]"> {t("Patients share symptoms in plain English, review their confirmed answers, and return for linked follow-ups. The clinician reviews evidence-linked summaries, curated guidelines, and clinical support suggestions with every source kept within reach.")} </p>
         </div>
 
         {demoAccounts.length > 0 && (
           <div className="bg-[#ffffff] border border-[#d4dfd7] rounded-[12px] p-6 flex flex-col gap-4">
-            <h2 className="text-[16px] font-semibold text-[#173c39]">
-              Demo role accounts
-            </h2>
+            <h2 className="text-[16px] font-semibold text-[#173c39]"> {t("Demo role accounts")} </h2>
             <p className="text-[14px] leading-[1.6] text-[#5b6e68]">
               {passwordRequired
-                ? 'Select an account below to pre-fill its email, then enter the shared demo password.'
-                : 'Select a pre-provisioned account to enter the role-play demonstration directly.'}
+                ? t("Select an account below to pre-fill its email, then enter the shared demo password.")
+                : t("Select a pre-provisioned account to enter the role-play demonstration directly.")}
             </p>
 
             {clinicianAccounts.length > 0 && (
               <div className="flex flex-col gap-2">
-                <div className="text-[12px] font-semibold text-[#5b6e68]">
-                  Shared clinician account
-                </div>
+                <div className="text-[12px] font-semibold text-[#5b6e68]"> {t("Shared clinician account")} </div>
                 {clinicianAccounts.map((acc) => (
                   <button
                     key={acc.email}
@@ -186,7 +178,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
                       </div>
                     </div>
                     <span className="text-[13px] font-semibold text-[#173c39] shrink-0">
-                      {passwordRequired ? 'Fill email' : 'Enter workspace'}
+                      {passwordRequired ? t("Fill email") : t("Enter workspace")}
                     </span>
                   </button>
                 ))}
@@ -195,9 +187,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
 
             {patientAccounts.length > 0 && (
               <div className="flex flex-col gap-2 pt-2 border-t border-[#d4dfd7]">
-                <div className="text-[12px] font-semibold text-[#5b6e68]">
-                  Patient accounts (isolated histories)
-                </div>
+                <div className="text-[12px] font-semibold text-[#5b6e68]"> {t("Patient accounts (isolated histories)")} </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                   {patientAccounts.map((acc) => (
                     <button
@@ -230,9 +220,10 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
       <section className="lg:col-span-6 flex lg:justify-end">
         <div className="w-full max-w-[460px] bg-[#ffffff] border border-[#d4dfd7] rounded-[12px] p-6 md:p-8 flex flex-col gap-6">
           <div className="flex flex-col gap-3">
+            <div className="flex justify-end"><LanguageToggle /></div>
             <div
               role="group"
-              aria-label="Authentication mode"
+              aria-label={t("Authentication mode")}
               className="grid grid-cols-2 gap-2 p-1 rounded-[8px] bg-[#f6f8f5] border border-[#d4dfd7]"
             >
               <button
@@ -247,9 +238,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
                     ? 'bg-[#ffffff] text-[#173c39] border border-[#d4dfd7]'
                     : 'text-[#5b6e68] hover:text-[#173c39]'
                 }`}
-              >
-                Sign in
-              </button>
+              > {t("Sign in")} </button>
               <button
                 type="button"
                 aria-pressed={mode === 'signup'}
@@ -263,19 +252,17 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
                     ? 'bg-[#ffffff] text-[#173c39] border border-[#d4dfd7]'
                     : 'text-[#5b6e68] hover:text-[#173c39]'
                 }`}
-              >
-                Create account
-              </button>
+              > {t("Create account")} </button>
             </div>
 
             <div className="flex flex-col gap-1">
               <h2 className="text-[24px] font-medium tracking-[-0.4px] text-[#173c39]">
-                {mode === 'signup' ? 'Create patient account' : 'Sign in to Care-AI'}
+                {mode === 'signup' ? t("Create patient account") : t("Sign in to Care-AI")}
               </h2>
               <p className="text-[14px] text-[#5b6e68]">
                 {mode === 'signup'
-                  ? 'Register a patient workspace account. Invented cases only — not for real medical care.'
-                  : 'Role follows your assigned account. Invented cases only — not for real patient care.'}
+                  ? t("Register a patient workspace account. Invented cases only — not for real medical care.")
+                  : t("Role follows your assigned account. Invented cases only — not for real patient care.")}
               </p>
             </div>
           </div>
@@ -293,7 +280,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
                   onClick={handleResendConfirmation}
                   className="self-start text-[13px] font-semibold underline text-[#173c39] hover:text-[#31584b] cursor-pointer disabled:opacity-60"
                 >
-                  {resending ? 'Sending…' : `Resend confirmation email to ${pendingConfirmEmail}`}
+                  {resending ? t("Sending…") : `Resend confirmation email to ${pendingConfirmEmail}`}
                 </button>
               )}
             </div>
@@ -312,7 +299,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
                   onClick={handleResendConfirmation}
                   className="self-start text-[13px] font-semibold underline text-[#6a3b1f] cursor-pointer disabled:opacity-60"
                 >
-                  {resending ? 'Sending…' : `Resend confirmation email to ${pendingConfirmEmail}`}
+                  {resending ? t("Sending…") : `Resend confirmation email to ${pendingConfirmEmail}`}
                 </button>
               )}
             </div>
@@ -322,9 +309,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
             {mode === 'signup' && (
               <>
                 <div className="flex flex-col gap-1.5">
-                  <label htmlFor="signup-name" className="text-[14px] font-semibold text-[#273f3c]">
-                    Full name
-                  </label>
+                  <label htmlFor="signup-name" className="text-[14px] font-semibold text-[#273f3c]"> {t("Full name")} </label>
                   <input
                     id="signup-name"
                     type="text"
@@ -338,16 +323,14 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
                 </div>
 
                 <div className="flex flex-col gap-1.5">
-                  <label htmlFor="signup-agesex" className="text-[14px] font-semibold text-[#273f3c]">
-                    Age &amp; sex label (optional)
-                  </label>
+                  <label htmlFor="signup-agesex" className="text-[14px] font-semibold text-[#273f3c]"> {t("Age & sex label (optional)")} </label>
                   <input
                     id="signup-agesex"
                     type="text"
                     maxLength={24}
                     value={ageSexLabel}
                     onChange={(e) => setAgeSexLabel(e.target.value)}
-                    placeholder="e.g. 34F or 42M"
+                    placeholder={t("e.g. 34F or 42M")}
                     className="min-h-[48px] px-3.5 rounded-[6px] bg-[#fcfcf8] border border-[#91a198] text-[#173c39] text-[16px] placeholder:text-[#5b6e68]"
                   />
                 </div>
@@ -355,9 +338,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
             )}
 
             <div className="flex flex-col gap-1.5">
-              <label htmlFor="login-email" className="text-[14px] font-semibold text-[#273f3c]">
-                Account email
-              </label>
+              <label htmlFor="login-email" className="text-[14px] font-semibold text-[#273f3c]"> {t("Account email")} </label>
               <input
                 id="login-email"
                 type="email"
@@ -371,9 +352,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
             </div>
 
             <div className="flex flex-col gap-1.5">
-              <label htmlFor="login-password" className="text-[14px] font-semibold text-[#273f3c]">
-                Password
-              </label>
+              <label htmlFor="login-password" className="text-[14px] font-semibold text-[#273f3c]"> {t("Password")} </label>
               <input
                 id="login-password"
                 type="password"
@@ -382,7 +361,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
                 autoComplete={mode === 'signup' ? 'new-password' : 'current-password'}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                placeholder={mode === 'signup' ? 'Minimum 8 characters' : 'Enter account password'}
+                placeholder={mode === 'signup' ? t("Minimum 8 characters") : t("Enter account password")}
                 className="min-h-[48px] px-3.5 rounded-[6px] bg-[#fcfcf8] border border-[#91a198] text-[#173c39] text-[16px] placeholder:text-[#5b6e68]"
               />
             </div>
@@ -394,18 +373,15 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
             >
               {loading
                 ? mode === 'signup'
-                  ? 'Creating account…'
-                  : 'Signing in…'
+                  ? t("Creating account…")
+                  : t("Signing in…")
                 : mode === 'signup'
-                ? 'Create account'
-                : 'Sign in'}
+                ? t("Create account")
+                : t("Sign in")}
             </button>
           </form>
 
-          <p className="text-[12px] leading-[1.6] text-[#5b6e68] pt-3 border-t border-[#d4dfd7]">
-            Conversations and clinical reviews persist across reloads. Patient drafts remain private
-            until explicitly confirmed and submitted.
-          </p>
+          <p className="text-[12px] leading-[1.6] text-[#5b6e68] pt-3 border-t border-[#d4dfd7]"> {t("Conversations and clinical reviews persist across reloads. Patient drafts remain private until explicitly confirmed and submitted.")} </p>
         </div>
       </section>
     </main>

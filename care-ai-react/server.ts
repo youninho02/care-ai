@@ -1,3 +1,4 @@
+import { patientLanguage } from './server/language.ts';
 import { visiblePatients } from './server/demoHygiene.ts';
 import { GEMINI_MODEL } from './server/config.ts';
 import { reviewAmendments } from './src/intakeEvidence.ts';
@@ -461,6 +462,7 @@ async function runChatReplyJob(
   try {
     const replyText = await generatePatientIntakeReply({
       patientFirstName,
+      language: conv.activeJob?.language,
       messages: conv.messages,
       confirmedFacts,
       isFollowUp: Boolean(conv.parentConversationId),
@@ -774,6 +776,7 @@ app.post(
         patient,
         parsed.data.parentConversationId,
         req.supabaseAccessToken,
+        patientLanguage(req.headers['x-care-ai-language']),
       );
       await repository.logAudit(
         patient.id,
@@ -860,7 +863,7 @@ app.post(
       const result = await repository.appendPatientMessage(
         req.params.id,
         patient.id,
-        parsed.data,
+        {...parsed.data,language:patientLanguage(req.headers['x-care-ai-language'])},
         req.supabaseAccessToken,
       );
       if (result.deduplicated) {
@@ -890,6 +893,7 @@ app.post(
         req.params.id,
         patient.id,
         req.supabaseAccessToken,
+        patientLanguage(req.headers['x-care-ai-language']),
       );
       // The durable worker picks up the saved job.
       res.status(202).json({

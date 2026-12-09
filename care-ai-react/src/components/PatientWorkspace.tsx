@@ -1,3 +1,4 @@
+import { useLanguage } from '../i18n';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import Markdown from 'react-markdown';
 import {
@@ -29,6 +30,8 @@ interface PatientWorkspaceProps {
 }
 
 export const PatientWorkspace: React.FC<PatientWorkspaceProps> = ({ user }) => {
+  const {language,t:translate}=useLanguage();
+  const t=(text:string)=>translate(text);
   const [items, setItems] = useState<PatientConversationSummaryItem[]>([]);
   const [page, setPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
@@ -111,7 +114,7 @@ export const PatientWorkspace: React.FC<PatientWorkspaceProps> = ({ user }) => {
       } catch (err) {
         if ((err as Error).name === 'AbortError') return;
         setListError(
-          err instanceof Error ? err.message : 'Unable to load conversations.',
+          err instanceof Error ? err.message : t("Unable to load conversations."),
         );
       } finally {
         setListLoading(false);
@@ -152,7 +155,7 @@ export const PatientWorkspace: React.FC<PatientWorkspaceProps> = ({ user }) => {
       if ((err as Error).name === 'AbortError') return;
       if (!silent) {
         setDetailError(
-          err instanceof Error ? err.message : 'Unable to load conversation.',
+          err instanceof Error ? err.message : t("Unable to load conversation."),
         );
       }
     } finally {
@@ -248,7 +251,7 @@ export const PatientWorkspace: React.FC<PatientWorkspaceProps> = ({ user }) => {
       await fetchList(1, searchQuery, res.conversation.id);
     } catch (err) {
       setChatError(
-        err instanceof Error ? err.message : 'Unable to start conversation.',
+        err instanceof Error ? err.message : t("Unable to start conversation."),
       );
     } finally {
       setCreatingConv(false);
@@ -284,7 +287,7 @@ export const PatientWorkspace: React.FC<PatientWorkspaceProps> = ({ user }) => {
     } catch (err) {
       if (selectedIdRef.current !== conversation.id) return;
       setChatError(
-        err instanceof Error ? err.message : 'Reply failed · retry reply',
+        err instanceof Error ? err.message : t("Reply failed · retry reply"),
       );
       // Reload conversation to surface the saved patient message + failed job state
       await loadConversation(conversation.id);
@@ -308,7 +311,7 @@ export const PatientWorkspace: React.FC<PatientWorkspaceProps> = ({ user }) => {
     } catch (err) {
       if (selectedIdRef.current !== conversation.id) return;
       setChatError(
-        err instanceof Error ? err.message : 'Reply failed · retry reply',
+        err instanceof Error ? err.message : t("Reply failed · retry reply"),
       );
       await loadConversation(conversation.id);
     } finally {
@@ -332,8 +335,8 @@ export const PatientWorkspace: React.FC<PatientWorkspaceProps> = ({ user }) => {
       if (selectedIdRef.current !== conversation.id) return;
       setChatError(
         err instanceof Error
-          ? `${err.message} You can still inspect your messages directly.`
-          : 'Unable to prepare structured review.',
+          ? `${err.message} ${t("You can still inspect your messages directly.")}`
+          : t("Unable to prepare structured review."),
       );
       setReviewMode(true);
     } finally {
@@ -355,7 +358,7 @@ export const PatientWorkspace: React.FC<PatientWorkspaceProps> = ({ user }) => {
     } catch (err) {
       setDeleteDialogOpen(false);
       setChatError(
-        err instanceof Error ? err.message : 'Unable to delete draft.',
+        err instanceof Error ? err.message : t("Unable to delete draft."),
       );
     }
   };
@@ -410,7 +413,7 @@ export const PatientWorkspace: React.FC<PatientWorkspaceProps> = ({ user }) => {
       <div className="flex flex-col md:flex-row gap-6 lg:gap-[36px] items-start">
         {/* HISTORY SIDEBAR */}
         <aside
-          aria-label="Conversation history"
+          aria-label={t("Conversation history")}
           className={`w-full md:w-[230px] lg:w-[260px] shrink-0 flex flex-col gap-4 ${
             mobilePane === 'thread' ? 'hidden md:flex' : 'flex'
           }`}
@@ -422,7 +425,7 @@ export const PatientWorkspace: React.FC<PatientWorkspaceProps> = ({ user }) => {
             className="w-full min-h-[48px] px-4 rounded-[6px] bg-[#173c39] hover:bg-[#31584b] text-[#ffffff] text-[14px] font-semibold inline-flex items-center justify-center gap-2 transition-colors duration-150 ease cursor-pointer disabled:opacity-60"
           >
             <Plus className="w-4 h-4" />
-            <span>{creatingConv ? 'Starting…' : 'Start conversation'}</span>
+            <span>{creatingConv ? t("Starting…") : t("Start conversation")}</span>
           </button>
 
           {chatError && (
@@ -435,9 +438,7 @@ export const PatientWorkspace: React.FC<PatientWorkspaceProps> = ({ user }) => {
           )}
 
           <div className="relative w-full">
-            <label htmlFor="patient-search-visits" className="sr-only">
-              Search visits
-            </label>
+            <label htmlFor="patient-search-visits" className="sr-only"> {t("Search visits")} </label>
             <Search
               className="w-4 h-4 text-[#5b6e68] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
               aria-hidden="true"
@@ -450,18 +451,16 @@ export const PatientWorkspace: React.FC<PatientWorkspaceProps> = ({ user }) => {
                 setPage(1);
                 setSearchQuery(e.target.value);
               }}
-              placeholder="Search visits..."
+              placeholder={t("Search visits...")}
               className="w-full min-h-[44px] pl-9 pr-3 rounded-[6px] bg-[#fcfcf8] border border-[#91a198] text-[#173c39] text-[14px] placeholder:text-[#5b6e68]"
             />
           </div>
 
           <div className="bg-[#ffffff] border border-[#d4dfd7] rounded-[12px] overflow-hidden flex flex-col">
             <div className="px-3.5 py-2.5 border-b border-[#d4dfd7] flex items-center justify-between">
-              <span className="text-[11px] font-semibold uppercase tracking-[1.5px] text-[#5b6e68]">
-                Your visits
-              </span>
+              <span className="text-[11px] font-semibold uppercase tracking-[1.5px] text-[#5b6e68]"> {t("Your visits")} </span>
               <span className="text-[12px] text-[#5b6e68] tabular-nums">
-                {items.length} shown
+                {items.length} {t("shown")}
               </span>
             </div>
 
@@ -473,21 +472,15 @@ export const PatientWorkspace: React.FC<PatientWorkspaceProps> = ({ user }) => {
                 {listError}
               </div>
             ) : listLoading && items.length === 0 ? (
-              <div className="p-4 text-[14px] text-[#5b6e68]">
-                Loading conversations…
-              </div>
+              <div className="p-4 text-[14px] text-[#5b6e68]"> {t("Loading conversations…")} </div>
             ) : items.length === 0 ? (
               <div className="p-5 flex flex-col gap-3 text-center">
-                <p className="text-[14px] text-[#5b6e68]">
-                  No conversations yet
-                </p>
+                <p className="text-[14px] text-[#5b6e68]"> {t("No conversations yet")} </p>
                 <button
                   type="button"
                   onClick={() => handleStartConversation()}
                   className="min-h-[44px] px-3 rounded-[6px] border border-[#d4dfd7] bg-[#f6f8f5] hover:bg-[#f5f8f3] text-[#173c39] text-[13px] font-semibold cursor-pointer"
-                >
-                  Start conversation
-                </button>
+                > {t("Start conversation")} </button>
               </div>
             ) : (
               <div className="flex flex-col divide-y divide-[#d4dfd7]">
@@ -506,7 +499,7 @@ export const PatientWorkspace: React.FC<PatientWorkspaceProps> = ({ user }) => {
                     >
                       <div className="flex items-start justify-between gap-2">
                         <span className="text-[14px] font-semibold leading-snug line-clamp-2">
-                          {item.title}
+                          {t(item.title)}
                         </span>
                         <span
                           className={`shrink-0 px-1.5 py-0.5 rounded-[4px] text-[11px] font-medium ${
@@ -515,7 +508,7 @@ export const PatientWorkspace: React.FC<PatientWorkspaceProps> = ({ user }) => {
                               : 'bg-[#f3eadc] text-[#815c35]'
                           }`}
                         >
-                          {item.status === 'submitted' ? 'Submitted' : 'Draft'}
+                          {item.status === 'submitted' ? t("Submitted") : t("Draft")}
                         </span>
                       </div>
                       <div className="text-[12px] text-[#5b6e68] tabular-nums">
@@ -537,10 +530,10 @@ export const PatientWorkspace: React.FC<PatientWorkspaceProps> = ({ user }) => {
               className="min-h-[44px] px-2.5 rounded-[6px] border border-[#d4dfd7] bg-[#ffffff] hover:bg-[#f5f8f3] text-[#173c39] font-semibold inline-flex items-center gap-1 disabled:opacity-40 cursor-pointer"
             >
               <ChevronLeft className="w-4 h-4" />
-              <span>Previous</span>
+              <span> {t("Previous")} </span>
             </button>
             <span className="tabular-nums">
-              {page} of {totalPages}
+              {page} {t("of")} {totalPages}
             </span>
             <button
               type="button"
@@ -548,7 +541,7 @@ export const PatientWorkspace: React.FC<PatientWorkspaceProps> = ({ user }) => {
               onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
               className="min-h-[44px] px-2.5 rounded-[6px] border border-[#d4dfd7] bg-[#ffffff] hover:bg-[#f5f8f3] text-[#173c39] font-semibold inline-flex items-center gap-1 disabled:opacity-40 cursor-pointer"
             >
-              <span>More</span>
+              <span> {t("More")} </span>
               <ChevronRight className="w-4 h-4" />
             </button>
           </div>
@@ -556,15 +549,13 @@ export const PatientWorkspace: React.FC<PatientWorkspaceProps> = ({ user }) => {
 
         {/* CONVERSATION PANEL */}
         <section
-          aria-label="Conversation workspace"
+          aria-label={t("Conversation workspace")}
           className={`flex-1 w-full min-w-0 bg-[#ffffff] border border-[#d4dfd7] rounded-[12px] flex flex-col h-[calc(100dvh-160px)] min-h-[530px] md:h-[calc(100dvh-180px)] md:min-h-[600px] ${
             mobilePane === 'list' ? 'hidden md:flex' : 'flex'
           }`}
         >
           {detailLoading && !conversation ? (
-            <div className="p-8 text-[15px] text-[#5b6e68]">
-              Loading conversation…
-            </div>
+            <div className="p-8 text-[15px] text-[#5b6e68]"> {t("Loading conversation…")} </div>
           ) : detailError ? (
             <div
               role="alert"
@@ -574,20 +565,13 @@ export const PatientWorkspace: React.FC<PatientWorkspaceProps> = ({ user }) => {
             </div>
           ) : !conversation ? (
             <div className="flex-1 flex flex-col items-center justify-center p-8 text-center gap-4">
-              <h2 className="text-[24px] font-medium text-[#173c39]">
-                No conversation selected
-              </h2>
-              <p className="text-[15px] text-[#5b6e68] max-w-[420px]">
-                Select a previous visit from your history or start a new
-                pre-consultation conversation before your GP visit.
-              </p>
+              <h2 className="text-[24px] font-medium text-[#173c39]"> {t("No conversation selected")} </h2>
+              <p className="text-[15px] text-[#5b6e68] max-w-[420px]"> {t("Select a previous visit from your history or start a new pre-consultation conversation before your GP visit.")} </p>
               <button
                 type="button"
                 onClick={() => handleStartConversation()}
                 className="min-h-[48px] px-5 rounded-[6px] bg-[#173c39] hover:bg-[#31584b] text-[#ffffff] text-[14px] font-semibold cursor-pointer"
-              >
-                Start conversation
-              </button>
+              > {t("Start conversation")} </button>
             </div>
           ) : (
             <>
@@ -601,7 +585,7 @@ export const PatientWorkspace: React.FC<PatientWorkspaceProps> = ({ user }) => {
                       className="min-h-[44px] px-2 -ml-2 rounded-[6px] text-[#173c39] font-semibold text-[14px] inline-flex items-center gap-1 cursor-pointer"
                     >
                       <ArrowLeft className="w-4 h-4" />
-                      <span>All visits</span>
+                      <span> {t("All visits")} </span>
                     </button>
                   </div>
                   <div className="flex items-center gap-2.5 flex-wrap">
@@ -616,8 +600,8 @@ export const PatientWorkspace: React.FC<PatientWorkspaceProps> = ({ user }) => {
                       }`}
                     >
                       {conversation.status === 'submitted'
-                        ? 'Submitted'
-                        : 'Draft'}
+                        ? t("Submitted")
+                        : t("Draft")}
                     </span>
                   </div>
                   <p className="text-[12px] text-[#5b6e68] tabular-nums">
@@ -633,11 +617,11 @@ export const PatientWorkspace: React.FC<PatientWorkspaceProps> = ({ user }) => {
                       <button
                         type="button"
                         onClick={() => setDeleteDialogOpen(true)}
-                        aria-label="Delete draft"
+                        aria-label={t("Delete draft")}
                         className="min-h-[44px] px-3 rounded-[6px] border border-[#d4dfd7] bg-[#ffffff] hover:bg-[#fbf0e9] text-[#6a3b1f] text-[14px] font-semibold inline-flex items-center gap-1.5 cursor-pointer"
                       >
                         <Trash2 className="w-4 h-4" />
-                        <span>Delete</span>
+                        <span> {t("Delete")} </span>
                       </button>
                       <button
                         type="button"
@@ -649,8 +633,8 @@ export const PatientWorkspace: React.FC<PatientWorkspaceProps> = ({ user }) => {
                       >
                         <span>
                           {preparingReview
-                            ? 'Preparing review…'
-                            : 'Review and submit'}
+                            ? t("Preparing review…")
+                            : t("Review and submit")}
                         </span>
                       </button>
                     </>
@@ -659,9 +643,7 @@ export const PatientWorkspace: React.FC<PatientWorkspaceProps> = ({ user }) => {
                       type="button"
                       onClick={() => setSummaryModalOpen(true)}
                       className="min-h-[44px] px-4 rounded-[6px] border border-[#d4dfd7] bg-[#f6f8f5] hover:bg-[#f5f8f3] text-[#173c39] text-[14px] font-semibold cursor-pointer"
-                    >
-                      View confirmed summary
-                    </button>
+                    > {t("View confirmed summary")} </button>
                   )}
                 </div>
               </div>
@@ -674,12 +656,9 @@ export const PatientWorkspace: React.FC<PatientWorkspaceProps> = ({ user }) => {
                 {activeFacts.length > 0 && (
                   <details className="rounded-[9px] bg-[#e4f0e9] border border-[#d4dfd7] px-4 py-2.5">
                     <summary className="min-h-[44px] flex items-center justify-between gap-2 text-[14px] font-semibold text-[#173c39] cursor-pointer">
-                      <span>
-                        Earlier confirmed health facts ({activeFacts.length})
+                      <span> {t("Earlier confirmed health facts (")} {activeFacts.length})
                       </span>
-                      <span className="text-[12px] font-normal text-[#5b6e68]">
-                        Any changes will be checked
-                      </span>
+                      <span className="text-[12px] font-normal text-[#5b6e68]"> {t("Any changes will be checked")} </span>
                     </summary>
                     <ul className="mt-2 pt-2 border-t border-[#d4dfd7] flex flex-col gap-2 text-[14px] text-[#273f3c]">
                       {activeFacts.map((f) => (
@@ -689,12 +668,12 @@ export const PatientWorkspace: React.FC<PatientWorkspaceProps> = ({ user }) => {
                         >
                           <span>
                             <strong className="font-semibold text-[#173c39]">
-                              {f.category}:
+                              {t(f.category)}:
                             </strong>{' '}
                             {f.value}
                           </span>
                           <span className="text-[12px] text-[#5b6e68] tabular-nums">
-                            {f.confirmedBy} · {formatLocalDate(f.sourceDate)}
+                            {t(f.confirmedBy)} · {formatLocalDate(f.sourceDate)}
                           </span>
                         </li>
                       ))}
@@ -715,7 +694,7 @@ export const PatientWorkspace: React.FC<PatientWorkspaceProps> = ({ user }) => {
                     >
                       <div className="flex items-center gap-2 mb-1 px-1 text-[11px] text-[#5b6e68]">
                         <span className="font-semibold text-[#273f3c]">
-                          {isPatient ? user.name : 'Care-AI Assistant'}
+                          {isPatient ? user.name : t("Care-AI Assistant")}
                         </span>
                         <span aria-hidden="true">·</span>
                         <span className="tabular-nums text-[10px]">
@@ -740,9 +719,7 @@ export const PatientWorkspace: React.FC<PatientWorkspaceProps> = ({ user }) => {
 
                         {isPatient && msg.originalContent && (
                           <details className="mt-2.5 pt-2 border-t border-[#31584b] text-[12px] text-[#d3e3d7]">
-                            <summary className="cursor-pointer font-semibold">
-                              Original wording before review edit
-                            </summary>
+                            <summary className="cursor-pointer font-semibold"> {t("Original wording before review edit")} </summary>
                             <p className="mt-1 whitespace-pre-wrap">
                               {msg.originalContent}
                             </p>
@@ -766,7 +743,7 @@ export const PatientWorkspace: React.FC<PatientWorkspaceProps> = ({ user }) => {
                       <span>
                         {chatError ??
                           conversation.activeJob?.errorMessage ??
-                          'Reply failed · retry reply'}
+                          t("Reply failed · retry reply")}
                       </span>
                       {pendingFailedReply && (
                         <button
@@ -776,7 +753,7 @@ export const PatientWorkspace: React.FC<PatientWorkspaceProps> = ({ user }) => {
                           className="min-h-[44px] px-3.5 rounded-[6px] bg-[#173c39] hover:bg-[#31584b] text-[#ffffff] text-[13px] font-semibold inline-flex items-center gap-1.5 cursor-pointer"
                         >
                           <RefreshCw className="w-3.5 h-3.5" />
-                          <span>Retry saved request</span>
+                          <span> {t("Retry saved request")} </span>
                         </button>
                       )}
                     </div>
@@ -784,15 +761,13 @@ export const PatientWorkspace: React.FC<PatientWorkspaceProps> = ({ user }) => {
 
                   {(sending || pendingChatReply) && (
                     <div role="status" className="text-[13px] text-[#5b6e68]">
-                      {sending ? 'Sending message…' : 'Saved · awaiting reply…'}
+                      {sending ? t("Sending message…") : t("Saved · awaiting reply…")}
                     </div>
                   )}
 
                   <div className="flex flex-col sm:flex-row items-stretch sm:items-end gap-3">
                     <div className="flex-1 flex flex-col gap-1">
-                      <label htmlFor="patient-composer" className="sr-only">
-                        Write your reply
-                      </label>
+                      <label htmlFor="patient-composer" className="sr-only"> {t("Write your reply")} </label>
                       <textarea
                         id="patient-composer"
                         value={composerText}
@@ -804,7 +779,7 @@ export const PatientWorkspace: React.FC<PatientWorkspaceProps> = ({ user }) => {
                             void handleSendMessage();
                           }
                         }}
-                        placeholder="Describe your symptoms, timeline, or medicines… (Enter to send, Shift+Enter for new line)"
+                        placeholder={t("Describe your symptoms, timeline, or medicines… (Enter to send, Shift+Enter for new line)")}
                         className="w-full min-h-[56px] md:min-h-[60px] max-h-[180px] p-3 rounded-[6px] bg-[#fcfcf8] border border-[#91a198] text-[#273f3c] text-[16px] leading-[1.5] resize-y placeholder:text-[#5b6e68] disabled:opacity-60"
                       />
                     </div>
@@ -817,7 +792,7 @@ export const PatientWorkspace: React.FC<PatientWorkspaceProps> = ({ user }) => {
                       className="min-h-[48px] px-5 rounded-[6px] bg-[#173c39] hover:bg-[#31584b] text-[#ffffff] text-[14px] font-semibold inline-flex items-center justify-center gap-2 transition-colors duration-150 ease cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed shrink-0"
                     >
                       <Send className="w-4 h-4" />
-                      <span>Send</span>
+                      <span> {t("Send")} </span>
                     </button>
                   </div>
                 </div>
@@ -828,11 +803,8 @@ export const PatientWorkspace: React.FC<PatientWorkspaceProps> = ({ user }) => {
                       <CheckCircle2 className="w-5 h-5" />
                     </span>
                     <div>
-                      <div className="text-[14px] font-semibold text-[#173c39]">
-                        Submitted · transcript locked
-                      </div>
-                      <div className="text-[12px] text-[#5b6e68] tabular-nums">
-                        Shared with {assignedClinicianName} on{' '}
+                      <div className="text-[14px] font-semibold text-[#173c39]"> {t("Submitted · transcript locked")} </div>
+                      <div className="text-[12px] text-[#5b6e68] tabular-nums"> {t("Shared with")} {assignedClinicianName} {t("on")}{' '}
                         {formatLocalDateTime(conversation.submittedAt)}
                       </div>
                     </div>
@@ -842,9 +814,7 @@ export const PatientWorkspace: React.FC<PatientWorkspaceProps> = ({ user }) => {
                       type="button"
                       onClick={() => setSummaryModalOpen(true)}
                       className="min-h-[44px] px-4 rounded-[6px] border border-[#d4dfd7] bg-[#ffffff] hover:bg-[#f5f8f3] text-[#173c39] text-[14px] font-semibold cursor-pointer"
-                    >
-                      View summary
-                    </button>
+                    > {t("View summary")} </button>
                     <button
                       type="button"
                       disabled={creatingConv}
@@ -852,7 +822,7 @@ export const PatientWorkspace: React.FC<PatientWorkspaceProps> = ({ user }) => {
                       className="min-h-[44px] px-4 rounded-[6px] bg-[#173c39] hover:bg-[#31584b] text-[#ffffff] text-[14px] font-semibold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-60"
                     >
                       <MessageSquarePlus className="w-4 h-4" />
-                      <span>Start follow-up</span>
+                      <span> {t("Start follow-up")} </span>
                     </button>
                   </div>
                 </footer>
@@ -880,22 +850,18 @@ export const PatientWorkspace: React.FC<PatientWorkspaceProps> = ({ user }) => {
             <h2
               id="patient-summary-modal-title"
               className="text-[20px] font-medium text-[#173c39]"
-            >
-              Submitted intake summary
-            </h2>
+            > {t("Submitted intake summary")} </h2>
             <button
               type="button"
               onClick={() => setSummaryModalOpen(false)}
               className="min-h-[44px] px-3 rounded-[6px] border border-[#d4dfd7] bg-[#ffffff] text-[13px] font-semibold text-[#173c39] cursor-pointer"
-            >
-              Close
-            </button>
+            > {t("Close")} </button>
           </div>
           <div className="p-6 overflow-y-auto flex flex-col gap-4">
             {conversation?.submittedSummary ? (
               <>
                 <p className="text-[15px] leading-[1.6] text-[#273f3c]">
-                  {conversation.submittedSummary.narrative}
+                  {t(conversation.submittedSummary.narrative)}
                 </p>
                 <div className="flex flex-col gap-3">
                   {conversation.submittedSummary.groups.map((g) => (
@@ -904,7 +870,7 @@ export const PatientWorkspace: React.FC<PatientWorkspaceProps> = ({ user }) => {
                       className="p-3.5 rounded-[9px] bg-[#f6f8f5] border border-[#d4dfd7]"
                     >
                       <div className="text-[12px] font-semibold text-[#173c39]">
-                        {g.group}
+                        {t(g.group)}
                       </div>
                       <div className="mt-1 text-[14px] text-[#273f3c]">
                         {g.statement}
@@ -928,10 +894,7 @@ export const PatientWorkspace: React.FC<PatientWorkspaceProps> = ({ user }) => {
                 </div>
               ))
             ) : (
-              <p className="text-[14px] text-[#5b6e68]">
-                Preparing summary for your clinician. Your submitted transcript
-                remains saved and readable.
-              </p>
+              <p className="text-[14px] text-[#5b6e68]"> {t("Preparing summary for your clinician. Your submitted transcript remains saved and readable.")} </p>
             )}
           </div>
         </div>
@@ -951,28 +914,21 @@ export const PatientWorkspace: React.FC<PatientWorkspaceProps> = ({ user }) => {
           <h2
             id="delete-draft-title"
             className="text-[20px] font-medium text-[#173c39]"
-          >
-            Delete this draft conversation?
-          </h2>
-          <p className="text-[14px] leading-[1.6] text-[#5b6e68]">
-            This permanently deletes the unfinished draft “{conversation?.title}
-            ”. Submitted conversations are never deleted here.
+          > {t("Delete this draft conversation?")} </h2>
+          <p className="text-[14px] leading-[1.6] text-[#5b6e68]"> {t("This permanently deletes the unfinished draft “")} {conversation?.title}
+            {t("”. Submitted conversations are never deleted here.")}
           </p>
           <div className="flex justify-end gap-2.5 pt-2">
             <button
               type="button"
               onClick={() => setDeleteDialogOpen(false)}
               className="min-h-[44px] px-4 rounded-[6px] border border-[#d4dfd7] bg-[#ffffff] text-[#273f3c] text-[14px] font-semibold cursor-pointer"
-            >
-              Cancel
-            </button>
+            > {t("Cancel")} </button>
             <button
               type="button"
               onClick={handleDeleteDraft}
               className="min-h-[44px] px-4 rounded-[6px] bg-[#fbf0e9] border border-[#d4dfd7] text-[#6a3b1f] text-[14px] font-semibold cursor-pointer"
-            >
-              Delete draft
-            </button>
+            > {t("Delete draft")} </button>
           </div>
         </div>
       </dialog>

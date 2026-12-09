@@ -1,3 +1,5 @@
+import { LanguageToggle } from './LanguageToggle';
+import { useLanguage } from '../i18n';
 import React from 'react';
 import { UserProfile } from '../types';
 
@@ -26,20 +28,20 @@ export const CareAiLogoMark: React.FC<{ className?: string }> = ({ className = '
 );
 
 export const Header: React.FC<HeaderProps> = ({ user, onSignOut }) => {
+  const {t:translate}=useLanguage();
+  const t=(text:string)=>user?.role === 'clinician' ? text : translate(text);
   const workspaceLabel = user
     ? user.role === 'clinician'
       ? 'Clinician Workspace'
-      : 'Patient Intake'
-    : 'Clinic Workspace';
+      : t("Patient Intake")
+    : t("Clinic Workspace");
 
   return (
     <header className="sticky top-0 z-30 bg-[#ffffff] border-b border-[#d4dfd7]">
       <a
         href="#main-workspace"
         className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:px-4 focus:py-2 focus:rounded-[6px] focus:bg-[#173c39] focus:text-white focus:font-semibold"
-      >
-        Skip to workspace
-      </a>
+      > {t("Skip to workspace")} </a>
       <div className="max-w-[1664px] mx-auto px-5 md:px-8 min-h-[76px] md:h-[78px] py-2 md:py-0 flex flex-wrap items-center justify-between gap-3 md:gap-8">
         <div className="flex items-center gap-3 min-w-0">
           <CareAiLogoMark className="w-8 h-8 shrink-0" />
@@ -50,15 +52,14 @@ export const Header: React.FC<HeaderProps> = ({ user, onSignOut }) => {
             /
           </span>
           <span className="text-[14px] font-medium text-[#273f3c] hidden sm:inline whitespace-nowrap">
-            {workspaceLabel}
+            {t(workspaceLabel)}
           </span>
-          <span className="px-2 py-0.5 rounded-[4px] border border-[#d4dfd7] bg-[#edf3ee] text-[#5b6e68] text-[11px] font-medium tracking-wider uppercase whitespace-nowrap">
-            Demo
-          </span>
+          <span className="px-2 py-0.5 rounded-[4px] border border-[#d4dfd7] bg-[#edf3ee] text-[#5b6e68] text-[11px] font-medium tracking-wider uppercase whitespace-nowrap"> {t("Demo")} </span>
         </div>
 
         {user ? (
-          <div className="flex items-center gap-4 shrink-0">
+          <div className="flex flex-wrap items-center gap-4 max-w-full">
+            {user.role === 'patient' && <LanguageToggle />}
             <div className="hidden min-[381px]:flex items-center gap-2.5">
               <span
                 className="w-[34px] h-[34px] rounded-full bg-[#e4f0e9] text-[#173c39] text-[13px] font-semibold flex items-center justify-center shrink-0"
@@ -71,7 +72,7 @@ export const Header: React.FC<HeaderProps> = ({ user, onSignOut }) => {
                   {user.name}
                 </span>
                 <span className="text-[12px] text-[#5b6e68] whitespace-nowrap">
-                  {user.role === 'clinician' ? 'GP Consultant' : user.nhsDisplayId ?? 'Patient Account'}
+                  {user.role === 'clinician' ? 'GP Consultant' : user.nhsDisplayId ?? t("Patient Account")}
                 </span>
               </div>
             </div>
@@ -79,14 +80,10 @@ export const Header: React.FC<HeaderProps> = ({ user, onSignOut }) => {
               type="button"
               onClick={onSignOut}
               className="min-h-[44px] px-4 rounded-[6px] border border-[#d4dfd7] bg-[#ffffff] text-[#173c39] hover:bg-[#f5f8f3] transition-colors duration-150 ease text-[14px] font-semibold whitespace-nowrap shrink-0 cursor-pointer"
-            >
-              Sign out
-            </button>
+            > {t("Sign out")} </button>
           </div>
         ) : (
-          <div className="text-[13px] text-[#5b6e68] whitespace-nowrap">
-            Role-play clinic demonstration
-          </div>
+          <div className="flex items-center gap-3"><LanguageToggle /><span className="text-[13px] text-[#5b6e68] whitespace-nowrap">{t("Role-play clinic demonstration")}</span></div>
         )}
       </div>
     </header>
