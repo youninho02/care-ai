@@ -204,6 +204,7 @@ export const PatientReviewView: React.FC<PatientReviewViewProps> = ({
                   <h2 className="text-[19px] font-bold text-[#173c39]">
                     {item.title}
                   </h2>
+                  {displayItems.some(later=>later.sectionKey===item.sectionKey&&later.sourceTurnNumber>item.sourceTurnNumber)&&<p className="text-[12px] text-[#5b6e68]">A later answer updated this.</p>}
                 </div>
                 <span className="px-2 py-0.5 rounded-[4px] bg-[#e7f0e5] text-[#3e6955] text-[11px] font-medium">
                   {item.amendedAt ? 'Patient-corrected' : 'Captured'}

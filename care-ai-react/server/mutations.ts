@@ -456,12 +456,6 @@ export function createMutations(reader: Reader) {
             item.amendedAt = now();
             c.reviewAmendments ??= [];
             c.reviewAmendments.push({ itemId, answerText, at: now() });
-            message.originalContent ??= message.content;
-            const corrections = c.patientReviewItems
-              .filter((r) => r.sourceMessageId === message.id && r.amendedAt)
-              .map((r) => `${r.title}: ${r.answerText}`);
-            message.content = `${message.originalContent}\n\n[Patient corrections during review; these replace conflicting original details]:\n${corrections.join('\n')}`;
-            message.amendedAt = now();
             c.revision++;
           },
           token,

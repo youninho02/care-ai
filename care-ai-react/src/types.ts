@@ -31,6 +31,7 @@ export interface DemoAccountOption {
 }
 
 export interface MessageItem {
+  reviewChanges?: {before:string;after:string;at:string}[];
   id: string;
   conversationId: string;
   turnNumber: number;

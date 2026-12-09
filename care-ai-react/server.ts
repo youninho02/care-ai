@@ -1,3 +1,4 @@
+import { reviewAmendments } from './src/intakeEvidence.ts';
 import './server/config.ts';
 import { getSessionSecret } from './server/config.ts';
 import express, { NextFunction, Request, Response } from 'express';
@@ -400,6 +401,7 @@ async function runClinicalPackageJob(
 
   try {
     const pkg = await generateClinicalSupportPackage({
+      reviewItems: conv.patientReviewItems,
       ageSexLabel: patient?.ageSexLabel ?? 'Adult',
       messages: conv.messages,
       confirmedFacts,
@@ -1074,7 +1076,7 @@ app.get(
         );
       const references = buildReferencesMapForConversation(session);
       res.json({
-        session,
+        session: {...session, messages: session.messages.map(m=>({...m,reviewChanges:reviewAmendments(session.patientReviewItems).filter(a=>a.messageId===m.id)}))},
         patient: patient ? sanitizeUser(patient) : null,
         confirmedFacts,
         references,

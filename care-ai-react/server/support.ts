@@ -1,3 +1,4 @@
+import { originalQuote, reviewAmendments } from '../src/intakeEvidence.ts';
 import type { ConversationRecord } from './types.ts';
 // Read adaptation preserves the original stored output and makes legacy urgency explicitly reviewable.
 export function adaptConversation(

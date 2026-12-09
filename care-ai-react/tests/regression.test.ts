@@ -133,9 +133,9 @@ await test('all corrections reach generation input, original wording and amendme
     'Medicine X',
   );
   const msg = updated.messages.find((m) => m.id === a.patientMsgId)!;
-  assert.match(msg.content, /Right knee/);
-  assert.match(msg.content, /Medicine X/);
-  assert.equal(msg.originalContent, 'Left knee. No medicine.');
+  assert.equal(msg.content, 'Left knee. No medicine.');
+  assert.equal(updated.patientReviewItems[1].answerText, 'Medicine X');
+  assert.equal(msg.originalContent, undefined);
   assert.equal(updated.reviewAmendments!.length, 2);
   await repo.submitConversation(c.id, patient.id);
   await assert.rejects(repo.savePreparedReviewItems(c.id, 'Replacement', []));
