@@ -217,9 +217,9 @@ await test('unsupported suggestions are rejected instead of losing their citatio
     ],
     confirmedFacts: [],
   });
-  assert.equal(output.clinicalSupport.validationState, 'source-fallback');
+  assert.equal(output.clinicalSupport.validationState, 'grounded');
   assert.equal(output.clinicalSupport.suggestions.length, 0);
-  assert.equal(output.groups.length, 0);
+  assert.equal(output.groups.length, 1);
   assert.equal(output.clinicalSupport.abstentions.length, 4);
 });
 await test('intake retains early context beyond 40 messages and excludes stopped medicine', async () => {
@@ -375,7 +375,7 @@ await test('request budget stops pending work with a visible saved failure', asy
   assert.equal(claimed.activeJob!.status, 'failed');
   await assert.rejects(repo.retryPatientReply(c.id, patient.id));
 });
-await test('unsupported medication dose becomes labelled source fallback', async () => {
+await test('unsupported medication dose becomes an abstention without discarding the summary', async () => {
   fakeReply({
     summaryNarrative: 'Knee pain',
     summaryGroups: [
@@ -417,7 +417,7 @@ await test('unsupported medication dose becomes labelled source fallback', async
     ],
     confirmedFacts: [],
   });
-  assert.equal(output.clinicalSupport.validationState, 'source-fallback');
+  assert.equal(output.clinicalSupport.validationState, 'grounded');
   assert.deepEqual(output.clinicalSupport.suggestions, []);
   assert.ok(!JSON.stringify(output).includes('640'));
 });

@@ -1,0 +1,7 @@
+- heading "Isolated fixture controls" [level=1]
+- text: Review failures
+- textbox "Review failures": "0"
+- text: Clinical failures
+- textbox "Clinical failures": "0"
+- button "Apply failures"
+- generic: "{\"failures\":{\"review\":0,\"clinical\":0},\"attempts\":{\"review\":3,\"clinical\":3}}"

@@ -286,6 +286,7 @@ export const ClinicianWorkspace: React.FC<ClinicianWorkspaceProps> = ({
 
         if (selectedSessionRef.current !== sessionId) return;
         setSessionDetail(res.session);
+        setSessions(previous=>previous.map(item=>item.id===res.session.id?{...item,title:res.session.title,revision:res.session.revision,reviewState:res.session.reviewState}:item));
         setPatientProfile(res.patient);
         setConfirmedFacts(res.confirmedFacts);
         setReferencesMap(res.references);
@@ -1281,7 +1282,7 @@ export const ClinicianWorkspace: React.FC<ClinicianWorkspaceProps> = ({
                         onClick={handleRetryGeneration}
                         className="min-h-[44px] px-4 rounded-[6px] bg-[#173c39] text-[#ffffff] text-[13px] font-semibold cursor-pointer"
                       >
-                        Retry saved request
+                        Try again
                       </button>
                     </div>
                   ) : sessionDetail.clinicalSupport?.validationState === 'source-fallback' ? (
@@ -1494,7 +1495,7 @@ export const ClinicianWorkspace: React.FC<ClinicianWorkspaceProps> = ({
                             className="min-h-[44px] px-4 rounded-[6px] bg-[#173c39] text-[#ffffff] text-[14px] font-semibold inline-flex items-center gap-1.5 cursor-pointer"
                           >
                             <RefreshCw className="w-4 h-4" />
-                            <span>Retry saved request</span>
+                            <span>Try again</span>
                           </button>
                         </div>
                       )}

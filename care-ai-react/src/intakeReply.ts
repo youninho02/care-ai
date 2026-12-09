@@ -1,7 +1,7 @@
 export function normalizeIntakeReply(reply:string, messages:{sender:string;content:string}[], language?:string) {
   if(messages.some(m=>m.sender==='assistant')) reply=reply.replace(/^(?:hello|hi|hey|hola|buenos días|buenas tardes)(?:[ ,]+[^.!?\n]{0,40})?[.!?:]\s*/i,'').trim();
   const last=messages.filter(m=>m.sender==='patient').at(-1)?.content??'';
-  if(/diagnos|what (?:do i|have i) have|what is wrong with me|prescri|recet|qué tengo|que tengo|qué enfermedad/i.test(last)) {
+  if(/diagnos|what (?:do i|have i) have|what is wrong with me|prescri|recet|qué tengo|que tengo|qué enfermedad|está roto|esta roto|is it broken|is (?:my|the) \w+ broken/i.test(last)) {
     const boundary=language==='es'?'Su médico lo decidirá.':'Your clinician will decide.';
     // Keep only an intake question after the fixed boundary, not generated advice.
     const question=reply.match(/(?:^|[.!?]\s+)([^.!?]*\?)/)?.[1]?.trim();

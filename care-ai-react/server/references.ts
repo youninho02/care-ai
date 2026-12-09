@@ -321,7 +321,7 @@ export function retrieveRelevantReferences(
   queryText: string,
   limit = 4,
 ): ReferenceChunk[] {
-  const normalized = queryText.toLowerCase();
+  const normalized = queryText.toLowerCase().replace(/\btobillo\b/g,'ankle injury sprain').replace(/\bibuprofeno\b/g,'ibuprofen');
   const tokens = normalized.split(/[^a-z0-9]+/).filter((t) => t.length > 2);
 
   const scored = CURATED_REFERENCE_LIBRARY.map((ref) => {

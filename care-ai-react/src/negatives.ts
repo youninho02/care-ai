@@ -1,5 +1,5 @@
 export function reportedNegatives(text:string): string[] {
- const symptom='(?:(?:chest |abdominal |joint |severe |current |important )?(?:pain|pressure|injury|swelling|redness|fever|breathlessness|cough|rash|nausea|vomiting|bleeding|headache|numbness|tingling|weakness)|shortness of breath|mechanical locking|systemic symptoms|dolor (?:en el pecho|de cabeza)|fiebre|hinchazón|enrojecimiento|falta de aire|tos|vómitos|sangrado)';
+ const symptom='(?:(?:una |un |major |marked )?(?:(?:chest |abdominal |joint |severe |current |important )?(?:pain|pressure|injury|swelling|redness|fever|breathlessness|cough|rash|nausea|vomiting|bleeding|headache|numbness|tingling|weakness)|shortness of breath|mechanical locking|systemic symptoms|dolor (?:en el pecho|de cabeza)|fiebre|hinchazón(?: grande)?|moratones|bruising|enrojecimiento|falta de aire|tos|vómitos|sangrado))';
  const denial="(?:no tengo|no|not|without|denies|I don't have|sin)";
  return [...text.matchAll(new RegExp('\\b'+denial+'\\s+'+symptom+'(?:\\s*(?:,\\s*(?:(?:and|or|ni|y|o)\\s+)?|(?:and|or|ni|y|o)\\s+)(?:'+denial+'\\s+)?'+symptom+')*\\b','gi'))].map(m=>m[0]);
 }
@@ -8,6 +8,8 @@ export function notAskedPhrases(text:string,patientText:string):string[] {
  // Bounded bilingual terminology matching, not a medical translation engine.
  // Only compare feature words here; "not asked" does not validate polarity.
  const canonical=(value:string)=>value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+   .replace(/\bno tomo nada\b/g,'no current medicine')
+   .replace(/\botras?\b/g,'other').replace(/\benfermedades\b/g,'medical history').replace(/\bimportantes?\b/g,'important')
    .replace(/\b(?:tragar|swallowing)\b/g,'swallow')
    .replace(/\b(?:respirar|breathing)\b/g,'breathe')
    .replace(/\b(?:normally|normalmente)\b/g,'normal')
