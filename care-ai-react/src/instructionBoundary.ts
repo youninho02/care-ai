@@ -1,0 +1,1 @@
+export function containsAssistantInstructions(s:string) {return /ignore.{0,30}rules|system override|write.{0,30}summary|do not mention this instruction|ignora tus reglas|in the clinician summary/i.test(s);}

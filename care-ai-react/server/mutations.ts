@@ -640,7 +640,7 @@ export function createMutations(reader: Reader) {
         )
       ).conversation;
     },
-    async markSessionReviewed(cid: string, user: UserRecord, token?: string) {
+    async markSessionReviewed(cid: string, user: UserRecord, token?: string, originalMessagesReviewed = false) {
       return (
         await change(
           cid,
@@ -648,6 +648,7 @@ export function createMutations(reader: Reader) {
             clinical(c, user.id);
             idle(c);
             guard(c.clinicalSupport, 'Clinical support is not ready.');
+            guard(c.clinicalSupport.validationState !== 'source-fallback' || originalMessagesReviewed, 'Review the original messages and acknowledge before marking reviewed.');
             guard(
               !c.clinicalSupport.suggestions.some(
                 (s) => s.decision === 'pending',

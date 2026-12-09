@@ -1189,6 +1189,7 @@ app.post(
         req.params.id,
         req.user!,
         req.supabaseAccessToken,
+        req.body?.originalMessagesReviewed === true,
       );
       await repository.logAudit(
         req.user!.id,

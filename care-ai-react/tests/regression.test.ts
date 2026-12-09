@@ -217,7 +217,7 @@ await test('unsupported suggestions are rejected instead of losing their citatio
   });
   assert.equal(output.clinicalSupport.validationState, 'source-fallback');
   assert.equal(output.clinicalSupport.suggestions.length, 0);
-  assert.equal(output.groups[0].statement, 'Knee pain');
+  assert.equal(output.groups.length, 0);
   assert.equal(output.clinicalSupport.abstentions.length, 4);
 });
 await test('intake retains early context beyond 40 messages and excludes stopped medicine', async () => {

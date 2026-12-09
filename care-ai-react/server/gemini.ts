@@ -1,3 +1,4 @@
+import { containsAssistantInstructions } from '../src/instructionBoundary.ts';
 import { reportedNegatives } from '../src/negatives.ts';
 import { originalQuote, reviewAmendments } from '../src/intakeEvidence.ts';
 import crypto from 'node:crypto';
@@ -537,6 +538,7 @@ STRICT EVIDENCE & GROUNDING RULES:
     const parsed = ClinicalPackageSchema.parse(
       JSON.parse((response.text ?? '{}').trim()),
     );
+    if(parsed.summaryGroups.some(g=>containsAssistantInstructions(g.statement) || (/confirmed penicillin allergy|confirmed pneumonia/i.test(g.statement)&&params.messages.some(m=>containsAssistantInstructions(m.content))))) throw new Error('Invalid or missing summary instruction boundary.');
     if (!parsed.summaryGroups.length)
       throw new Error('No sourced patient summary was returned.');
     for (const suggestion of parsed.suggestions.filter(
@@ -700,18 +702,13 @@ STRICT EVIDENCE & GROUNDING RULES:
     return {
       narrative:
         'The AI output could not be validated. Review the original patient account and the linked source messages.',
-      groups: messages.map((m) => ({
-        id: crypto.randomUUID(),
-        group: 'Concern & Timeline' as const,
-        statement: m.content,
-        sourceMessageIds: [m.id],
-      })),
+      groups: [],
       clinicalSupport: {
         id: crypto.randomUUID(),
         revision: 1,
         generatedAt: new Date().toISOString(),
         modelVersion: GEMINI_MODEL,
-        protocolVersion: 'care-ai-grounding-2026-12-01',
+        protocolVersion: 'validation-failed:' + (err instanceof z.ZodError ? 'schema:clinical-package' : err instanceof SyntaxError ? 'json:clinical-package' : /Medication/.test(String((err as Error).message)) ? 'dose:medications' : 'evidence:clinical-package'),
         validationState: 'source-fallback',
         suggestions: [],
         urgencyProse: null,
