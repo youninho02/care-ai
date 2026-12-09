@@ -1,3 +1,5 @@
+Local-only branch fix/jury-review: five review fixes are implemented; the full EN/ES patient UI was reverted after its completeness audit failed. Nothing on this branch has been pushed or deployed. See verification/FIXES-2026-12-10.md before publishing. The deployment manifest below remains the historical production snapshot.
+
 # Care-AI React application
 
 ## Current publication — 9 December 2026

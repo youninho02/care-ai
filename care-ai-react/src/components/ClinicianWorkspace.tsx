@@ -647,7 +647,7 @@ export const ClinicianWorkspace: React.FC<ClinicianWorkspaceProps> = ({
 
               <p className="text-[14px] leading-[1.6] text-[#273f3c]">
                 {s.rationale}
-                {notAskedPhrases(s.rationale,patientMessages.map(m=>m.content).join(' ')).map(p=><span key={p} className="block text-[12px] text-[#815c35]">{p} <span className="px-2 rounded-[4px] bg-[#f3eadc]">not asked</span></span>)}
+                {notAskedPhrases(`${s.title} ${s.rationale} ${s.safetyNetting ?? ''}`,patientMessages.map(m=>m.content).join(' ')).map(p=><span key={p} className="block text-[12px] text-[#815c35]">{p} <span className="px-2 rounded-[4px] bg-[#f3eadc]">not asked</span></span>)}
               </p>
 
               {s.safetyNetting && (
@@ -1325,7 +1325,7 @@ export const ClinicianWorkspace: React.FC<ClinicianWorkspaceProps> = ({
                         </div>
                       ) : (
                         <p className="text-[16px] leading-[1.65] text-[#273f3c]">
-                          {latestSummary.narrative}
+                          {latestSummary.narrative}{notAskedPhrases(latestSummary.narrative,patientMessages.map(m=>m.content).join(' ')).map(p=><span key={p} className="block text-[12px] text-[#815c35]">{p} <span className="px-2 rounded-[4px] bg-[#f3eadc]">not asked</span></span>)}
                         </p>
                       )}
 
