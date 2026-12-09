@@ -35,6 +35,7 @@ await test('hosted response registers durable generation with the request lifeti
     return { status: response.status, data: await response.json() as any };
   }
   try {
+    const health=await fetch(base+'/api/health'); assert.equal(health.status,200); assert.deepEqual(Object.keys(await health.json()).sort(),['databaseReachable','geminiKeyConfigured','model']);
     assert.equal((await post('/api/auth/demo-signin', { email: 'marcus.vance@demo.care-ai' })).status, 200);
     const draft = await post('/api/patient/conversations', {});
     assert.equal(draft.status, 201);

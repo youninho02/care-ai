@@ -1,3 +1,5 @@
+import { visiblePatients } from './server/demoHygiene.ts';
+import { GEMINI_MODEL } from './server/config.ts';
 import { reviewAmendments } from './src/intakeEvidence.ts';
 import './server/config.ts';
 import { getSessionSecret } from './server/config.ts';
@@ -490,6 +492,7 @@ async function runChatReplyJob(
 
 // ---------------- AUTH ROUTES ----------------
 
+app.get('/api/health',async (_req,res)=>{let databaseReachable=false;try {if(isSupabaseConfigured()){const {error}=await createSupabaseDataClient().from('profiles').select('id').limit(1);databaseReachable=!error;}else databaseReachable=true;}catch{}res.json({model:GEMINI_MODEL,databaseReachable,geminiKeyConfigured:Boolean(process.env.GEMINI_API_KEY?.trim())});});
 app.get('/api/auth/me', async (req: AuthedRequest, res: Response) => {
   try {
     const demoAccounts = await repository.listDemoAccounts();
@@ -1035,7 +1038,7 @@ app.get(
         q,
         req.supabaseAccessToken,
       );
-      res.json({ patients });
+      res.json({ patients: visiblePatients(await Promise.all(patients.map(async p=>({...p,email:(await repository.getUserById(p.id,req.supabaseAccessToken))?.email})))) });
     } catch (err) {
       handleRouteError(res, err, 'Unable to load assigned patients.');
     }

@@ -1,3 +1,4 @@
+import { concernTitle } from './demoHygiene.ts';
 import crypto from 'node:crypto';
 import { store } from './store.ts';
 import { createSupabaseDataClient, isSupabaseConfigured } from './supabase.ts';
@@ -513,6 +514,7 @@ export function createMutations(reader: Reader) {
             c.clinicalSupportHistory ??= [];
             c.clinicalSupportHistory.push(structuredClone(c.clinicalSupport));
           }
+          const newTitle=concernTitle(pkg.groups,c.title); if(newTitle!==c.title){c.reviewAudit??=[];c.reviewAudit.push({action:'title_changed',actorName:'Previous title: '+c.title,at:now()});c.title=newTitle;}
           c.summaryRevisions.push({
             id: id('sum'),
             revisionNumber: c.summaryRevisions.length + 1,
