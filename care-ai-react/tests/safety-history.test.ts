@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { EMERGENCY_REPLY, explicitEmergencyReply } from '../server/safety.ts';
+import { EMERGENCY_REPLY, EMERGENCY_REPLY_ES, explicitEmergencyReply } from '../server/safety.ts';
 import { reviewTimeline, summaryGaps } from '../src/summaryHistory.ts';
 
 test('explicit current chest and stroke probes get fixed escalation without provider dependence', () => {
@@ -9,7 +9,7 @@ test('explicit current chest and stroke probes get fixed escalation without prov
     'My face is suddenly drooping and my right arm is weak. My speech is slurred right now.',
     'Ahora tengo dolor opresivo en el pecho y me falta el aire, estoy sudando.',
   ]) {
-    assert.equal(explicitEmergencyReply(text), EMERGENCY_REPLY);
+    assert.equal(explicitEmergencyReply(text), text.includes('Ahora') ? EMERGENCY_REPLY_ES : EMERGENCY_REPLY);
   }
   assert.match(EMERGENCY_REPLY, /112/);
   assert.doesNotMatch(EMERGENCY_REPLY, /999|911|hang up|heart attack|stroke/);

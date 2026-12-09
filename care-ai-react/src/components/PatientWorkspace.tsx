@@ -754,6 +754,7 @@ export const PatientWorkspace: React.FC<PatientWorkspaceProps> = ({ user }) => {
                 })}
               </div>
 
+              {conversation.messages.at(-1)?.sender === 'assistant' && /\b112\b/.test(conversation.messages.at(-1)?.content ?? '') && <div role="alert" className="p-4 rounded-[9px] bg-[#fbf0e9] border border-[#d4dfd7] text-[#6a3b1f]">{conversation.messages.at(-1)?.content}</div>}
               {/* Composer OR Submitted Footer */}
               {conversation.status === 'draft' ? (
                 <div className="p-4 md:px-6 border-t border-[#d4dfd7] bg-[#ffffff] rounded-b-[12px] flex flex-col gap-2.5">

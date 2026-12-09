@@ -3,7 +3,7 @@ import { GEMINI_MODEL } from './config.ts';
 import { GoogleGenAI, ThinkingLevel, Type } from '@google/genai';
 import { z } from 'zod';
 import { retrieveRelevantReferences } from './references.ts';
-import { explicitEmergencyReply } from './safety.ts';
+import { EMERGENCY_REPLY, EMERGENCY_REPLY_ES, explicitEmergencyReply } from './safety.ts';
 import {
   ClinicalSupportOutput,
   ConfirmedFact,
@@ -98,13 +98,15 @@ export function formatGeminiError(err: unknown, task: 'reply' | 'review' | 'clin
 }
 
 export async function generatePatientIntakeReply(params: {
+  language?: string;
   patientFirstName: string;
   messages: MessageRecord[];
   confirmedFacts: ConfirmedFact[];
   isFollowUp: boolean;
   parentTitle?: string;
 }): Promise<string> {
-  const urgent = explicitEmergencyReply(params.messages.filter((m) => m.sender === 'patient').at(-1)?.content ?? '');
+  const lastAssistant = params.messages.map((m) => m.sender).lastIndexOf('assistant');
+  const urgent = explicitEmergencyReply(params.messages.slice(lastAssistant + 1).filter((m) => m.sender === 'patient').map((m) => m.content).join(' '), params.language);
   if (urgent) return urgent;
   try {
     const ai = getGeminiClient();
@@ -159,7 +161,7 @@ CRITICAL RULES:
     if (!reply) {
       throw new Error('Empty response from Gemini');
     }
-    return reply;
+    return /\b112\b/.test(reply) ? (params.language === 'es' ? EMERGENCY_REPLY_ES : EMERGENCY_REPLY) : reply;
   } catch (err) {
     throw formatGeminiError(err);
   }
