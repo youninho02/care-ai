@@ -21,6 +21,6 @@
     }
   ],
   "liveConversationsRun": false,
-  "languageToggleImplementationPresent": false,
-  "languageToggleNote": "EN/ES labels are generated from en/es by toUpperCase; uppercase ES is not a literal in the minified bundle."
+  "languageToggleImplementationPresent": true,
+  "languageToggleNote": "Live minifier uses template literals for en/es; both choices are mapped to buttons with toUpperCase labels."
 }
