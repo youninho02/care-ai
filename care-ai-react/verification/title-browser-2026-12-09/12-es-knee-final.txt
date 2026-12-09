@@ -1,0 +1,135 @@
+- banner:
+  - link "Skip to workspace":
+    - /url: "#main-workspace"
+  - generic: Care-AI
+  - generic: /
+  - generic: Clinician Workspace
+  - generic: Demo
+  - generic: SJ
+  - generic: Dr. Sarah Jenkins
+  - generic: GP Consultant
+  - button "Sign out"
+- main:
+  - complementary "Assigned patients":
+    - generic: Patients (4)
+    - generic: Search patients
+    - searchbox "Search patients"
+    - button "MV Marcus Vance 42M · 1 to review":
+      - generic: MV
+      - generic: Marcus Vance
+      - generic: 42M · 1 to review
+    - button "ER Elena Rostova 29F · 1 reviewed":
+      - generic: ER
+      - generic: Elena Rostova
+      - generic: 29F · 1 reviewed
+    - button "DK David Kim 58M · 1 to review":
+      - generic: DK
+      - generic: David Kim
+      - generic: 58M · 1 to review
+    - button "AP Amira Patel 34F · 5 to review":
+      - generic: AP
+      - generic: Amira Patel
+      - generic: 34F · 5 to review
+  - complementary "Submitted sessions":
+    - generic: Submitted sessions
+    - button "Right ankle pain 09 Dec 2026 · Rev 4 Needs review":
+      - generic: Right ankle pain
+      - generic: 09 Dec 2026 · Rev 4
+      - generic: Needs review
+    - button "Right knee pain 09 Dec 2026 · Rev 5 Needs review":
+      - generic: Right knee pain
+      - generic: 09 Dec 2026 · Rev 5
+      - generic: Needs review
+    - button "Right knee pain 09 Dec 2026 · Rev 4 Needs review":
+      - generic: Right knee pain
+      - generic: 09 Dec 2026 · Rev 4
+      - generic: Needs review
+    - button "Right knee pain 09 Dec 2026 · Rev 4 Needs review":
+      - generic: Right knee pain
+      - generic: 09 Dec 2026 · Rev 4
+      - generic: Needs review
+    - button "Exertional Wheeze Review 27 Nov 2026 · Rev 1 Needs review":
+      - generic: Exertional Wheeze Review
+      - generic: 27 Nov 2026 · Rev 1
+      - generic: Needs review
+    - button "Prev" [disabled]:
+      - generic: Prev
+    - generic: 1/1
+    - button "Next" [disabled]:
+      - generic: Next
+  - region "Clinical workspace":
+    - generic: AP
+    - heading "Amira Patel" [level=1]
+    - generic: "34F · NHS #629-118-02"
+    - generic: Right knee pain
+    - generic: ·
+    - generic: 09 Dec 2026, 10:51
+    - generic: ·
+    - generic: Rev 5
+    - generic: Needs review (0 pending)
+    - button "Mark reviewed":
+      - generic: Mark reviewed
+    - navigation "Clinician workspace views":
+      - button "Conversation"
+      - button "Summary" [active] [pressed]
+      - button "Clinical support (0)"
+      - button "Notes"
+      - button "Profile (0)"
+    - heading "Clinical intake summary" [level=2]
+    - paragraph: Revision 2 · Care-AI Summary · 09 Dec 2026, 10:54
+    - button "Edit summary":
+      - generic: Edit summary
+    - paragraph: "Elena reports right knee pain that started two days ago, now 2/10 after rest. Normal walking / weight-bearing. Started two days ago, correcting three days. Stopped ibuprofen yesterday; now taking no medicines. Latex allergy remains correct. No other important medical history reported. Reported negatives (original patient wording): “No tengo hinchazón ni moratones”. Asks about the cause and ibuprofen; clinician to assess."
+    - generic: Concern
+    - paragraph: Elena reports right knee pain that started two days ago, now 2/10 after rest. Normal walking / weight-bearing.
+    - 'button "Patient source · Msg #4"':
+      - generic: "Patient source · Msg #4"
+    - generic: Timeline
+    - paragraph: Started two days ago, correcting three days.
+    - 'button "Patient source · Msg #4"':
+      - generic: "Patient source · Msg #4"
+    - generic: Medication
+    - paragraph: Stopped ibuprofen yesterday; now taking no medicines.
+    - 'button "Patient source · Msg #4"':
+      - generic: "Patient source · Msg #4"
+    - generic: Allergies
+    - paragraph: Latex allergy remains correct.
+    - 'button "Patient source · Msg #4"':
+      - generic: "Patient source · Msg #4"
+    - generic: History
+    - paragraph: "No other important medical history reported. Reported negatives (original patient wording): “No tengo hinchazón ni moratones”."
+    - 'button "Patient source · Msg #2"':
+      - generic: "Patient source · Msg #2"
+    - generic: Patient Priority
+    - paragraph: Asks about the cause and ibuprofen; clinician to assess.
+    - 'button "Patient source · Msg #4"':
+      - generic: "Patient source · Msg #4"
+    - region "Information gaps":
+      - heading "Keep these gaps in view" [level=3]
+      - paragraph: Missing from a generated summary does not mean absent in the patient. Check the original account before confirming a negative.
+      - list:
+        - listitem: "Clinician review needed: this suggestion failed validation; verify the patient evidence and reference coverage."
+        - listitem: Confirm in consultation.
+        - listitem: Confirm current severity and any unasked warning symptoms; decide timing and safety-netting in consultation.
+    - region "Earlier confirmed history":
+      - heading "Earlier confirmed history" [level=3]
+      - paragraph: Separate from this visit's patient account. Check what has changed; stopped or resolved items are not current medicines or conditions.
+      - paragraph: No earlier confirmed history is recorded. This does not establish that the patient has no medical history.
+    - region "Review history":
+      - heading "Review history" [level=3]
+      - list:
+        - paragraph: Summary revision 2
+        - paragraph: 09 Dec 2026, 10:54 · Care-AI Summary
+        - paragraph: refresh requested
+        - paragraph: 09 Dec 2026, 10:54 · Care-AI
+        - paragraph: Summary revision 1
+        - paragraph: 09 Dec 2026, 10:51 · Care-AI Summary
+        - paragraph: title changed
+        - paragraph: "09 Dec 2026, 10:51 · Previous title: Right ankle pain"
+        - paragraph: Previous clinical support generated
+        - paragraph: 09 Dec 2026, 10:51 · Archived output and decisions retained
+        - paragraph: Patient submitted intake
+        - paragraph: 09 Dec 2026, 10:51 · Patient-confirmed; submitted messages are read-only
+        - paragraph: Conversation started
+        - paragraph: 09 Dec 2026, 10:50 · Patient
+      - generic "Previous summary versions (1)"

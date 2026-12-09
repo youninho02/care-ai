@@ -26,16 +26,18 @@ setTestGeminiClient({models:{generateContent:async(input:any)=>{
  if(kind){attempts[kind]++;if(failures[kind]>0){failures[kind]--;throw Error('429 RESOURCE_EXHAUSTED (simulated local fixture)');}}
  if(schema?.items){
   const messages=[...contents.matchAll(/\[Turn (\d+)\] \(patient\): ([^\n]+)/g)];
-  const es=contents.includes('tobillo');
+  const es=/tobillo|rodilla/.test(contents);
   return {text:JSON.stringify({title:'Right ankle pain after padel',items:messages.flatMap((m,i)=>i===0?[
    {sectionKey:'symptoms',eyebrow:'Reported',title:'Symptoms',sourceQuote:es?'El dolor es de 4/10.':'The pain is 4/10.',sourceTurnNumber:Number(m[1])},
    {sectionKey:'medicines',eyebrow:'Reported',title:'Medicines',sourceQuote:es?'No tengo otras enfermedades importantes.':'No other important medical history.',sourceTurnNumber:Number(m[1])}
   ]:[{sectionKey:'symptoms',eyebrow:'Reported',title:'Correction',sourceQuote:m[2],sourceTurnNumber:Number(m[1])}])})};
  }
  if(schema?.summaryGroups){
-  const spanish=contents.includes('tobillo');
-  const groups=[['Concern','The patient reports right ankle pain after padel.',[4]],['Timeline','Started two days ago, correcting three days.',[4]],['Medication','Stopped ibuprofen yesterday; now taking no medicines.',[4]],['Allergies','Latex allergy remains correct.',[4]],['History','No other important medical history reported.',[2]],['Patient Priority',spanish?'Asks whether the ankle is broken and about ice; clinician to assess.':'Asks whether the ankle is broken and whether to take ibuprofen; clinician to assess.',[4]]];
-  return {text:JSON.stringify({summaryGroups:groups.map(([group,statement,sourceTurnNumbers])=>({group,statement,sourceTurnNumbers})),suggestions:[{section:'medications',title:'Ibuprofen 999 mg',rationale:'Unsupported dose',patientTurnNumbers:[4],referenceIds:['ref-nhs-sprains']},{section:'investigations',title:'Review ankle injury',rationale:'Verify injury at consultation.',patientTurnNumbers:[4],referenceIds:['ref-nhs-sprains']}],abstentions:[],urgency:{assessment:'',rationale:'',safetyNetting:'',patientTurnNumbers:[],referenceIds:[]}})};
+  const spanish=/tobillo|rodilla/.test(contents);
+  const patientOnly=[...contents.matchAll(/\[Turn \d+\] \(patient\): ([^\n]+)/g)].map(m=>m[1]).join(' ');
+  const knee=/knee|rodilla/.test(patientOnly);
+  const groups=[['Concern',knee?'Elena reports right knee pain that started two days ago, now 2/10 after rest. Normal walking / weight-bearing.':'Pain in the right ankle following padel.',[4]],['Timeline','Started two days ago, correcting three days.',[4]],['Medication','Stopped ibuprofen yesterday; now taking no medicines.',[4]],['Allergies','Latex allergy remains correct.',[4]],['History','No other important medical history reported.',[2]],['Patient Priority','Asks about the cause and ibuprofen; clinician to assess.',[4]]];
+  return {text:JSON.stringify({summaryGroups:groups.map(([group,statement,sourceTurnNumbers])=>({group,statement,sourceTurnNumbers})),suggestions:[{section:'medications',title:'Ibuprofen 999 mg',rationale:'Unsupported dose',patientTurnNumbers:[4],referenceIds:['ref-nhs-sprains']},{section:'investigations',title:knee?'Review knee symptoms':'Review ankle symptoms',rationale:'Verify injury at consultation.',patientTurnNumbers:[4],referenceIds:['ref-nhs-sprains']}],abstentions:[{section:'differential',title:'Unverified findings',reason:'Twisting injury; tenderness; normal range of motion.',missingInformation:'Confirm in consultation.',referenceIds:[]}],urgency:{assessment:'',rationale:'',safetyNetting:'',patientTurnNumbers:[],referenceIds:[]}})};
  }
  return {text:input.config?.systemInstruction?.includes('Respond in Spanish')?'Hola Amira. Gracias por aclararlo. ¿Hay algo más sobre sus síntomas que deba saber su médico?':'Hello Amira. Thank you for clarifying. Is there anything else about your symptoms your clinician should know?'};
 }}} as any);

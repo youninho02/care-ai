@@ -4,11 +4,16 @@ export function reportedNegatives(text:string): string[] {
  return [...text.matchAll(new RegExp('\\b'+denial+'\\s+'+symptom+'(?:\\s*(?:,\\s*(?:(?:and|or|ni|y|o)\\s+)?|(?:and|or|ni|y|o)\\s+)(?:'+denial+'\\s+)?'+symptom+')*\\b','gi'))].map(m=>m[0]);
 }
 export function notAskedPhrases(text:string,patientText:string):string[] {
- const phrases=[...text.matchAll(/\b(?:no|without|absence of|denies|normal)\s+[^.;\n“”"]+/gi)].map(m=>m[0]);
+ const absence=[...text.matchAll(/\b(?:no|without|absence of|denies|normal)\s+[^.;\n“”"]+/gi)].map(m=>m[0]);
+ const findings=[...text.matchAll(/\b(?:twist(?:ing|ed)?|fall|fell|impact|tenderness|deformity|effusion|crepitus|bruising|swelling|range of (?:motion|movement)|on examination[^.;\n“”"]*|exam(?:ination)? (?:shows|reveals)[^.;\n“”"]*)\b/gi)].map(m=>m[0]);
+ const phrases=[...new Set([...absence,...findings.filter(f=>!absence.some(a=>a.toLowerCase().includes(f.toLowerCase())))])];
  // Bounded bilingual terminology matching, not a medical translation engine.
  // Only compare feature words here; "not asked" does not validate polarity.
  const canonical=(value:string)=>value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
    .replace(/\bno tomo nada\b/g,'no current medicine')
+   .replace(/\b(?:caminar normalmente|camino normalmente|marcha normal)\b/g,'walking')
+   .replace(/\b(?:walk(?:ing)? normally|normal walking|normal weight[- ]bearing|weight[- ]bearing)\b/g,'walking')
+   .replace(/\b(?:twisted|twisting)\b/g,'twist').replace(/\bfell\b/g,'fall')
    .replace(/\botras?\b/g,'other').replace(/\benfermedades\b/g,'medical history').replace(/\bimportantes?\b/g,'important')
    .replace(/\b(?:tragar|swallowing)\b/g,'swallow')
    .replace(/\b(?:respirar|breathing)\b/g,'breathe')

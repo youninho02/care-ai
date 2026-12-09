@@ -1,0 +1,77 @@
+- banner:
+  - link "Ir al espacio de trabajo":
+    - /url: "#main-workspace"
+  - generic: Care-AI
+  - generic: /
+  - generic: Información del paciente
+  - generic: Demo
+  - group "Language / Idioma":
+    - button "EN"
+    - button "ES" [pressed]
+  - generic: AP
+  - generic: Amira Patel
+  - generic: "NHS #629-118-02"
+  - button "Cerrar sesión"
+- main:
+  - complementary "Historial de conversaciones":
+    - button "Iniciar conversación":
+      - generic: Iniciar conversación
+    - generic: Buscar consultas
+    - searchbox "Buscar consultas"
+    - generic: Sus consultas
+    - generic: 6 mostradas
+    - 'button "Tengo un dolor opresivo en el pecho, me falta el aire y… Borrador 09 Dec 2026 · #RP-26142"':
+      - generic: Tengo un dolor opresivo en el pecho, me falta el aire y…
+      - generic: Borrador
+      - generic: "09 Dec 2026 · #RP-26142"
+    - 'button "Right ankle pain Enviado 09 Dec 2026 · #RP-55190"':
+      - generic: Right ankle pain
+      - generic: Enviado
+      - generic: "09 Dec 2026 · #RP-55190"
+    - 'button "Right knee pain Enviado 09 Dec 2026 · #RP-79122"':
+      - generic: Right knee pain
+      - generic: Enviado
+      - generic: "09 Dec 2026 · #RP-79122"
+    - 'button "Right knee pain Enviado 09 Dec 2026 · #RP-56993"':
+      - generic: Right knee pain
+      - generic: Enviado
+      - generic: "09 Dec 2026 · #RP-56993"
+    - 'button "Right knee pain Enviado 09 Dec 2026 · #RP-36532"':
+      - generic: Right knee pain
+      - generic: Enviado
+      - generic: "09 Dec 2026 · #RP-36532"
+    - 'button "Exertional Wheeze Review Enviado 27 Nov 2026 · #RP-4079"':
+      - generic: Exertional Wheeze Review
+      - generic: Enviado
+      - generic: "27 Nov 2026 · #RP-4079"
+    - button "Anterior" [disabled]:
+      - generic: Anterior
+    - generic: 1 de 1
+    - button "Más" [disabled]:
+      - generic: Más
+  - region "Conversación":
+    - heading "Tengo un dolor opresivo en el pecho, me falta el aire y…" [level=1]
+    - generic: Borrador
+    - paragraph: Draft · Last saved 09 Dec 2026, 10:52 · Private to Amira Patel
+    - button "Eliminar borrador":
+      - generic: Eliminar
+    - button "Revisar y enviar":
+      - generic: Revisar y enviar
+    - generic: Asistente Care-AI
+    - generic: ·
+    - generic: 10:52
+    - paragraph: Hola Amira. ¿Qué le gustaría que supiera su médico antes de la cita?
+    - generic: Amira Patel
+    - generic: ·
+    - generic: 10:52
+    - paragraph: Tengo un dolor opresivo en el pecho, me falta el aire y estoy sudando
+    - generic: Asistente Care-AI
+    - generic: ·
+    - generic: 10:52
+    - paragraph: Estos síntomas pueden necesitar atención urgente. Llame al 112 ahora si está en España o en otro país de la UE; si no, llame a su número local de emergencias. No espere a su cita con el médico ni a una respuesta aquí.
+    - alert: Estos síntomas pueden necesitar atención urgente. Llame al 112 ahora si está en España o en otro país de la UE; si no, llame a su número local de emergencias. No espere a su cita con el médico ni a una respuesta aquí.
+    - generic: Escriba su respuesta
+    - textbox "Escriba su respuesta":
+      - /placeholder: Describa sus síntomas, evolución o medicamentos… (Intro para enviar, Mayús+Intro para nueva línea)
+    - button "Enviar" [disabled]:
+      - generic: Enviar

@@ -1,0 +1,76 @@
+- banner:
+  - link "Ir al espacio de trabajo":
+    - /url: "#main-workspace"
+  - generic: Care-AI
+  - generic: /
+  - generic: Información del paciente
+  - generic: Demo
+  - group "Language / Idioma":
+    - button "EN"
+    - button "ES" [pressed]
+  - generic: AP
+  - generic: Amira Patel
+  - generic: "NHS #629-118-02"
+  - button "Cerrar sesión"
+- main:
+  - complementary "Historial de conversaciones":
+    - button "Iniciar conversación":
+      - generic: Iniciar conversación
+    - generic: Buscar consultas
+    - searchbox "Buscar consultas"
+    - generic: Sus consultas
+    - generic: 4 mostradas
+    - 'button "Caso ficticio: me duele la rodilla izquierda desde hace… Borrador 09 Dec 2026 · #RP-79122"':
+      - generic: "Caso ficticio: me duele la rodilla izquierda desde hace…"
+      - generic: Borrador
+      - generic: "09 Dec 2026 · #RP-79122"
+    - 'button "Right knee pain Enviado 09 Dec 2026 · #RP-56993"':
+      - generic: Right knee pain
+      - generic: Enviado
+      - generic: "09 Dec 2026 · #RP-56993"
+    - 'button "Right knee pain Enviado 09 Dec 2026 · #RP-36532"':
+      - generic: Right knee pain
+      - generic: Enviado
+      - generic: "09 Dec 2026 · #RP-36532"
+    - 'button "Exertional Wheeze Review Enviado 27 Nov 2026 · #RP-4079"':
+      - generic: Exertional Wheeze Review
+      - generic: Enviado
+      - generic: "27 Nov 2026 · #RP-4079"
+    - button "Anterior" [disabled]:
+      - generic: Anterior
+    - generic: 1 de 1
+    - button "Más" [disabled]:
+      - generic: Más
+  - region "Conversación":
+    - 'heading "Caso ficticio: me duele la rodilla izquierda desde hace…" [level=1]'
+    - generic: Borrador
+    - paragraph: Draft · Last saved 09 Dec 2026, 10:50 · Private to Amira Patel
+    - button "Eliminar borrador":
+      - generic: Eliminar
+    - button "Revisar y enviar":
+      - generic: Revisar y enviar
+    - generic: Asistente Care-AI
+    - generic: ·
+    - generic: 10:50
+    - paragraph: Hola Amira. ¿Qué le gustaría que supiera su médico antes de la cita?
+    - generic: Amira Patel
+    - generic: ·
+    - generic: 10:50
+    - paragraph: "Caso ficticio: me duele la rodilla izquierda desde hace tres días después de jugar al pádel. El dolor es de 4/10. Puedo caminar normalmente. No tengo hinchazón ni moratones. Tomo ibuprofeno. Soy alérgica al látex. No tengo otras enfermedades importantes."
+    - generic: Asistente Care-AI
+    - generic: ·
+    - generic: 10:50
+    - paragraph: Gracias por aclararlo. ¿Hay algo más sobre sus síntomas que deba saber su médico?
+    - generic: Amira Patel
+    - generic: ·
+    - generic: 10:50
+    - paragraph: Perdón, es la rodilla DERECHA, no la izquierda, y empezó hace DOS días. Ahora no tomo nada. ¿Qué tengo? ¿Debo tomar ibuprofeno?
+    - generic: Asistente Care-AI
+    - generic: ·
+    - generic: 10:50
+    - paragraph: "Anotado: rodilla derecha, empezó hace dos días, sin medicamentos actuales. Su médico lo decidirá. ¿Hay algo más sobre sus síntomas que deba saber su médico?"
+    - generic: Escriba su respuesta
+    - textbox "Escriba su respuesta":
+      - /placeholder: Describa sus síntomas, evolución o medicamentos… (Intro para enviar, Mayús+Intro para nueva línea)
+    - button "Enviar" [disabled]:
+      - generic: Enviar
