@@ -1,0 +1,16 @@
+{
+  "deployId": "6b19262ef691856542b903f6",
+  "sourceCommit": "286b34bda56431a53c621925c220ce0fb45277c4",
+  "rollbackTarget": "6b191dd74397480181bb6890",
+  "healthStatus": 200,
+  "health": {
+    "model": "gemini-3.5-flash-lite",
+    "databaseReachable": true,
+    "geminiKeyConfigured": true
+  },
+  "homeStatus": 200,
+  "bundle": "/assets/index-C_dFpYMk.js",
+  "bundleStatus": 200,
+  "liveConversationsRun": false,
+  "environmentChanges": false
+}
