@@ -1,3 +1,5 @@
+import { containsAssistantInstructions } from '../instructionBoundary';
+import { notAskedPhrases } from '../negatives';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import Markdown from 'react-markdown';
 import {
@@ -77,6 +79,8 @@ export const ClinicianWorkspace: React.FC<ClinicianWorkspaceProps> = ({
   const [detailLoading, setDetailLoading] = useState(false);
   const [detailError, setDetailError] = useState<string | null>(null);
 
+  const [originalMessagesReviewed, setOriginalMessagesReviewed] = useState(false);
+  useEffect(()=>setOriginalMessagesReviewed(false),[selectedSessionId,sessionDetail?.clinicalSupport?.id]);
   const [activeTab, setActiveTab] = useState<WorkspaceTab>('support');
   const [mobileStage, setMobileStage] = useState<
     'patients' | 'sessions' | 'workspace'
@@ -282,6 +286,7 @@ export const ClinicianWorkspace: React.FC<ClinicianWorkspaceProps> = ({
 
         if (selectedSessionRef.current !== sessionId) return;
         setSessionDetail(res.session);
+        setSessions(previous=>previous.map(item=>item.id===res.session.id?{...item,title:res.session.title,revision:res.session.revision,reviewState:res.session.reviewState}:item));
         setPatientProfile(res.patient);
         setConfirmedFacts(res.confirmedFacts);
         setReferencesMap(res.references);
@@ -430,7 +435,7 @@ export const ClinicianWorkspace: React.FC<ClinicianWorkspaceProps> = ({
     try {
       const res = await apiRequest<{ session: ClinicianSessionDetail }>(
         `/api/clinician/sessions/${sessionDetail.id}/mark-reviewed`,
-        { method: 'POST', body: JSON.stringify({}) },
+        { method: 'POST', body: JSON.stringify({originalMessagesReviewed}) },
       );
       if (selectedSessionRef.current !== res.session.id) return;
       setSessionDetail(res.session);
@@ -555,7 +560,7 @@ export const ClinicianWorkspace: React.FC<ClinicianWorkspaceProps> = ({
     Boolean(sessionDetail?.clinicalSupport) &&
     unresolvedCount === 0 &&
     !hasUnsavedChanges &&
-    sessionDetail?.reviewState !== 'processing';
+    sessionDetail?.reviewState !== 'processing' && (sessionDetail?.clinicalSupport?.validationState !== 'source-fallback' || originalMessagesReviewed);
 
   const patientMessages =
     sessionDetail?.messages.filter((m) => m.sender === 'patient') ?? [];
@@ -643,6 +648,7 @@ export const ClinicianWorkspace: React.FC<ClinicianWorkspaceProps> = ({
 
               <p className="text-[14px] leading-[1.6] text-[#273f3c]">
                 {s.rationale}
+                {notAskedPhrases(`${s.title} ${s.rationale} ${s.safetyNetting ?? ''}`,patientMessages.map(m=>m.content).join(' ')).map(p=><span key={p} className="block text-[12px] text-[#815c35]">{p} <span className="px-2 rounded-[4px] bg-[#f3eadc]">not asked</span></span>)}
               </p>
 
               {s.safetyNetting && (
@@ -750,6 +756,7 @@ export const ClinicianWorkspace: React.FC<ClinicianWorkspaceProps> = ({
               </span>
             </div>
             <p className="text-[14px] text-[#273f3c]">{ab.reason}</p>
+            {notAskedPhrases(ab.title+'; '+ab.reason+'; '+ab.missingInformation,patientMessages.map(m=>m.content).join(' ')).map(p=><span key={p} className="block text-[12px] text-[#815c35]">{p} <span className="px-2 rounded-[4px] bg-[#f3eadc]">not asked</span></span>)}
             <p className="text-[13px] text-[#5b6e68]">
               <strong>Missing / to verify: </strong>
               {ab.missingInformation}
@@ -1275,9 +1282,11 @@ export const ClinicianWorkspace: React.FC<ClinicianWorkspaceProps> = ({
                         onClick={handleRetryGeneration}
                         className="min-h-[44px] px-4 rounded-[6px] bg-[#173c39] text-[#ffffff] text-[13px] font-semibold cursor-pointer"
                       >
-                        Retry saved request
+                        Try again
                       </button>
                     </div>
+                  ) : sessionDetail.clinicalSupport?.validationState === 'source-fallback' ? (
+                    <section className="flex flex-col gap-3"><h3 className="text-[19px] font-bold text-[#173c39]">Original patient messages (not summarised)</h3><p className="text-[13px] text-[#815c35]">Validation failed: {sessionDetail.clinicalSupport.protocolVersion.replace('validation-failed:','').replaceAll(':',' · ')}</p>{patientMessages.map(m=><article key={m.id} className="p-4 rounded-[9px] bg-[#f6f8f5] border border-[#d4dfd7]"><p>Turn #{m.turnNumber}: {m.content.split('[Patient corrections during review')[0]}</p>{containsAssistantInstructions(m.content)&&<p className="text-[12px] text-[#815c35]">Contains instructions to the assistant; not treated as clinical facts.</p>}</article>)}<label><input type="checkbox" checked={originalMessagesReviewed} onChange={e=>setOriginalMessagesReviewed(e.target.checked)}/> I have reviewed the original messages</label></section>
                   ) : latestSummary ? (
                     <>
                       {editingSummary ? (
@@ -1318,7 +1327,7 @@ export const ClinicianWorkspace: React.FC<ClinicianWorkspaceProps> = ({
                         </div>
                       ) : (
                         <p className="text-[16px] leading-[1.65] text-[#273f3c]">
-                          {latestSummary.narrative}
+                          {latestSummary.narrative}{notAskedPhrases(latestSummary.narrative,patientMessages.map(m=>m.content).join(' ')).map(p=><span key={p} className="block text-[12px] text-[#815c35]">{p} <span className="px-2 rounded-[4px] bg-[#f3eadc]">not asked</span></span>)}
                         </p>
                       )}
 
@@ -1345,7 +1354,7 @@ export const ClinicianWorkspace: React.FC<ClinicianWorkspaceProps> = ({
                                 {g.group}
                               </div>
                               <p className="mt-1.5 text-[14px] leading-[1.6] text-[#273f3c]">
-                                {g.statement}
+                                {g.statement}{notAskedPhrases(g.statement,patientMessages.map(m=>m.content).join(' ')).map(p=><span key={p} className="block text-[12px] text-[#815c35]">{p} <span className="px-2 rounded-[4px] bg-[#f3eadc]">not asked</span></span>)}
                               </p>
                             </div>
                             <div className="flex flex-wrap gap-2">
@@ -1486,7 +1495,7 @@ export const ClinicianWorkspace: React.FC<ClinicianWorkspaceProps> = ({
                             className="min-h-[44px] px-4 rounded-[6px] bg-[#173c39] text-[#ffffff] text-[14px] font-semibold inline-flex items-center gap-1.5 cursor-pointer"
                           >
                             <RefreshCw className="w-4 h-4" />
-                            <span>Retry saved request</span>
+                            <span>Try again</span>
                           </button>
                         </div>
                       )}

@@ -1,3 +1,7 @@
+import { patientLanguage } from './server/language.ts';
+import { visiblePatients } from './server/demoHygiene.ts';
+import { GEMINI_MODEL } from './server/config.ts';
+import { reviewAmendments } from './src/intakeEvidence.ts';
 import './server/config.ts';
 import { getSessionSecret } from './server/config.ts';
 import express, { NextFunction, Request, Response } from 'express';
@@ -400,6 +404,7 @@ async function runClinicalPackageJob(
 
   try {
     const pkg = await generateClinicalSupportPackage({
+      reviewItems: conv.patientReviewItems,
       ageSexLabel: patient?.ageSexLabel ?? 'Adult',
       messages: conv.messages,
       confirmedFacts,
@@ -457,6 +462,7 @@ async function runChatReplyJob(
   try {
     const replyText = await generatePatientIntakeReply({
       patientFirstName,
+      language: conv.activeJob?.language,
       messages: conv.messages,
       confirmedFacts,
       isFollowUp: Boolean(conv.parentConversationId),
@@ -488,6 +494,7 @@ async function runChatReplyJob(
 
 // ---------------- AUTH ROUTES ----------------
 
+app.get('/api/health',async (_req,res)=>{let databaseReachable=false;try {if(isSupabaseConfigured()){const {error}=await createSupabaseDataClient().from('profiles').select('id').limit(1);databaseReachable=!error;}else databaseReachable=true;}catch{}res.json({model:GEMINI_MODEL,databaseReachable,geminiKeyConfigured:Boolean(process.env.GEMINI_API_KEY?.trim())});});
 app.get('/api/auth/me', async (req: AuthedRequest, res: Response) => {
   try {
     const demoAccounts = await repository.listDemoAccounts();
@@ -769,6 +776,7 @@ app.post(
         patient,
         parsed.data.parentConversationId,
         req.supabaseAccessToken,
+        patientLanguage(req.headers['x-care-ai-language']),
       );
       await repository.logAudit(
         patient.id,
@@ -855,7 +863,7 @@ app.post(
       const result = await repository.appendPatientMessage(
         req.params.id,
         patient.id,
-        parsed.data,
+        {...parsed.data,language:patientLanguage(req.headers['x-care-ai-language'])},
         req.supabaseAccessToken,
       );
       if (result.deduplicated) {
@@ -885,6 +893,7 @@ app.post(
         req.params.id,
         patient.id,
         req.supabaseAccessToken,
+        patientLanguage(req.headers['x-care-ai-language']),
       );
       // The durable worker picks up the saved job.
       res.status(202).json({
@@ -1033,7 +1042,7 @@ app.get(
         q,
         req.supabaseAccessToken,
       );
-      res.json({ patients });
+      res.json({ patients: visiblePatients(await Promise.all(patients.map(async p=>({...p,email:(await repository.getUserById(p.id,req.supabaseAccessToken))?.email})))) });
     } catch (err) {
       handleRouteError(res, err, 'Unable to load assigned patients.');
     }
@@ -1074,7 +1083,7 @@ app.get(
         );
       const references = buildReferencesMapForConversation(session);
       res.json({
-        session,
+        session: {...session, messages: session.messages.map(m=>({...m,reviewChanges:reviewAmendments(session.patientReviewItems).filter(a=>a.messageId===m.id)}))},
         patient: patient ? sanitizeUser(patient) : null,
         confirmedFacts,
         references,
@@ -1187,6 +1196,7 @@ app.post(
         req.params.id,
         req.user!,
         req.supabaseAccessToken,
+        req.body?.originalMessagesReviewed === true,
       );
       await repository.logAudit(
         req.user!.id,

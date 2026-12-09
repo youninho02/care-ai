@@ -1,3 +1,5 @@
+import { welcomeMessage, patientLanguage } from './language.ts';
+import { concernTitle } from './demoHygiene.ts';
 import crypto from 'node:crypto';
 import { store } from './store.ts';
 import { createSupabaseDataClient, isSupabaseConfigured } from './supabase.ts';
@@ -182,6 +184,7 @@ export function createMutations(reader: Reader) {
       patient: UserRecord,
       parentConversationId?: string,
       token?: string,
+      language?: string,
     ) {
       const parent = parentConversationId
         ? await reader.getConversationByIdRaw(parentConversationId, token)
@@ -198,9 +201,7 @@ export function createMutations(reader: Reader) {
         await reader.getConfirmedFactsForPatient(patient.id, token)
       ).filter((f) => f.status === 'Active');
       const first = patient.name.split(' ')[0];
-      const opening = parent
-        ? `Hello ${first}. This follows your visit about "${parent.title}". ${facts.length ? `Your confirmed record includes ${facts.map((f) => `${f.value} (recorded ${f.sourceDate.slice(0, 10)})`).join('; ')}. ` : ''}What has changed, and is your earlier health information still accurate?`
-        : `Hello ${first}. What would you like your GP to know before your appointment?`;
+      const opening = welcomeMessage(first,patientLanguage(language),parent ?? undefined,facts.map(f=>`${f.value} (${patientLanguage(language)==='es'?'registrado':'recorded'} ${f.sourceDate.slice(0,10)})`).join('; '));
       const c: ConversationRecord = {
         id: id('conv'),
         caseCode: `#RP-${crypto.randomInt(10000, 99999)}`,
@@ -239,7 +240,7 @@ export function createMutations(reader: Reader) {
     async appendPatientMessage(
       cid: string,
       pid: string,
-      input: { content: string; clientRequestId: string },
+      input: { content: string; clientRequestId: string; language?: 'en'|'es' },
       token?: string,
     ) {
       const result = await change(
@@ -268,7 +269,7 @@ export function createMutations(reader: Reader) {
           });
           c.revision++;
           c.patientReviewItems = [];
-          c.activeJob = job(c, 'chat_reply', mid);
+          c.activeJob = {...job(c, 'chat_reply', mid),language:patientLanguage(input.language)};
           if (c.title === 'New Consultation Intake')
             c.title = input.content.length > 55 ? input.content.slice(0, 55)+'…' : input.content;
           return { deduplicated: false, patientMsgId: mid };
@@ -277,7 +278,7 @@ export function createMutations(reader: Reader) {
       );
       return { conversation: result.conversation, ...result.value };
     },
-    async retryPatientReply(cid: string, pid: string, token?: string) {
+    async retryPatientReply(cid: string, pid: string, token?: string, language?: string) {
       const result = await change(
         cid,
         (c) => {
@@ -285,7 +286,7 @@ export function createMutations(reader: Reader) {
           idle(c);
           const m = c.messages.at(-1);
           guard(m?.sender === 'patient', 'No unanswered patient message.');
-          c.activeJob = job(c, 'chat_reply', m.id);
+          c.activeJob = {...job(c, 'chat_reply', m.id),language:patientLanguage(language ?? c.activeJob?.language)};
           return m.id;
         },
         token,
@@ -456,12 +457,6 @@ export function createMutations(reader: Reader) {
             item.amendedAt = now();
             c.reviewAmendments ??= [];
             c.reviewAmendments.push({ itemId, answerText, at: now() });
-            message.originalContent ??= message.content;
-            const corrections = c.patientReviewItems
-              .filter((r) => r.sourceMessageId === message.id && r.amendedAt)
-              .map((r) => `${r.title}: ${r.answerText}`);
-            message.content = `${message.originalContent}\n\n[Patient corrections during review; these replace conflicting original details]:\n${corrections.join('\n')}`;
-            message.amendedAt = now();
             c.revision++;
           },
           token,
@@ -519,6 +514,7 @@ export function createMutations(reader: Reader) {
             c.clinicalSupportHistory ??= [];
             c.clinicalSupportHistory.push(structuredClone(c.clinicalSupport));
           }
+          const newTitle=concernTitle(pkg.groups,c.title); if(newTitle!==c.title){c.reviewAudit??=[];c.reviewAudit.push({action:'title_changed',actorName:'Previous title: '+c.title,at:now()});c.title=newTitle;}
           c.summaryRevisions.push({
             id: id('sum'),
             revisionNumber: c.summaryRevisions.length + 1,
@@ -646,7 +642,7 @@ export function createMutations(reader: Reader) {
         )
       ).conversation;
     },
-    async markSessionReviewed(cid: string, user: UserRecord, token?: string) {
+    async markSessionReviewed(cid: string, user: UserRecord, token?: string, originalMessagesReviewed = false) {
       return (
         await change(
           cid,
@@ -654,6 +650,7 @@ export function createMutations(reader: Reader) {
             clinical(c, user.id);
             idle(c);
             guard(c.clinicalSupport, 'Clinical support is not ready.');
+            guard(c.clinicalSupport.validationState !== 'source-fallback' || originalMessagesReviewed, 'Review the original messages and acknowledge before marking reviewed.');
             guard(
               !c.clinicalSupport.suggestions.some(
                 (s) => s.decision === 'pending',

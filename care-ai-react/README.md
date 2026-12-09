@@ -1,3 +1,5 @@
+Local-only branch fix/jury-review: Fixes 1–5 plus patient EN/ES localization are implemented. The language retry follows the relaxed rule permitting documented dynamic server messages and rare statuses in English. Nothing on this branch has been pushed or deployed. See verification/FIXES-2026-12-10.md before publishing. The deployment manifest below remains the historical production snapshot.
+
 # Care-AI React application
 
 ## Current publication — 9 December 2026
@@ -90,3 +92,6 @@ node --import tsx scripts/check-ai.ts
 The AI check uses invented examples and records real Gemini responses; it may consume the existing account's quota. It never switches to a paid model. `check:connections` prints status information without key/token values and makes no database writes. Browser verification used isolated synthetic state and a mocked provider, separate from the live Gemini checks. The optional `tests/browser-server.ts` is a test harness, not a replacement for the real connected app.
 
 Codex reviewed the supplied code, repaired backend/UI behavior, wrote/ran regression and PostgreSQL-replica tests, performed the browser walkthrough and reconciled project memory. See the [verification record](verification/RESULTS.md) for what passed, what was blocked and the difference between software checks and human/clinical validation. The frontend skill's supporting kit is absent in this workspace; no formal skill-gate pass is claimed.
+
+## Local jury review branch
+HIDDEN_PATIENT_EMAILS: comma-separated account emails to omit from clinician lists. HIDDEN_PATIENT_NAME_PREFIXES: comma-separated case-sensitive prefixes, default `Synthetic `. Empty string disables prefix filtering. These filter display only and never delete records. No production values have been set. GET /api/health returns model, databaseReachable and geminiKeyConfigured without credential values.

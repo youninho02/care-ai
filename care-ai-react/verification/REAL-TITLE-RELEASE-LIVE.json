@@ -1,0 +1,14 @@
+{
+  "deployId": "6b192a5fbcff358771dc87ac",
+  "sourceCommit": "1f3e09f8ff8c8ba336282dd7663e95295d5e4ac3",
+  "rollbackTarget": "6b19262ef691856542b903f6",
+  "healthStatus": 200,
+  "health": {
+    "model": "gemini-3.5-flash-lite",
+    "databaseReachable": true,
+    "geminiKeyConfigured": true
+  },
+  "homeStatus": 200,
+  "liveConversationsRun": false,
+  "environmentChanges": false
+}

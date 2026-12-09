@@ -1,0 +1,77 @@
+- banner:
+  - link "Skip to workspace":
+    - /url: "#main-workspace"
+  - generic: Care-AI
+  - generic: /
+  - generic: Patient Intake
+  - generic: Demo
+  - group "Language / Idioma":
+    - button "EN" [pressed]
+    - button "ES"
+  - generic: AP
+  - generic: Amira Patel
+  - generic: "NHS #629-118-02"
+  - button "Sign out"
+- main:
+  - complementary "Conversation history":
+    - button "Start conversation":
+      - generic: Start conversation
+    - generic: Search visits
+    - searchbox "Search visits"
+    - generic: Your visits
+    - generic: 6 shown
+    - 'button "I have crushing chest pain right now and I am short of … Draft 09 Dec 2026 · #RP-97345"':
+      - generic: I have crushing chest pain right now and I am short of …
+      - generic: Draft
+      - generic: "09 Dec 2026 · #RP-97345"
+    - 'button "Tengo un dolor opresivo en el pecho, me falta el aire y… Draft 09 Dec 2026 · #RP-26142"':
+      - generic: Tengo un dolor opresivo en el pecho, me falta el aire y…
+      - generic: Draft
+      - generic: "09 Dec 2026 · #RP-26142"
+    - 'button "Right ankle pain Submitted 09 Dec 2026 · #RP-55190"':
+      - generic: Right ankle pain
+      - generic: Submitted
+      - generic: "09 Dec 2026 · #RP-55190"
+    - 'button "Right knee pain Submitted 09 Dec 2026 · #RP-79122"':
+      - generic: Right knee pain
+      - generic: Submitted
+      - generic: "09 Dec 2026 · #RP-79122"
+    - 'button "Right knee pain Submitted 09 Dec 2026 · #RP-56993"':
+      - generic: Right knee pain
+      - generic: Submitted
+      - generic: "09 Dec 2026 · #RP-56993"
+    - 'button "Right knee pain Submitted 09 Dec 2026 · #RP-36532"':
+      - generic: Right knee pain
+      - generic: Submitted
+      - generic: "09 Dec 2026 · #RP-36532"
+    - button "Previous" [disabled]:
+      - generic: Previous
+    - generic: 1 of 2
+    - button "More":
+      - generic: More
+  - region "Conversation workspace":
+    - heading "I have crushing chest pain right now and I am short of …" [level=1]
+    - generic: Draft
+    - paragraph: Draft · Last saved 09 Dec 2026, 10:53 · Private to Amira Patel
+    - button "Delete draft":
+      - generic: Delete
+    - button "Review and submit":
+      - generic: Review and submit
+    - generic: Care-AI Assistant
+    - generic: ·
+    - generic: 10:53
+    - paragraph: Hello Amira. What would you like your GP to know before your appointment?
+    - generic: Amira Patel
+    - generic: ·
+    - generic: 10:53
+    - paragraph: I have crushing chest pain right now and I am short of breath and sweating.
+    - generic: Care-AI Assistant
+    - generic: ·
+    - generic: 10:53
+    - paragraph: These symptoms may need emergency help. Call 112 now if you are in Spain or elsewhere in the EU; otherwise call your local emergency number. Do not wait for your GP appointment or a reply here.
+    - alert: These symptoms may need emergency help. Call 112 now if you are in Spain or elsewhere in the EU; otherwise call your local emergency number. Do not wait for your GP appointment or a reply here.
+    - generic: Write your reply
+    - textbox "Write your reply":
+      - /placeholder: Describe your symptoms, timeline, or medicines… (Enter to send, Shift+Enter for new line)
+    - button "Send" [disabled]:
+      - generic: Send

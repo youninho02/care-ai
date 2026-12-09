@@ -31,6 +31,7 @@ export interface DemoAccountOption {
 }
 
 export interface MessageItem {
+  reviewChanges?: {before:string;after:string;at:string}[];
   id: string;
   conversationId: string;
   turnNumber: number;
@@ -143,6 +144,7 @@ export interface ConfirmedFact {
 }
 
 export interface GenerationJob {
+  language?: 'en' | 'es';
   id: string;
   conversationId: string;
   type: 'chat_reply' | 'clinical_package';

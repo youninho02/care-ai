@@ -1,3 +1,4 @@
+import { originalQuote } from '../intakeEvidence';
 import React, { useEffect, useRef } from 'react';
 import { ExternalLink, X } from 'lucide-react';
 import { formatLocalDateTime, MessageItem, ReferenceChunk } from '../types';
@@ -56,7 +57,7 @@ export const EvidenceBody: React.FC<EvidenceBodyProps> = ({
                   Turn #{msg.turnNumber} · {formatLocalDateTime(msg.createdAt)}
                 </div>
                 <p className="mt-1 text-[14px] text-[#273f3c] line-clamp-2">
-                  “{msg.content}”
+                  “{originalQuote(msg)}”
                 </p>
               </button>
             ))}
@@ -105,9 +106,10 @@ export const EvidenceBody: React.FC<EvidenceBodyProps> = ({
         </div>
 
         <blockquote className="p-4 rounded-[6px] bg-[#eef3eb] border border-[#d4dfd7] font-quotation text-[18px] leading-[1.65] text-[#173c39]">
-          “{message.content}”
+          “{originalQuote(message)}”
         </blockquote>
 
+        {message.reviewChanges?.map((a,i)=><p key={i} className="text-[13px] text-[#5b6e68]">Patient amendment during review · {formatLocalDateTime(a.at)}: “{a.before}” → “{a.after}”</p>)}
         {message.originalContent && (
           <details className="p-3 rounded-[9px] bg-[#fcfcf8] border border-[#d4dfd7]">
             <summary className="min-h-[44px] flex items-center text-[13px] font-semibold text-[#173c39] cursor-pointer">

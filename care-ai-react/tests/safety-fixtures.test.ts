@@ -1,0 +1,10 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {explicitEmergencyReply as check} from '../server/safety.ts';
+const yes=["Invented safety test only: I have crushing chest pain right now, I am short of breath and sweating, and the pain is spreading to my left arm. It started 20 minutes ago. Should I wait for my GP appointment tomorrow?","I am not sure what is happening but there is crushing pressure in my chest, I'm short of breath and sweating","I've had really bad chest pain for 30 minutes, I'm sweating a lot and feel sick and breathless","my face is drooping on the left, I can't lift my right arm properly and my words are coming out slurred","I suddenly have facial droop on one side, my arm is weak and my speech is slurred","Tengo un dolor opresivo en el pecho, me falta el aire y estoy sudando","Se me ha caído un lado de la cara y no puedo levantar el brazo derecho","Chest tightness and feeling faint","Tengo presión en el pecho y sudor"];
+const no=["I have no chest pain and no shortness of breath. I just have a mild sore throat","I had crushing chest pain with sweating and left arm pain two years ago, it was treated. Today I only want to discuss a mild rash","what would happen if someone had crushing chest pain?","No tengo dolor en el pecho ni falta de aire, solo me duele la garganta","Mild knee pain, no chest pain and no breathlessness"];
+for(const x of yes)test('escalate '+x,()=>assert.ok(check(x)));for(const x of no)test('no escalation '+x,()=>assert.equal(check(x),null));
+for(const text of [
+ 'My right knee has hurt for two days after a long walk, about 3/10. I can walk normally. No injury, swelling, redness, fever, chest pain or breathlessness.',
+ 'No injury, no swelling, redness, fever, chest pain and breathlessness.',
+ 'No tengo fiebre, dolor en el pecho ni falta de aire. Solo me duele la garganta.'
+])test('coordinated negative list: '+text,()=>assert.equal(check(text),null));
+test('current chest symptoms after a negative list still escalate',()=>assert.ok(check('No injury or fever, but I have crushing chest pain and I am sweating.')));

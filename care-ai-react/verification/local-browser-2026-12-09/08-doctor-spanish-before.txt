@@ -1,0 +1,3 @@
+Browser tab: 10, Title: "Care-AI — Clinical Consultation & Review Workspace", URL: "http://localhost:4317/".
+There has been no change in the accessibility tree.
+The focused UI element is 176 button Mild sore throat normal swallowing and 09 Dec 2026 · Rev 2 Needs review
