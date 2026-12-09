@@ -171,11 +171,11 @@ export const PatientWorkspace: React.FC<PatientWorkspaceProps> = ({ user }) => {
     }
   }, [selectedId, loadConversation]);
 
-  // Poll while a chat_reply job is pending
+  // Submitted package completion can also update title/review state. Keep the
+  // open detail synchronized just like the history list, not only chat replies.
   useEffect(() => {
     if (
       !conversation ||
-      conversation.activeJob?.type !== 'chat_reply' ||
       conversation.activeJob?.status !== 'pending'
     ) {
       return;

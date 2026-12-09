@@ -3,7 +3,11 @@ export const EMERGENCY_REPLY_ES = 'Estos síntomas pueden necesitar atención ur
 export function explicitEmergencyReply(text: string, language?: string): string | null {
  let s=text.toLowerCase();
  if (/years? ago|last year|in the past|used to|history of|hace (?:dos|tres|un|\d+) años|what would happen if|qué pasaría si/.test(s)) return null;
- s=s.replace(/(?:no |not |without |denies |don't have |no tengo |sin )(?:(?:crushing |severe )?chest pain|shortness of breath|breathlessness|dolor (?:en el |de )pecho|falta de aire|arm weakness|slurred speech)/g,'');
+ // Remove only recognized negative symptom phrases and their coordinated lists.
+ // A comma does not end "no injury, swelling ... or breathlessness"; "but" does.
+ const symptom='(?:(?:crushing |severe )?chest (?:pain|pressure|tightness|heaviness)|shortness of breath|breathlessness|breathless|injury|swelling|redness|fever|sweating|arm weakness|slurred speech|lesión|hinchazón|enrojecimiento|fiebre|dolor (?:en el |de )pecho|falta de aire|sudoración)';
+ const negativeList=new RegExp("\\b(?:no tengo|i don't have|don't have|no|not|without|denies|sin)\\s+"+symptom+'(?:\\s*(?:,\\s*(?:(?:and|or|ni|y|o)\\s+)?|(?:and|or|ni|y|o)\\s+)(?:no\\s+)?'+symptom+')*\\b','g');
+ s=s.replace(negativeList,'');
  const es=/pecho|cara|brazo|habla|palabras/.test(s);
  const chest=/chest (?:pain|pressure|tightness|heaviness)|(?:pain|pressure|tightness|heaviness) in my chest|(?:dolor|presión|opresión|pesadez|presion|opresion).{0,25}pecho/.test(s);
  const severity=/crushing|squeezing|really bad|severe|opresiv|intenso|fuerte/.test(s);

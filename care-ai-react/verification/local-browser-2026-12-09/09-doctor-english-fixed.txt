@@ -1,0 +1,3 @@
+Browser tab: 10, Title: "Care-AI — Clinical Consultation & Review Workspace", URL: "http://localhost:4317/".
+There has been no change in the accessibility tree.
+The focused UI element is 63 checkbox Summary, Value: 1

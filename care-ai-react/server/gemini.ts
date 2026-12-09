@@ -592,7 +592,12 @@ STRICT EVIDENCE & GROUNDING RULES:
     );
 
     const negatives = patientMessages.flatMap(m=>reportedNegatives(originalQuote(m)).map(text=>({text,id:m.id})));
-    if(negatives.length) groups.push({id:crypto.randomUUID(),group:'History',statement:'Reported negatives: '+negatives.map(n=>n.text).join('; '),sourceMessageIds:[...new Set(negatives.map(n=>n.id))]});
+    if(negatives.length) {
+      const statement='Reported negatives (original patient wording): '+negatives.map(n=>'“'+n.text+'”').join('; ');
+      const history=groups.find(g=>g.group==='History'||g.group==='Relevant History');
+      if(history){history.statement+='\n'+statement;history.sourceMessageIds=[...new Set([...history.sourceMessageIds,...negatives.map(n=>n.id)])];}
+      else groups.push({id:crypto.randomUUID(),group:'History',statement,sourceMessageIds:[...new Set(negatives.map(n=>n.id))]});
+    }
     const clinicalSupport: ClinicalSupportOutput = {
       validationState: 'grounded',
       id: crypto.randomUUID(),
