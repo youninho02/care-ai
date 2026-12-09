@@ -105,7 +105,7 @@ export const PatientReviewView: React.FC<PatientReviewViewProps> = ({
   };
 
   const handleSubmitToClinician = async () => {
-    if (!confirmedAck || conversation.status !== 'draft') return;
+    if (!confirmedAck || !conversation.patientReviewItems.length || conversation.status !== 'draft') return;
     setSubmitting(true);
     setError(null);
     try {
@@ -130,27 +130,7 @@ export const PatientReviewView: React.FC<PatientReviewViewProps> = ({
   const patientMessages = conversation.messages.filter(
     (m) => m.sender === 'patient',
   );
-  const displayItems: PatientReviewItem[] =
-    conversation.patientReviewItems.length > 0
-      ? conversation.patientReviewItems
-      : patientMessages.map((m, idx) => ({
-          id: `fallback-${m.id}`,
-          sectionKey: `turn-${m.turnNumber}`,
-          eyebrow: `${t("Response")} ${idx + 1}`,
-          title: `${t("Your message at turn #")} ${m.turnNumber}`,
-          questionAsked:
-            conversation.messages[
-              Math.max(
-                0,
-                conversation.messages.findIndex((x) => x.id === m.id) - 1,
-              )
-            ]?.content ?? t("Consultation question"),
-          answerText: m.content,
-          originalAnswerText: m.originalContent,
-          amendedAt: m.amendedAt,
-          sourceMessageId: m.id,
-          sourceTurnNumber: m.turnNumber,
-        }));
+  const displayItems: PatientReviewItem[] = conversation.patientReviewItems;
 
   return (
     <div className="max-w-[960px] mx-auto w-full flex flex-col gap-6">
@@ -312,7 +292,7 @@ export const PatientReviewView: React.FC<PatientReviewViewProps> = ({
           > {t("Return to chat to add more")} </button>
           <button
             type="button"
-            disabled={!confirmedAck || submitting}
+            disabled={!confirmedAck || submitting || !displayItems.length}
             onClick={handleSubmitToClinician}
             className="min-h-[48px] px-6 rounded-[6px] bg-[#173c39] hover:bg-[#31584b] text-[#ffffff] text-[14px] font-semibold inline-flex items-center justify-center gap-2 transition-colors duration-150 ease cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed"
           >

@@ -143,7 +143,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
         <div className="flex flex-col gap-3">
           <p className="text-[11px] font-semibold uppercase tracking-[1.5px] text-[#5b6e68]"> {t("Pre-consultation clinic role-play")} </p>
           <h1 className="text-[36px] md:text-[42px] font-medium leading-[1.18] tracking-[-1px] text-[#173c39] [text-wrap:balance]"> {t("A quiet clinic workspace for patient intake and clinician review")} </h1>
-          <p className="text-[16px] leading-[1.6] text-[#273f3c] max-w-[540px]"> {t("Patients share symptoms in plain English, review their confirmed answers, and return for linked follow-ups. The clinician reviews evidence-linked summaries, curated guidelines, and clinical support suggestions with every source kept within reach.")} </p>
+          <p className="text-[16px] leading-[1.6] text-[#273f3c] max-w-[540px]"> {t("Patients share symptoms in English or Spanish, review their confirmed answers, and return for linked follow-ups. The clinician reviews evidence-linked summaries, curated guidelines, and clinical support suggestions with every source kept within reach.")} </p>
         </div>
 
         {demoAccounts.length > 0 && (

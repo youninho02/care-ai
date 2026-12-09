@@ -1,6 +1,8 @@
 import {useSyncExternalStore} from 'react';
 export type Language='en'|'es';
 export const es:Record<string,string>={
+  "Review extraction failed. Your conversation is saved.": "No se pudo preparar la revisión. Su conversación está guardada.",
+  "Try again": "Intentar de nuevo",
   "Skip to workspace": "Ir al espacio de trabajo",
   "Demo": "Demo",
   "Sign out": "Cerrar sesión",
@@ -10,7 +12,7 @@ export const es:Record<string,string>={
   "Clinic Workspace": "Espacio de la clínica",
   "Pre-consultation clinic role-play": "Demostración clínica previa a la consulta",
   "A quiet clinic workspace for patient intake and clinician review": "Un espacio para la información del paciente y la revisión médica",
-  "Patients share symptoms in plain English, review their confirmed answers, and return for linked follow-ups. The clinician reviews evidence-linked summaries, curated guidelines, and clinical support suggestions with every source kept within reach.": "Los pacientes comunican sus síntomas, revisan sus respuestas y pueden iniciar seguimientos. El médico revisa resúmenes vinculados a las fuentes, referencias y sugerencias de apoyo clínico.",
+  "Patients share symptoms in English or Spanish, review their confirmed answers, and return for linked follow-ups. The clinician reviews evidence-linked summaries, curated guidelines, and clinical support suggestions with every source kept within reach.": "Los pacientes comunican sus síntomas en inglés o español, revisan sus respuestas y pueden iniciar seguimientos. El médico revisa resúmenes vinculados a las fuentes, referencias y sugerencias de apoyo clínico.",
   "Demo role accounts": "Cuentas de demostración",
   "Shared clinician account": "Cuenta médica compartida",
   "Patient accounts (isolated histories)": "Cuentas de pacientes con historiales separados",

@@ -1,4 +1,8 @@
-export function reportedNegatives(text:string): string[] {return [...text.matchAll(/\b(?:no tengo|no|not|without|denies|I don't have|sin)\s+(?!sé(?:\s|$)|se\b|recuerdo\b|sure\b|know\b|taking\b|left\b|four\b)[^.!?;\n]+/gi)].map(m=>m[0]).filter(x=>!/^not (?:sure|know)/i.test(x));}
+export function reportedNegatives(text:string): string[] {
+ const symptom='(?:(?:chest |abdominal |joint |severe |current |important )?(?:pain|pressure|injury|swelling|redness|fever|breathlessness|cough|rash|nausea|vomiting|bleeding|headache|numbness|tingling|weakness)|shortness of breath|mechanical locking|systemic symptoms|dolor (?:en el pecho|de cabeza)|fiebre|hinchazón|enrojecimiento|falta de aire|tos|vómitos|sangrado)';
+ const denial="(?:no tengo|no|not|without|denies|I don't have|sin)";
+ return [...text.matchAll(new RegExp('\\b'+denial+'\\s+'+symptom+'(?:\\s*(?:,\\s*(?:(?:and|or|ni|y|o)\\s+)?|(?:and|or|ni|y|o)\\s+)(?:'+denial+'\\s+)?'+symptom+')*\\b','gi'))].map(m=>m[0]);
+}
 export function notAskedPhrases(text:string,patientText:string):string[] {
  const phrases=[...text.matchAll(/\b(?:no|without|absence of|denies|normal)\s+[^.;\n“”"]+/gi)].map(m=>m[0]);
  // Bounded bilingual terminology matching, not a medical translation engine.

@@ -51,6 +51,8 @@ export const PatientWorkspace: React.FC<PatientWorkspaceProps> = ({ user }) => {
 
   const [mobilePane, setMobilePane] = useState<'list' | 'thread'>('list');
   const [reviewMode, setReviewMode] = useState(false);
+  const [reviewFailed, setReviewFailed] = useState(false);
+  useEffect(() => { setReviewFailed(false); }, [selectedId]);
   const [preparingReview, setPreparingReview] = useState(false);
 
   const [composerText, setComposerText] = useState('');
@@ -322,6 +324,7 @@ export const PatientWorkspace: React.FC<PatientWorkspaceProps> = ({ user }) => {
   const handleOpenReview = async () => {
     if (!conversation) return;
     setPreparingReview(true);
+    setReviewFailed(false);
     setChatError(null);
     try {
       const res = await apiRequest<{ conversation: PatientConversationDetail }>(
@@ -335,10 +338,11 @@ export const PatientWorkspace: React.FC<PatientWorkspaceProps> = ({ user }) => {
       if (selectedIdRef.current !== conversation.id) return;
       setChatError(
         err instanceof Error
-          ? `${err.message} ${t("You can still inspect your messages directly.")}`
+          ? `${t("Review extraction failed. Your conversation is saved.")} ${err.message}`
           : t("Unable to prepare structured review."),
       );
-      setReviewMode(true);
+      setReviewFailed(true);
+      setReviewMode(false);
     } finally {
       setPreparingReview(false);
     }
@@ -745,6 +749,7 @@ export const PatientWorkspace: React.FC<PatientWorkspaceProps> = ({ user }) => {
                           conversation.activeJob?.errorMessage ??
                           t("Reply failed · retry reply")}
                       </span>
+                      {reviewFailed && <button type="button" disabled={preparingReview} onClick={handleOpenReview} className="min-h-[44px] px-3.5 rounded-[6px] bg-[#173c39] text-[#ffffff] text-[13px] font-semibold cursor-pointer">{t("Try again")}</button>}
                       {pendingFailedReply && (
                         <button
                           type="button"

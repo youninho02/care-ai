@@ -1,8 +1,10 @@
+import {setTestRetryWait} from '../server/providerRetry.ts';
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import fs from 'node:fs';
 import path from 'node:path';
 process.env.NODE_ENV = 'test';
+setTestRetryWait(async()=>{});
 process.env.CARE_AI_SKIP_ENV = 'true';
 fs.mkdirSync('verification', { recursive: true });
 process.env.CARE_AI_DATA_DIR = fs.mkdtempSync(
