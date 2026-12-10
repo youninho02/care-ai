@@ -4,6 +4,17 @@
 
 ## Production activation — 10 December 2026
 
+### Downstream Make verification — Claude-reported, 10 December 2026
+
+Younes relayed Claude's completed UI verification after the database tests. This is external-review evidence, not a new Codex-run Make check, and supersedes the pending downstream TEST verification and field-contract reconciliation statements below.
+
+- **Care-AI | Case Events**, scenario **9100130**: all **8 RP-TEST1 events executed successfully**. Each run completed the webhook and sent route **101 (TEST)** to the fixed demo inbox, `younes.el.hachmioui@student.ie.edu`. Routes **102–106** were blocked by their filters in every run; operational routes were not exercised by these tests.
+- Claude changed scheduling from **every 15 minutes** to **Immediately**. Before this correction, only one of the eight events had executed. After processing, the webhook queue was **0/50**.
+- Make accepted the payload; route 101's use of **case_code** and **app_url** confirms those fields parsed. The additional thirteenth field is unused and ignored by Make. Claude confirmed no payload or data-structure change is needed; this does not assert every field was consumed by a downstream module.
+- These results verify the TEST route's downstream execution and recipient isolation for the eight synthetic events, beyond the previously recorded HTTP acceptance. They do not establish that operational routes 102–106 sent notifications, nor provide new evidence about Feedback Insights or clinical outcomes.
+
+This documentation update changes no scenario, schedule, application, database, credentials or Netlify settings; the schedule change above was performed by Claude and reported by the user.
+
 User supplied the secret destination and explicitly confirmed safe demo routing. Stored in the existing gitignored `.env.local` as MAKE_WEBHOOK_URL; no other setting changed. Git check-ignore confirmed exclusion. No destination value appears in this report, source or migration history. The value was separately provisioned as Vault secret `make_webhook_url`, not embedded in apply_migration SQL.
 
 Applied `20261210_automation_webhook.sql` to existing Supabase project `tmgecscwlgfedtqxbihp` using apply_migration (`automation_webhook`). Verified pg_net installed, Vault secret present, event_log RLS enabled, trigger enabled, fixed `pg_catalog, pg_temp` search_path, and anon/authenticated function execution denied. No conversation/profile insert/update was performed; probe conversation IDs below are invented identifiers, not created cases.
