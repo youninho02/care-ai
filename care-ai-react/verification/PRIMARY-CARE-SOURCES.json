@@ -1,0 +1,296 @@
+[
+  {
+    "id": "ref-nhs-pc-nausea",
+    "title": "Feeling sick (nausea)",
+    "url": "https://www.nhs.uk/symptoms/feeling-sick-nausea/",
+    "accessed": "2026-12-10",
+    "status": 200
+  },
+  {
+    "id": "ref-nhs-pc-diarrhoea",
+    "title": "Diarrhoea and vomiting",
+    "url": "https://www.nhs.uk/symptoms/diarrhoea-and-vomiting/",
+    "accessed": "2026-12-10",
+    "status": 200
+  },
+  {
+    "id": "ref-nhs-pc-constipation",
+    "title": "Constipation",
+    "url": "https://www.nhs.uk/conditions/constipation/",
+    "accessed": "2026-12-10",
+    "status": 200
+  },
+  {
+    "id": "ref-nhs-pc-abdominal",
+    "title": "Stomach ache",
+    "url": "https://www.nhs.uk/symptoms/stomach-ache/",
+    "accessed": "2026-12-10",
+    "status": 200
+  },
+  {
+    "id": "ref-nhs-pc-heartburn",
+    "title": "Heartburn and acid reflux",
+    "url": "https://www.nhs.uk/conditions/heartburn-and-acid-reflux/",
+    "accessed": "2026-12-10",
+    "status": 200
+  },
+  {
+    "id": "ref-nhs-pc-headache",
+    "title": "Headaches",
+    "url": "https://www.nhs.uk/symptoms/headaches/",
+    "accessed": "2026-12-10",
+    "status": 200
+  },
+  {
+    "id": "ref-nhs-pc-migraine",
+    "title": "Migraine",
+    "url": "https://www.nhs.uk/conditions/migraine/",
+    "accessed": "2026-12-10",
+    "status": 200
+  },
+  {
+    "id": "ref-nhs-pc-dizziness",
+    "title": "Dizziness",
+    "url": "https://www.nhs.uk/symptoms/dizziness/",
+    "accessed": "2026-12-10",
+    "status": 200
+  },
+  {
+    "id": "ref-nhs-pc-fever",
+    "title": "High temperature (fever) in adults",
+    "url": "https://www.nhs.uk/symptoms/fever-in-adults/",
+    "accessed": "2026-12-10",
+    "status": 200
+  },
+  {
+    "id": "ref-nhs-pc-cough",
+    "title": "Cough",
+    "url": "https://www.nhs.uk/symptoms/cough/",
+    "accessed": "2026-12-10",
+    "status": 200
+  },
+  {
+    "id": "ref-nhs-pc-throat",
+    "title": "Sore throat",
+    "url": "https://www.nhs.uk/symptoms/sore-throat/",
+    "accessed": "2026-12-10",
+    "status": 200
+  },
+  {
+    "id": "ref-nhs-pc-cold",
+    "title": "Common cold",
+    "url": "https://www.nhs.uk/conditions/common-cold/",
+    "accessed": "2026-12-10",
+    "status": 200
+  },
+  {
+    "id": "ref-nhs-pc-ear",
+    "title": "Earache",
+    "url": "https://www.nhs.uk/symptoms/earache/",
+    "accessed": "2026-12-10",
+    "status": 200
+  },
+  {
+    "id": "ref-nhs-pc-sinus",
+    "title": "Sinusitis (sinus infection)",
+    "url": "https://www.nhs.uk/conditions/sinusitis-sinus-infection/",
+    "accessed": "2026-12-10",
+    "status": 200
+  },
+  {
+    "id": "ref-nhs-pc-back",
+    "title": "Back pain",
+    "url": "https://www.nhs.uk/conditions/back-pain/",
+    "accessed": "2026-12-10",
+    "status": 200
+  },
+  {
+    "id": "ref-nhs-pc-neck",
+    "title": "Neck pain",
+    "url": "https://www.nhs.uk/symptoms/neck-pain-and-stiff-neck/",
+    "accessed": "2026-12-10",
+    "status": 200
+  },
+  {
+    "id": "ref-nhs-pc-shoulder",
+    "title": "Shoulder pain",
+    "url": "https://www.nhs.uk/symptoms/shoulder-pain/",
+    "accessed": "2026-12-10",
+    "status": 200
+  },
+  {
+    "id": "ref-nhs-pc-knee",
+    "title": "Knee pain",
+    "url": "https://www.nhs.uk/symptoms/knee-pain/",
+    "accessed": "2026-12-10",
+    "status": 200
+  },
+  {
+    "id": "ref-nhs-pc-ankle",
+    "title": "Sprains and strains",
+    "url": "https://www.nhs.uk/conditions/sprains-and-strains/",
+    "accessed": "2026-12-10",
+    "status": 200
+  },
+  {
+    "id": "ref-nhs-pc-rash",
+    "title": "Itchy skin",
+    "url": "https://www.nhs.uk/symptoms/itchy-skin/",
+    "accessed": "2026-12-10",
+    "status": 200
+  },
+  {
+    "id": "ref-nhs-pc-eczema",
+    "title": "Atopic eczema",
+    "url": "https://www.nhs.uk/conditions/atopic-eczema/",
+    "accessed": "2026-12-10",
+    "status": 200
+  },
+  {
+    "id": "ref-nhs-pc-acne",
+    "title": "Acne",
+    "url": "https://www.nhs.uk/conditions/acne/",
+    "accessed": "2026-12-10",
+    "status": 200
+  },
+  {
+    "id": "ref-nhs-pc-bites",
+    "title": "Insect bites and stings",
+    "url": "https://www.nhs.uk/conditions/insect-bites-and-stings/",
+    "accessed": "2026-12-10",
+    "status": 200
+  },
+  {
+    "id": "ref-nhs-pc-uti",
+    "title": "Urinary tract infections (UTIs)",
+    "url": "https://www.nhs.uk/conditions/urinary-tract-infections-utis/",
+    "accessed": "2026-12-10",
+    "status": 200
+  },
+  {
+    "id": "ref-nhs-pc-discharge",
+    "title": "Vaginal discharge",
+    "url": "https://www.nhs.uk/symptoms/vaginal-discharge/",
+    "accessed": "2026-12-10",
+    "status": 200
+  },
+  {
+    "id": "ref-nhs-pc-period",
+    "title": "Period pain",
+    "url": "https://www.nhs.uk/symptoms/period-pain/",
+    "accessed": "2026-12-10",
+    "status": 200
+  },
+  {
+    "id": "ref-nhs-pc-fatigue",
+    "title": "Tiredness and fatigue",
+    "url": "https://www.nhs.uk/symptoms/tiredness-and-fatigue/",
+    "accessed": "2026-12-10",
+    "status": 200
+  },
+  {
+    "id": "ref-nhs-pc-insomnia",
+    "title": "Insomnia",
+    "url": "https://www.nhs.uk/conditions/insomnia/",
+    "accessed": "2026-12-10",
+    "status": 200
+  },
+  {
+    "id": "ref-nhs-pc-anxiety",
+    "title": "Generalised anxiety disorder (GAD)",
+    "url": "https://www.nhs.uk/mental-health/conditions/generalised-anxiety-disorder-gad/",
+    "accessed": "2026-12-10",
+    "status": 200
+  },
+  {
+    "id": "ref-nhs-pc-mood",
+    "title": "Low mood, sadness and depression",
+    "url": "https://www.nhs.uk/mental-health/feelings-symptoms-behaviours/feelings-and-symptoms/low-mood-sadness-depression/",
+    "accessed": "2026-12-10",
+    "status": 200
+  },
+  {
+    "id": "ref-nhs-pc-palpitations",
+    "title": "Heart palpitations",
+    "url": "https://www.nhs.uk/symptoms/heart-palpitations/",
+    "accessed": "2026-12-10",
+    "status": 200
+  },
+  {
+    "id": "ref-nhs-pc-bp",
+    "title": "High blood pressure",
+    "url": "https://www.nhs.uk/conditions/high-blood-pressure/",
+    "accessed": "2026-12-10",
+    "status": 200
+  },
+  {
+    "id": "ref-nhs-pc-diabetes",
+    "title": "Type 2 diabetes",
+    "url": "https://www.nhs.uk/conditions/type-2-diabetes/",
+    "accessed": "2026-12-10",
+    "status": 200
+  },
+  {
+    "id": "ref-nhs-pc-asthma",
+    "title": "Asthma",
+    "url": "https://www.nhs.uk/conditions/asthma/",
+    "accessed": "2026-12-10",
+    "status": 200
+  },
+  {
+    "id": "ref-nhs-pc-allergies",
+    "title": "Hay fever",
+    "url": "https://www.nhs.uk/conditions/hay-fever/",
+    "accessed": "2026-12-10",
+    "status": 200
+  },
+  {
+    "id": "ref-nhs-pc-eye",
+    "title": "Conjunctivitis",
+    "url": "https://www.nhs.uk/conditions/conjunctivitis/",
+    "accessed": "2026-12-10",
+    "status": 200
+  },
+  {
+    "id": "ref-nhs-pc-tooth",
+    "title": "Toothache",
+    "url": "https://www.nhs.uk/symptoms/toothache/",
+    "accessed": "2026-12-10",
+    "status": 200
+  },
+  {
+    "id": "ref-nhs-pc-burn",
+    "title": "Burns and scalds",
+    "url": "https://www.nhs.uk/conditions/burns-and-scalds/",
+    "accessed": "2026-12-10",
+    "status": 200
+  },
+  {
+    "id": "ref-nhs-pc-cut",
+    "title": "Cuts and grazes",
+    "url": "https://www.nhs.uk/conditions/cuts-and-grazes/",
+    "accessed": "2026-12-10",
+    "status": 200
+  },
+  {
+    "id": "ref-nhs-pc-medicines",
+    "title": "Medicines: tips for carers",
+    "url": "https://www.nhs.uk/social-care-and-support/practical-tips-if-you-care-for-someone/medicines-tips-for-carers/",
+    "accessed": "2026-12-10",
+    "status": 200
+  },
+  {
+    "id": "ref-nhs-pc-flu",
+    "title": "Flu",
+    "url": "https://www.nhs.uk/conditions/flu/",
+    "accessed": "2026-12-10",
+    "status": 200
+  },
+  {
+    "id": "ref-nhs-pc-reaction",
+    "title": "Allergies",
+    "url": "https://www.nhs.uk/conditions/allergies/",
+    "accessed": "2026-12-10",
+    "status": 200
+  }
+]

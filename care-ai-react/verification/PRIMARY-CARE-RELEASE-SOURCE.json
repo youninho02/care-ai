@@ -1,0 +1,194 @@
+[
+  {
+    "path": ".gitignore",
+    "sha256": "4c90d9245c70aa15219a87b59692936b95580d883721af71be38ad78464a37ba"
+  },
+  {
+    "path": "bun.lock",
+    "sha256": "590ae993ab0a7d5f13a340727ba5df30bca340e6b0fa21347f5e42807f1abfe0"
+  },
+  {
+    "path": "index.html",
+    "sha256": "1f83e3183f249590cda706b173140902b769f3e1b7c8560edb72a9a5808b4cf3"
+  },
+  {
+    "path": "metadata.json",
+    "sha256": "8f30f7fa24f8e998d5d0d0893556b11078336ae07bba8e155f1c758f9cee2528"
+  },
+  {
+    "path": "netlify.toml",
+    "sha256": "97d7fddd72b95634a2506313afebffeb39d2b08a5fc40c1139ebe6d9529f37b9"
+  },
+  {
+    "path": "netlify/server/index.ts",
+    "sha256": "0553194c562bf5a043176c4ef27044cc5d49b1c3baae9240c4644fb0c675ce72"
+  },
+  {
+    "path": "package.json",
+    "sha256": "ad6156b37fe714e3e2f3fa49dbc2f9370810d81b50b009b608f1a3f524b51803"
+  },
+  {
+    "path": "server.ts",
+    "sha256": "520cb93553e811a37aa4945d5e9b88a0cc9a5759bc9f58aa42a710cfe493f0d1"
+  },
+  {
+    "path": "server/caseShares.ts",
+    "sha256": "388ec3c72778dfbb58a71fc0e31c40a810db14c28594617e9b0e887396e49563"
+  },
+  {
+    "path": "server/config.ts",
+    "sha256": "4737b6da1eb512730b63570de9516b85ba70916d90ec626b80343c6c7823e288"
+  },
+  {
+    "path": "server/demoHygiene.ts",
+    "sha256": "0f4c92106c6b6d2dd7d7ed45fad55355865dd2cd2cff68bf03a953cf74c0d61f"
+  },
+  {
+    "path": "server/gemini.ts",
+    "sha256": "5e9ee98e58769d54dfb80723dbb8fe09472cbda54dbcff62b9bdabcaa8c4d160"
+  },
+  {
+    "path": "server/language.ts",
+    "sha256": "e870d2f8ddb7ac6cbc65c632a552093746f6fe89fcb5f8b2f6d893fce7262386"
+  },
+  {
+    "path": "server/mutations.ts",
+    "sha256": "307288ccbbcbcf5bdf843bb68fb4f8056fa023d62df99be9c66f44e612d2a9f0"
+  },
+  {
+    "path": "server/primaryCareReferences.ts",
+    "sha256": "ea838334a45b4a976e29a765c992526e2a3e62a9ed6dda7861eb5036bbed2431"
+  },
+  {
+    "path": "server/providerRetry.ts",
+    "sha256": "47ebb46194582a462132bd508ab8c24ce103895d5f69c15bbd6462b483aa9542"
+  },
+  {
+    "path": "server/references.ts",
+    "sha256": "a415cf563449412ec5f5af6819594bab582b9841eed0e35f73e9134faa2e2742"
+  },
+  {
+    "path": "server/repository.ts",
+    "sha256": "9334e5180144cfa07394bd1fd7cf0ffeef3085611bd4513f3121a30251642d8a"
+  },
+  {
+    "path": "server/safety.ts",
+    "sha256": "25d9d3671f9d1eb8a9786c1b21d074f30fc1dfaf76a9b4829a8acd24560cb423"
+  },
+  {
+    "path": "server/store.ts",
+    "sha256": "b6a6350b50b3b69c905a019e71238c39ebe892f11b0df6d9a57de6c1809ba1d9"
+  },
+  {
+    "path": "server/supabase.ts",
+    "sha256": "2f72c36fa0424719b7f7f956f04d0972fded0317f2c627f2c97e67dfa4c19e70"
+  },
+  {
+    "path": "server/support.ts",
+    "sha256": "c389dac7ea9db6bda24543c5b1521591cdfe61eba08177d1dcbeaf9e6d7483a9"
+  },
+  {
+    "path": "server/types.ts",
+    "sha256": "5c61e41d2e7c6d08972662199dd5b85e6020c5ba9c3d54c708c4942346f1ace3"
+  },
+  {
+    "path": "src/App.tsx",
+    "sha256": "0ff52bb0e51039f4b6e226cffc53002b13cc4cf174d30894dc665ec4defc609c"
+  },
+  {
+    "path": "src/api.ts",
+    "sha256": "7094d3cc943db212c326a8084f8c808c5813f9815f91601e5f3a7f577a1370c5"
+  },
+  {
+    "path": "src/components/CaseShareButton.tsx",
+    "sha256": "3a859fdd51d449ba18d3f6ef8ca9363268e93490b5b76d38277147fe7296598b"
+  },
+  {
+    "path": "src/components/ClinicianWorkspace.tsx",
+    "sha256": "284e221e5627c2389b51ee6195d93e1cb234e18063d13713e4564e909fd680d7"
+  },
+  {
+    "path": "src/components/EvidenceDrawer.tsx",
+    "sha256": "f2225c3cbdd3acebd9245ea92713da75701121edcdbf7d8eaf99f677b1a7d6b1"
+  },
+  {
+    "path": "src/components/Header.tsx",
+    "sha256": "4160fc8394bfea75fa0e741fef779c40922003dfe076975c17341dcecdf1aa52"
+  },
+  {
+    "path": "src/components/LanguageToggle.tsx",
+    "sha256": "12c612cc6a0cbaf14da6069973a22125909c87bab74904d7afdfed5c9c3d5af0"
+  },
+  {
+    "path": "src/components/LoginScreen.tsx",
+    "sha256": "9ab33032d4c25092924aa57b28c80b682a077e40c5a858f684e842bfe1b18f0a"
+  },
+  {
+    "path": "src/components/OnboardingDialog.tsx",
+    "sha256": "220c9495358d585acb0d6f8447b7d1a0ee939f17711fd1d011739f102430b426"
+  },
+  {
+    "path": "src/components/PatientReviewView.tsx",
+    "sha256": "080978561762570ab3ccb83e8e5eb0930b6233c7ef29061ffa4b7fb35c4e818d"
+  },
+  {
+    "path": "src/components/PatientWorkspace.tsx",
+    "sha256": "1374ffe25fa79856f5e14915539c7646811af5b9f73471fd214d5e571b36ae7c"
+  },
+  {
+    "path": "src/components/ReviewHistory.tsx",
+    "sha256": "fb66e1621b855de35ba32c37cefd656ed52508ed8aef81f16637438f44e8ec66"
+  },
+  {
+    "path": "src/components/SharedCasePage.tsx",
+    "sha256": "e536b6e9682dad6156c4477f3d3d8e3320866cd4d2e8ef78e696b1b3bdeb526d"
+  },
+  {
+    "path": "src/i18n.ts",
+    "sha256": "8830fe6e1e07a3ce5a0a91b27580d1f50ad47c4e0c494f282c4ef9387309d841"
+  },
+  {
+    "path": "src/index.css",
+    "sha256": "b06c93e81124d5292e4fabb35d4a93c6d58e4898836d7e582bc3078e1a5f8959"
+  },
+  {
+    "path": "src/instructionBoundary.ts",
+    "sha256": "191164b1c95edb1ce947f9ca24c6c923e3e9938985e13e33b1d454d5d73f124b"
+  },
+  {
+    "path": "src/intakeEvidence.ts",
+    "sha256": "c4aeef22a0a57057c8039e038e6485a15a013747bfb873aec58e9ff7d9f8a832"
+  },
+  {
+    "path": "src/intakeReply.ts",
+    "sha256": "69ffe5f8806d208ed8f2a3602f0953e6eafe631d4a44450cbe297a595fe3703d"
+  },
+  {
+    "path": "src/main.tsx",
+    "sha256": "eda880d3964b381042c8806e1bf999c9ea7e1c0a486335aa2bb57f0f380583fc"
+  },
+  {
+    "path": "src/negatives.ts",
+    "sha256": "26de9a432ad5559af24e237aec849bc8ad1e4044b9e4fed646a7dbf9f982f884"
+  },
+  {
+    "path": "src/sharedCase.ts",
+    "sha256": "b12af0a0cba1e4e5dbc60bef3f1aa9622f9f2e1f85b80858dab88169ee446d6e"
+  },
+  {
+    "path": "src/summaryHistory.ts",
+    "sha256": "4e29e346c696a9aa81ff74114c15c473f57ae0127dbd7030d4aaf8a161a2de91"
+  },
+  {
+    "path": "src/types.ts",
+    "sha256": "1210d0fa3369bf1c6581288c030a259ad061966bdce4eded822a5edbd1134a0e"
+  },
+  {
+    "path": "tsconfig.json",
+    "sha256": "cbc914147cc208c35cb5f6d405f0f0bc3c1c76ae76bf45bbc4f588b924492d2a"
+  },
+  {
+    "path": "vite.config.ts",
+    "sha256": "9a323d71298783eabfe8ea88db819dd7da4dfcf1ef981972507783699558b75a"
+  }
+]

@@ -1,3 +1,4 @@
+import { PRIMARY_CARE_REFERENCES } from './primaryCareReferences.ts';
 import { ReferenceChunk } from './types.ts';
 
 export const CURATED_REFERENCE_LIBRARY: ReferenceChunk[] = [
@@ -315,6 +316,7 @@ export const CURATED_REFERENCE_LIBRARY: ReferenceChunk[] = [
     passageKind: 'summary',
     version: 'care-ai-library-2026-12-01',
   },
+  ...PRIMARY_CARE_REFERENCES,
 ];
 
 export function retrieveRelevantReferences(
