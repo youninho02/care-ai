@@ -1,0 +1,10 @@
+{
+  "caseCode": "#RP-32353",
+  "created": true,
+  "opened": true,
+  "revoked": true,
+  "invalidAfterRevoke": true,
+  "caseUnchanged": true,
+  "anonymousStatus": 200,
+  "revokedStatus": 404
+}
