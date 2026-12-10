@@ -22,6 +22,16 @@
     X-Robots-Tag = "noindex, nofollow"
 
 [[redirects]]
+  from = "/shared/*"
+  to = "/index.html"
+  status = 200
+
+[[headers]]
+  for = "/shared/*"
+  [headers.values]
+    Cache-Control = "no-store"
+
+[[redirects]]
   from = "/workspace/*"
   to = "/index.html"
   status = 200

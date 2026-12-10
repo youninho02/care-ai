@@ -1,4 +1,5 @@
 import { patientLanguage } from './server/language.ts';
+import { createCaseShare, listCaseShares, revokeCaseShare, openCaseShare } from './server/caseShares.ts';
 import { visiblePatients } from './server/demoHygiene.ts';
 import { GEMINI_MODEL } from './server/config.ts';
 import { reviewAmendments } from './src/intakeEvidence.ts';
@@ -34,6 +35,17 @@ import {
 } from './server/types.ts';
 
 const app = express();
+// Share bearer URLs never enter application request/error logging or auth/job work.
+app.use(['/shared', '/api/shared'], (req, res, next) => {
+  res.setHeader('Cache-Control', 'no-store');
+  res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+  res.setHeader('Referrer-Policy', 'no-referrer');
+  if (!/^\/[A-Za-z0-9_-]{43}\/?(?:\?.*)?$/.test(req.url)) {
+    res.status(404).json({ error: 'Link expired or invalid.' });
+    return;
+  }
+  next();
+});
 // Hosting provides a per-request lifetime hook. Durable jobs stay in Supabase;
 // local development continues to use its existing recovery timer.
 let captureBackgroundScheduler: (() => (work: Promise<void>) => void) | undefined;
@@ -254,6 +266,7 @@ async function attachUser(
 }
 
 app.use('/api', (req: AuthedRequest, res: Response, next: NextFunction) => {
+  if (req.path.startsWith('/shared/')) return next();
   void attachUser(req, res, next);
 });
 
@@ -494,6 +507,22 @@ async function runChatReplyJob(
 
 // ---------------- AUTH ROUTES ----------------
 
+app.get('/api/shared/:token', async (req, res) => {
+  try { res.json(await openCaseShare(req.params.token)); }
+  catch (error) { handleRouteError(res, error, 'Unable to load shared summary.'); }
+});
+app.get('/api/cases/:id/share', requireRole('patient'), async (req: AuthedRequest, res) => {
+  try { res.json({ shares: await listCaseShares(req.params.id, req.user!.id, req.supabaseAccessToken) }); }
+  catch (error) { handleRouteError(res, error, 'Unable to load shares.'); }
+});
+app.post('/api/cases/:id/share', requireRole('patient'), async (req: AuthedRequest, res) => {
+  try { res.status(201).json(await createCaseShare(req.params.id, req.user!.id, req.supabaseAccessToken)); }
+  catch (error) { handleRouteError(res, error, 'Unable to create share.'); }
+});
+app.delete('/api/cases/:id/share/:shareId', requireRole('patient'), async (req: AuthedRequest, res) => {
+  try { await revokeCaseShare(req.params.id, req.params.shareId, req.user!.id, req.supabaseAccessToken); res.status(204).end(); }
+  catch (error) { handleRouteError(res, error, 'Unable to stop sharing.'); }
+});
 app.get('/api/health',async (_req,res)=>{let databaseReachable=false;try {if(isSupabaseConfigured()){const {error}=await createSupabaseDataClient().from('profiles').select('id').limit(1);databaseReachable=!error;}else databaseReachable=true;}catch{}res.json({model:GEMINI_MODEL,databaseReachable,geminiKeyConfigured:Boolean(process.env.GEMINI_API_KEY?.trim())});});
 app.get('/api/auth/me', async (req: AuthedRequest, res: Response) => {
   try {

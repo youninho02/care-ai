@@ -129,6 +129,32 @@ Object.assign(es,{"Search visits...":"Buscar consultas...","Describe your sympto
 Object.assign(es,{"”. Submitted conversations are never deleted here.":"». Las conversaciones enviadas nunca se eliminan aquí.","Saved · awaiting reply…":"Guardado · esperando respuesta…"});
 Object.assign(es,{"Unable to load conversations.":"No se pudieron cargar las conversaciones.","Unable to load conversation.":"No se pudo cargar la conversación.","Unable to start conversation.":"No se pudo iniciar la conversación.","Reply failed · retry reply":"La respuesta falló · vuelva a intentarlo","Unable to prepare structured review.":"No se pudo preparar la revisión.","Unable to delete draft.":"No se pudo eliminar el borrador.","Please enter an updated answer before saving.":"Introduzca una respuesta actualizada antes de guardar.","Changes not saved.":"No se guardaron los cambios.","Unable to submit conversation.":"No se pudo enviar la conversación.","Consultation question":"Pregunta de la consulta","Account created. Check your email inbox to confirm your address before signing in.":"Cuenta creada. Revise su correo para confirmar su dirección antes de iniciar sesión.","Sign-up failed.":"No se pudo crear la cuenta.","Sign-in failed.":"No se pudo iniciar sesión.","Confirmation email requested. Check your inbox and spam folder.":"Se ha solicitado el correo de confirmación. Revise su bandeja de entrada y la carpeta de spam.","Unable to resend confirmation email.":"No se pudo reenviar el correo de confirmación.","Unable to sign in to demo account.":"No se pudo acceder a la cuenta de demostración.","Response":"Respuesta","Your message at turn #":"Su mensaje en el turno n.º","You can still inspect your messages directly.":"Puede consultar sus mensajes directamente."});
 Object.assign(es,{"Concern":"Motivo de consulta","Timeline":"Evolución","History":"Antecedentes","Relevant History":"Antecedentes relevantes","Medicines & Allergies":"Medicamentos y alergias","Patient Priority":"Prioridad del paciente"});
+Object.assign(es,{
+  "Share with a doctor":"Compartir con un médico",
+  "Preview shared summary":"Ver resumen compartido",
+  "Anyone with this QR code can read this case summary and its source quotes for 24 hours, without signing in. Show it only to your doctor. You can stop sharing at any time.":"Cualquier persona con este código QR puede leer el resumen de esta consulta y sus citas originales durante 24 horas, sin iniciar sesión. Muéstrelo solo a su médico. Puede dejar de compartirlo en cualquier momento.",
+  "Updating sharing…":"Actualizando acceso…",
+  "Unable to update sharing. Try again.":"No se pudo actualizar el acceso. Inténtelo de nuevo.",
+  "QR code for your shared summary":"Código QR de su resumen compartido",
+  "Expires":"Caduca",
+  "Share":"Acceso",
+  "Stop sharing":"Dejar de compartir",
+  "Create a new QR code":"Crear un nuevo código QR",
+  "Maximum 3 active shares. Stop an existing share to create another.":"Máximo de 3 accesos activos. Deje de compartir uno para crear otro.",
+  "Shared pre-visit summary":"Resumen compartido previo a la consulta",
+  "AI-generated pre-visit summary shared by the patient. Verify with the patient. Not reviewed by a Care-AI clinician unless marked.":"Resumen previo a la consulta generado por IA y compartido por el paciente. Verifique la información con el paciente. No ha sido revisado por un médico de Care-AI salvo que se indique.",
+  "Loading shared summary…":"Cargando resumen compartido…",
+  "Link expired or invalid.":"El enlace ha caducado o no es válido.",
+  "Unable to load shared summary.":"No se pudo cargar el resumen compartido.",
+  "Reviewed by a Care-AI clinician":"Revisado por un médico de Care-AI",
+  "Not yet reviewed by a Care-AI clinician":"Todavía no revisado por un médico de Care-AI",
+  "Summary is being prepared. Please wait.":"Se está preparando el resumen. Espere, por favor.",
+  "A shareable summary is not available yet. Ask the patient to check with their Care-AI clinician.":"Todavía no hay un resumen disponible para compartir. Pida al paciente que consulte con su médico de Care-AI.",
+  "Source turns":"Turnos de origen",
+  "None cited":"Ninguno citado",
+  "Original patient sources":"Fuentes originales del paciente",
+  "Patient amendment during review":"Modificación del paciente durante la revisión"
+});
 export const en:Record<string,string>=Object.fromEntries(Object.keys(es).map(key=>[key,key]));
 const listeners=new Set<()=>void>();let memory:Language|undefined;
 export function getLanguage():Language {if(memory)return memory;try{return localStorage.getItem('care-ai-language')==='es'?'es':'en';}catch{return 'en';}}

@@ -228,6 +228,7 @@ export interface AuditEvent {
 }
 
 export interface StoreSchema {
+  caseShares?: import('./caseShares.ts').CaseShareRecord[];
   users: UserRecord[];
   sessions: SessionRecord[];
   conversations: ConversationRecord[];

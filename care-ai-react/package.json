@@ -16,8 +16,8 @@
     "check:ai": "node --import tsx scripts/check-ai.ts"
   },
   "dependencies": {
-    "@netlify/server": "0.1.6",
     "@google/genai": "^3.6.1",
+    "@netlify/server": "0.1.6",
     "@supabase/supabase-js": "^2.119.2",
     "@tailwindcss/vite": "^4.3.3",
     "@vitejs/plugin-react": "^6.1.1",
@@ -25,6 +25,7 @@
     "express": "^4.21.2",
     "lucide-react": "^0.546.0",
     "motion": "^12.23.24",
+    "qrcode": "1.5.4",
     "react": "^19.0.1",
     "react-dom": "^19.0.1",
     "react-markdown": "^10.1.0",
@@ -32,15 +33,16 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "0.6.1",
+    "@types/express": "^4.17.21",
     "@types/node": "^22.14.0",
+    "@types/qrcode": "1.5.6",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "autoprefixer": "^10.4.21",
     "esbuild": "^0.25.0",
     "tailwindcss": "^4.3.3",
     "tsx": "^4.21.0",
-    "typescript": "^7.0.2",
-    "@types/express": "^4.17.21",
-    "@electric-sql/pglite": "0.6.1"
+    "typescript": "^7.0.2"
   }
 }

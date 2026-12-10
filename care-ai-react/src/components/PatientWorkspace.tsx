@@ -24,6 +24,7 @@ import {
   UserProfile,
 } from '../types';
 import { PatientReviewView } from './PatientReviewView';
+import { CaseShareButton } from './CaseShareButton';
 
 interface PatientWorkspaceProps {
   user: UserProfile;
@@ -616,6 +617,7 @@ export const PatientWorkspace: React.FC<PatientWorkspaceProps> = ({ user }) => {
                 </div>
 
                 <div className="flex items-center gap-2 flex-wrap shrink-0">
+                  {conversation.status === 'submitted' && <CaseShareButton key={conversation.id} caseId={conversation.id} />}
                   {conversation.status === 'draft' ? (
                     <>
                       <button
