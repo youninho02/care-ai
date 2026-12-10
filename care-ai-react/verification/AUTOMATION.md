@@ -1,6 +1,49 @@
 # Care-AI Ops and Feedback Loop
 
-10 December 2026. **Local implementation complete; production activation pending.** Branch `automation-feedback-loop`. Frozen application release remains `6b192a5fbcff358771dc87ac` (runtime `1f3e09f`), with local main at `eb08297` before this task. No Netlify deployment or app-code changes.
+10 December 2026. **Production migration applied; eight synthetic HTTP deliveries accepted.** Branch `automation-feedback-loop`, subsequently merged into main after checks. Frozen application release remains `6b192a5fbcff358771dc87ac` (runtime `1f3e09f`), with main at `eb08297` before this work. No Netlify deployment or app-code changes. The activation section below supersedes the historical pre-activation blockers later in this document.
+
+## Production activation — 10 December 2026
+
+User supplied the secret destination and explicitly confirmed safe demo routing. Stored in the existing gitignored `.env.local` as MAKE_WEBHOOK_URL; no other setting changed. Git check-ignore confirmed exclusion. No destination value appears in this report, source or migration history. The value was separately provisioned as Vault secret `make_webhook_url`, not embedded in apply_migration SQL.
+
+Applied `20261210_automation_webhook.sql` to existing Supabase project `tmgecscwlgfedtqxbihp` using apply_migration (`automation_webhook`). Verified pg_net installed, Vault secret present, event_log RLS enabled, trigger enabled, fixed `pg_catalog, pg_temp` search_path, and anon/authenticated function execution denied. No conversation/profile insert/update was performed; probe conversation IDs below are invented identifiers, not created cases.
+
+### Make configuration — user/Claude-reported, not independently UI-audited here
+
+- **Care-AI | Case Events**, Make **9100130**, ON; webhook care-ai-events, six Gmail routes, all To fields fixed to the demo inbox, no CC/BCC, RP-TEST1 only to TEST route.
+- **Care-AI | Feedback Insights**, Make **9100336**, ON; Google Form → Gemini **gemini-3.5-flash-lite** → Insights → thank-you plus alert on negative sentiment or summary-match No. User reports two invented RP-TEST1 submissions produced two rows, two thank-yous and one alert. Cutoff skips responses before **2026-12-10 11:00 UTC**, preserving four historical responses. The report that Make discontinued 2.5 Flash on 16 October is user/Claude-reported; model catalogue not rechecked by Codex.
+- Scenario URLs: https://eu1.make.com/3936136/scenarios/9100130/edit and https://eu1.make.com/3936136/scenarios/9100336/edit . Neither is the secret receiver address.
+- Contract discrepancy: Claude reports a strict **12-field** structure; the database/sender intentionally retain the authorized **13-key** allowlist. All eight requests received 200, but that does not prove all keys survive Make parsing or filters. Claude must inspect TEST bundles and reconcile the structure without adding health content. Reported Scenario B outputs also differ from the original guide; deterministic explicit fidelity/time preservation and deduplication are not independently verified here.
+
+### Requests and responses
+
+Initial restricted local sender execution made four transport attempts with **no HTTP response** (status null). No automated retries. Re-executed with approved network access: four new event IDs all returned HTTP 200. Then ran the administrator-only SQL probe once: four additional RP-TEST1 events, request IDs 1–4, all pg_net responses HTTP 200 and timed_out=false.
+
+**Eight confirmed accepted deliveries**, all RP-TEST1, plus four initial failed transport attempts (12 client/queue attempts total). No prior failed attempt should be counted as confirmed delivery. Claude can check the first four IDs for any unexpected Make receipt; none was confirmed by this client. No extra production schema-learning/dedup requests were sent by Codex.
+
+Direct accepted events (not present in pg_net/event_log):
+
+| Event | event_id | HTTP |
+|---|---|---|
+| intake_submitted | 8177d2e3-20dc-48d2-abcb-08fb112c47c1 | 200 |
+| summary_ready | 88aa94c4-a0e4-4c1f-a95b-73907628d9ba | 200 |
+| clinician_reviewed | c262d540-8d98-4ec4-860d-8f1cf2c68775 | 200 |
+| processing_failed | 8f220371-4716-4ec0-9959-3ba7680fce21 | 200 |
+
+Initial transport-failure IDs: 20ac1df3-e279-4db3-b9fc-7b1110daa9dc; b6a3f690-5857-49ad-8e11-c925dae35b1d; b3b534d6-aef9-48e8-87ae-880fdc4de7a1; d6a44090-d888-4ed7-9fef-69754e826031 (event order as above).
+
+Actual production automation.event_log rows, joined to net._http_response; all case_code **RP-TEST1**, created_at **2026-12-10 11:28:14.472149+00**:
+
+| id / event_id | event | conversation_id (invented; no case created) | request_id | outcome | HTTP | timed_out |
+|---|---|---|---|---|---|---|
+| 3dc6f63d-8d7f-4ddc-a08c-fa95970cde71 | intake_submitted | 0d90f5d7-3219-422a-b92c-56696188e3d6 | 1 | queued | 200 | false |
+| d8aad609-d1b0-4308-921d-ccd57f4084c0 | summary_ready | dd3d2b3a-f4e3-4ef6-88c0-db67b97d7eeb | 2 | queued | 200 | false |
+| 1449b2ce-8e1e-4ba7-83fb-c0877a4a7872 | clinician_reviewed | 4def5767-d348-49aa-af49-0b67528253f9 | 3 | queued | 200 | false |
+| b1189a01-46d8-4999-89f3-d7f152297a07 | processing_failed | 330fab94-4a27-43b4-936c-dfcb58fba9ae | 4 | queued | 200 | false |
+
+Queue outcome remains queued; successful acceptance is established separately by the correlated response, not by relabelling queue state as delivered. No response bodies, headers, raw provider errors or queue URLs were inspected/copied into evidence.
+
+Re-ran the full suite after activation: **141 passed, zero failed/skipped**; TypeScript --noEmit and Vite production build passed. [Activation test log](automation-activation-checks.txt). No runtime source changes, credentials/Netlify setting changes or redeployment. These are software/integration checks, not clinical validation; downstream TEST route/email outcomes for these eight requests remain for Claude to verify.
 
 ## Design and events
 
@@ -61,7 +104,7 @@ Actual prefill IDs: Case code `entry.762637732`; I am `entry.431209672`. Obtaine
 
 CRM inspection: Sheet1 contains the five old headers; no Insights tab exists yet. The form offers Link to Sheets (no native linked response destination). New Make design uses Forms future responses directly, if that connector exists; otherwise a new native raw-response tab, not duplicate Sheet1 ingestion. Claude must verify module/model availability and coordinate old Zap email cutover before any form test. No existing Make/Zapier workflow or spreadsheet content was changed.
 
-## Production readiness and result — BLOCKED, no writes performed
+## Historical pre-activation readiness — superseded by activation above
 
 Supabase MCP confirmed project **Care AI**, `tmgecscwlgfedtqxbihp`, ACTIVE_HEALTHY, PostgreSQL 17, region eu-west-1. Read-only schema inspection matched the required conversation/profile columns. Read-only readiness returned:
 
@@ -97,11 +140,11 @@ order by e.created_at desc limit 4;
 
 “Care-AI can emit a contact-only case event when intake is submitted or reviewed. The database queues it asynchronously so remote webhook failures do not roll back the saved case. Make routes demo notifications to one inbox and links to this feedback form. Explicit fidelity answers and GP time estimates are kept separate from AI sentiment classification. These are self-reports, not validated clinical benefits.”
 
-**Today, add:** “The database implementation is locally tested; production connection is awaiting the secret webhook and confirmed Make routing.” Do not present the diagram as an active integration until the runbook is verified. Once activated, show a synthetic event ID, a correlated response status and a TEST-only Make run. Optional digest remains OFF; proposed Monday 09:00 Europe/Oslo requires separate activation/reporting.
+**After activation, say:** “The database sent four invented events through pg_net, each accepted with HTTP 200; Make downstream actions still need separate confirmation for this batch.” Do not present the diagram as an active integration until the runbook is verified. Once activated, show a synthetic event ID, a correlated response status and a TEST-only Make run. Optional digest remains OFF; proposed Monday 09:00 Europe/Oslo requires separate activation/reporting.
 
 ## Rollback / disable
 
-No production changes were made, so no database rollback is currently needed. After future installation, an administrator can stop new emissions without deleting evidence:
+The production trigger is now installed. An administrator can stop new emissions without deleting evidence:
 ```sql
 alter table public.conversations disable trigger care_ai_automation_events;
 ```
@@ -111,4 +154,4 @@ The migration's commented cleanup block drops only this trigger/function; option
 
 ## Sources and AI-use record
 
-Codex implemented the migration/sender/tests and wrote the handoff from the user's brief; PGlite stubbed network/Vault, no medical/provider validation implied. Google UI used only for authorized form edits/prefill generation and reading CRM headers. Supabase tools only inspected metadata/advisors; no hosted data mutation. Current documentation consulted: [pg_net](https://supabase.com/docs/guides/database/extensions/pg_net.md), [Vault](https://supabase.com/docs/guides/database/vault.md), [changelog](https://supabase.com/changelog.md). No relevant pg_net/Vault breaking change was identified in the recent changelog entries examined.
+Codex implemented the migration/sender/tests and wrote the handoff from the user's brief; PGlite stubbed network/Vault, no medical/provider validation implied. Google UI used only for authorized form edits/prefill generation and reading CRM headers. Supabase tools initially inspected metadata/advisors; during authorized activation they installed the migration, provisioned Vault and queued synthetic probes, without touching patient cases. Current documentation consulted: [pg_net](https://supabase.com/docs/guides/database/extensions/pg_net.md), [Vault](https://supabase.com/docs/guides/database/vault.md), [changelog](https://supabase.com/changelog.md). No relevant pg_net/Vault breaking change was identified in the recent changelog entries examined.
