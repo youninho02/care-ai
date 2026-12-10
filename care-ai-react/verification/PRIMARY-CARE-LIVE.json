@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "caseCode": "#RP-12588",
+  "patientIntake": true,
+  "review": true,
+  "submission": true,
+  "doctorOpened": true,
+  "suggestionCount": 2,
+  "references": [
+    {
+      "id": "ref-nhs-pc-nausea",
+      "title": "Feeling sick (nausea)",
+      "url": "https://www.nhs.uk/symptoms/feeling-sick-nausea/"
+    }
+  ],
+  "health": {
+    "model": "gemini-3.5-flash-lite",
+    "databaseReachable": true,
+    "geminiKeyConfigured": true
+  },
+  "oldHostnameStatus": 200
+}
