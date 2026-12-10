@@ -1,0 +1,42 @@
+{
+  "care-ai.me": {
+    "status": 200,
+    "authorized": true,
+    "issuer": {
+      "C": "US",
+      "O": "Let's Encrypt",
+      "CN": "YE2"
+    },
+    "subjectaltname": "DNS:*.care-ai.me, DNS:care-ai.me",
+    "valid_from": "Dec 10 12:23:30 2026 GMT",
+    "valid_to": "Mar 10 12:23:29 2027 GMT"
+  },
+  "www.care-ai.me": {
+    "status": 301,
+    "authorized": true,
+    "issuer": {
+      "C": "US",
+      "O": "Let's Encrypt",
+      "CN": "YE2"
+    },
+    "subjectaltname": "DNS:*.care-ai.me, DNS:care-ai.me",
+    "valid_from": "Dec 10 12:23:30 2026 GMT",
+    "valid_to": "Mar 10 12:23:29 2027 GMT"
+  },
+  "oldHostname": {
+    "status": 200,
+    "redirect": null
+  },
+  "doctor": {
+    "login": true,
+    "submittedCaseOpened": true,
+    "caseCode": "#RP-32353"
+  },
+  "share": {
+    "qrGenerated": true,
+    "origin": "https://care-ai.me",
+    "anonymousPage": 200,
+    "anonymousSummary": 200,
+    "revokedStatus": 404
+  }
+}
